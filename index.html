@@ -1181,7 +1181,43 @@
         padding-left: 15px;
         font-size: 8.7pt;
       }
-    }
+      /* Efek Kupu-Kupu Saat Klik */
+.click-butterfly {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  animation: butterflyFlyUp 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.click-butterfly svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.75));
+  animation: butterflyFlap 0.22s ease-in-out infinite alternate;
+}
+
+@keyframes butterflyFlap {
+  0% { transform: scaleX(1) rotate(-8deg); }
+  100% { transform: scaleX(0.32) rotate(8deg); }
+}
+
+@keyframes butterflyFlyUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--dx1)), calc(-50% + var(--dy1))) scale(1) rotate(var(--rot));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx2)), calc(-50% + var(--dy2))) scale(0.75) rotate(calc(var(--rot) * 1.8));
+  }
+}
   </style>
 </head>
 <body>
