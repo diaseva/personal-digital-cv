@@ -173,7 +173,7 @@
 
     .nav-links {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
       list-style: none;
     }
@@ -467,6 +467,134 @@
       gap: 6px;
     }
 
+    /* Certificate Action Buttons */
+    .cert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-cert-preview {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7DCE0 100%);
+      color: #0F172A;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-cert-preview:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-cert-link {
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.18s ease;
+    }
+
+    .btn-cert-link:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* PDF Modal Viewer */
+    .pdf-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(8, 11, 18, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .pdf-modal.open {
+      display: flex;
+    }
+
+    .pdf-modal-box {
+      width: 100%;
+      max-width: 900px;
+      height: 85vh;
+      background: rgba(16, 20, 29, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .pdf-modal-header {
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-modal-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .pdf-modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pdf-modal-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .pdf-modal-body {
+      flex: 1;
+      background: #1E2430;
+    }
+
+    .pdf-modal-body iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
     /* Skill Chips */
     .chip-wrap {
       display: flex;
@@ -740,6 +868,7 @@
       <a href="#profile" class="brand"><span class="brand-dot"></span> Dias Evanovianti</a>
       <ul class="nav-links">
         <li><a href="#profile">Profile</a></li>
+        <li><a href="#about">About Me</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -802,9 +931,32 @@
       </div>
     </section>
 
-    <!-- 4. 02 • EXPERIENCE -->
+    <!-- 4. 02 • ABOUT ME (Sesuai Ketentuan Konten Tugas Kuliah) -->
+    <section id="about" class="glass-panel" aria-label="About Me">
+      <span class="section-tag">02 • Passion, Character &amp; Career Goals</span>
+      <h2 class="section-title">About Me</h2>
+      <div class="grid-2">
+        <article class="item-card">
+          <div class="item-meta">Minat &amp; Karakter Kerja</div>
+          <h3 class="item-title">Teliti, Terstruktur &amp; Adaptif pada Teknologi</h3>
+          <p class="item-desc">
+            Berbekal latar belakang kejuruan Teknik Komputer dan Jaringan (TKJ) dan pendidikan vokasi Teknik Telekomunikasi, saya memiliki ketertarikan tinggi pada pengelolaan jaringan modern, infrastruktur fiber optik (FTTH), sistem radio frequency (RF), serta integrasi IoT dan Edge Computer Vision. Saya terbiasa bekerja secara teliti dalam pencatatan teknis dan kolaboratif di lingkungan operasional lapangan maupun laboratorium.
+          </p>
+        </article>
+
+        <article class="item-card">
+          <div class="item-meta">Tujuan Karier</div>
+          <h3 class="item-title">Network, Fiber Optic &amp; IoT Engineer</h3>
+          <p class="item-desc">
+            Berkomitmen untuk berkarier sebagai profesional di bidang Network Operations, Infrastruktur Telekomunikasi (FTTH/RF), maupun System &amp; IoT Engineering yang mampu menghadirkan solusi konektivitas jaringan yang andal, efisien, dan berdampak nyata bagi industri.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. 03 • EXPERIENCE -->
     <section id="experience" class="glass-panel" aria-label="Experience">
-      <span class="section-tag">02 • Internship &amp; Field Experience</span>
+      <span class="section-tag">03 • Internship &amp; Field Experience</span>
       <h2 class="section-title">Experience</h2>
       <div class="grid-2">
         <article class="item-card">
@@ -812,9 +964,9 @@
           <h3 class="item-title">PT Telkom Akses Pati</h3>
           <div class="item-subtitle">FTTH Logistics &amp; Material Administration</div>
           <ul class="item-list">
-            <li>Mengelola pencatatan dan rekonsiliasi stok material jaringan Fiber To The Home (FTTH) seperti kabel dropcore, ODP, konektor SC, dan tiang akses.</li>
-            <li>Memvalidasi permintaan material dari teknisi lapangan melalui Telegram dan aplikasi Lensa beserta bukti dokumentasi pemasangan.</li>
-            <li>Melakukan input dan pelaporan transaksi pengeluaran material (<em>Goods Movement</em>) pada portal sistem SAP secara akurat.</li>
+            <li>Mengelola validasi pengeluaran serta rekonsiliasi logistik material jaringan Fiber To The Home (FTTH) secara akurat menggunakan portal web <strong>SAP (Goods Movement)</strong>.</li>
+            <li>Melakukan verifikasi permintaan material teknisi lapangan (kabel distribusi &amp; dropcore AC-OF-SM, ODP Solid, Optical Rosette, konektor SC/UPC) sesuai nomor kontrak dan <em>work order</em> melalui Telegram dan aplikasi Lensa.</li>
+            <li>Menyusun dokumentasi administrasi stok gudang dan laporan harian operasional tim untuk mendukung kelancaran pemasangan jaringan pelanggan.</li>
           </ul>
         </article>
 
@@ -823,17 +975,17 @@
           <h3 class="item-title">BTC Pati — Pusat Service Dan Sparepart Laptop</h3>
           <div class="item-subtitle">Teknisi Perangkat Keras &amp; Lunak Komputer</div>
           <ul class="item-list">
-            <li>Melakukan instalasi sistem operasi, driver perangkat keras, serta aplikasi produktivitas pada laptop pelanggan.</li>
-            <li>Melakukan pembongkaran unit laptop untuk diagnosis kerusakan komponen internal.</li>
-            <li>Menangani penggantian komponen perangkat keras seperti harddisk/SSD dan keyboard laptop dengan rapi.</li>
+            <li>Melakukan instalasi sistem operasi (Windows), driver perangkat keras, serta perangkat lunak aplikasi pendukung sesuai kebutuhan pengguna.</li>
+            <li>Melaksanakan pembongkaran unit laptop sesuai prosedur teknis untuk pemeriksaan serta perbaikan komponen perangkat keras.</li>
+            <li>Melakukan penggantian suku cadang (<em>sparepart</em>) laptop meliputi penggantian harddisk (HDD/SSD) dan keyboard hingga unit kembali berfungsi normal.</li>
           </ul>
         </article>
       </div>
     </section>
 
-    <!-- 5. 03 • EDUCATION -->
+    <!-- 6. 04 • EDUCATION -->
     <section id="education" class="glass-panel" aria-label="Education">
-      <span class="section-tag">03 • Academic Background</span>
+      <span class="section-tag">04 • Academic Background</span>
       <h2 class="section-title">Education</h2>
       <div class="grid-2">
         <article class="item-card">
@@ -841,7 +993,7 @@
           <h3 class="item-title">Politeknik Negeri Semarang</h3>
           <div class="item-subtitle">Program Studi Teknik Telekomunikasi</div>
           <p class="item-desc">
-            Mempelajari manajemen jaringan telekomunikasi, sistem komunikasi serat optik (FTTH), rekayasa frekuensi radio (RF) dan antena, jaringan komputer (CCNA), serta integrasi sistem berbasis Internet of Things (IoT).
+            Mempelajari manajemen jaringan telekomunikasi, sistem komunikasi serat optik (FTTH), rekayasa frekuensi radio (RF) dan antena mikrostrip, jaringan komputer (CCNA), serta integrasi sistem berbasis Internet of Things (IoT).
           </p>
         </article>
 
@@ -850,22 +1002,22 @@
           <h3 class="item-title">SMK Negeri 1 Pati</h3>
           <div class="item-subtitle">Teknik Komputer dan Jaringan (TKJ)</div>
           <p class="item-desc">
-            Menguasai dasar administrasi jaringan lokal (LAN/WLAN), konfigurasi router dasar, perakitan serta perawatan perangkat keras dan sistem operasi komputer.
+            Menguasai instalasi jaringan lokal (LAN/WLAN), administrasi server dasar, konfigurasi router, serta perakitan dan pemeliharaan perangkat keras komputer.
           </p>
         </article>
       </div>
     </section>
 
-    <!-- 6. 04 • PROJECTS (Strictly 4 Projects) -->
+    <!-- 7. 05 • PROJECTS -->
     <section id="projects" class="glass-panel" aria-label="Projects">
-      <span class="section-tag">04 • Technical Projects &amp; Practicums</span>
+      <span class="section-tag">05 • Technical Projects &amp; Practicums</span>
       <h2 class="section-title">Projects</h2>
       <div class="grid-2">
         <article class="item-card">
           <div class="item-meta">Tugas Akhir • Computer Vision &amp; IoT</div>
-          <h3 class="item-title">Smart Classroom Automation Berbasis YOLO &amp; IoT</h3>
+          <h3 class="item-title">Smart Classroom Berbasis Computer Vision (YOLO) &amp; IoT</h3>
           <p class="item-desc">
-            Sistem otomasi ruang kelas pintar menggunakan deteksi okupansi berbasis Computer Vision (YOLO) pada Raspberry Pi 4 dan mikrokontroler ESP32 untuk mengendalikan lampu, AC, dan proyektor secara otomatis demi efisiensi energi.
+            Otomasi kendali lampu dan AC ruang kelas menggunakan Raspberry Pi 4, mikrokontroler ESP32, dan deteksi okupansi berbasis YOLOv8 untuk efisiensi konsumsi energi listrik.
           </p>
         </article>
 
@@ -873,7 +1025,7 @@
           <div class="item-meta">Proyek IoT &amp; Sistem Keamanan</div>
           <h3 class="item-title">Sistem Deteksi Kebocoran Gas dan Adanya Api</h3>
           <p class="item-desc">
-            Perancangan sistem pemantauan dini berbasis mikrokontroler untuk mendeteksi kebocoran gas berbahaya serta kemunculan titik api secara real-time dengan peringatan dini otomatis.
+            Sistem peringatan dini bahaya kebakaran berbasis mikrokontroler dengan indikator alarm dan notifikasi otomatis saat terdeteksi kebocoran gas maupun titik api.
           </p>
         </article>
 
@@ -881,7 +1033,7 @@
           <div class="item-meta">Praktikum Jaringan Optik Kampus</div>
           <h3 class="item-title">Penyambungan (Splicing) Kabel Fiber Optik di Kampus</h3>
           <p class="item-desc">
-            Praktik pengupasan, pemotongan presisi (<em>cleaving</em>), penyambungan inti serat optik menggunakan <em>fusion splicer</em>, perlindungan sambungan dengan <em>protection sleeve</em>, serta pengukuran redaman sinyal optik.
+            Praktik <em>fusion splicing</em> kabel FO, penataan <em>core</em> pada ODP/closure, perlindungan sambungan, serta pengukuran redaman sinyal menggunakan Optical Power Meter (OPM).
           </p>
         </article>
 
@@ -889,77 +1041,117 @@
           <div class="item-meta">Proyek Rekayasa RF &amp; Antena</div>
           <h3 class="item-title">Perancangan &amp; Pembuatan Antena Mikrostrip Array 2×1</h3>
           <p class="item-desc">
-            Perancangan dimensi patch, simulasi parameter return loss serta pola radiasi, hingga fabrikasi dan pengujian kinerja antena mikrostrip susun (<em>array</em>) 2×1 untuk peningkatan penguatan sinyal nirkabel.
+            Desain dimensi patch, simulasi parameter Return Loss (S11) &amp; VSWR, hingga fabrikasi dan pengujian kinerja antena mikrostrip susun (<em>array</em>) 2×1 untuk penguatan sinyal RF.
+          </p>
+        </article>
+
+        <article class="item-card">
+          <div class="item-meta">Praktikum Manajemen Jaringan</div>
+          <h3 class="item-title">Server Clustering Proxmox VE &amp; MikroTik</h3>
+          <p class="item-desc">
+            Implementasi 2-node cluster virtualisasi Proxmox VE yang terintegrasi dengan routing MikroTik RouterOS dan segmentasi jaringan berbasis VLAN.
+          </p>
+        </article>
+
+        <article class="item-card">
+          <div class="item-meta">Praktikum Sistem Komunikasi Seluler</div>
+          <h3 class="item-title">Analisis Kualitas Sinyal Drive-Test RF 2G/3G/4G</h3>
+          <p class="item-desc">
+            Pengukuran parameter cakupan serta kualitas sinyal radio seluler di lapangan dan evaluasi pemetaan area <em>weak coverage</em>.
           </p>
         </article>
       </div>
     </section>
 
-    <!-- 7. 05 • SKILLS (Without "Sensor" and "HTML") -->
+    <!-- 8. 06 • SKILLS -->
     <section id="skills" class="glass-panel" aria-label="Skills">
-      <span class="section-tag">05 • Core Competencies</span>
+      <span class="section-tag">06 • Core Competencies</span>
       <h2 class="section-title">Skills</h2>
       <div class="grid-2">
         <article class="item-card">
           <h3 class="item-title">Jaringan Telekomunikasi &amp; Fiber Optik</h3>
           <p class="item-desc">
-            Mampu menangani konfigurasi perangkat jaringan, analisis lalu lintas paket data, penyambungan kabel serat optik, serta administrasi logistik material jaringan FTTH.
+            Mampu menangani konfigurasi perangkat jaringan, virtualisasi server, penyambungan kabel serat optik, serta administrasi logistik material jaringan FTTH.
           </p>
           <div class="chip-wrap">
-            <span class="chip">FTTH &amp; Fiber Splicing</span>
-            <span class="chip">MikroTik Routing</span>
-            <span class="chip">Cisco Networking</span>
-            <span class="chip">Wireshark / tcpdump</span>
+            <span class="chip">FTTH / GPON &amp; Fiber Splicing</span>
+            <span class="chip">Cisco CCNA (Routing &amp; VLAN)</span>
+            <span class="chip">MikroTik RouterOS</span>
+            <span class="chip">Proxmox VE Clustering</span>
+            <span class="chip">Linux CLI &amp; tcpdump</span>
             <span class="chip">SAP Goods Movement</span>
           </div>
         </article>
 
         <article class="item-card">
-          <h3 class="item-title">IoT, Pemrograman &amp; Rekayasa RF</h3>
+          <h3 class="item-title">IoT, Rekayasa RF &amp; Soft Skills</h3>
           <p class="item-desc">
-            Terbiasa membangun purwarupa sistem kendali berbasis mikrokontroler, pengolahan data menggunakan Python &amp; MATLAB, serta perancangan antena mikrostrip.
+            Terbiasa membangun purwarupa sistem kendali IoT &amp; Computer Vision, perancangan antena mikrostrip, pengukuran RF, serta dokumentasi teknis yang terstruktur.
           </p>
           <div class="chip-wrap">
-            <span class="chip">ESP32 &amp; Raspberry Pi</span>
-            <span class="chip">Python (Pandas/YOLO)</span>
-            <span class="chip">MATLAB</span>
-            <span class="chip">Linux Terminal</span>
-            <span class="chip">Antena Mikrostrip</span>
+            <span class="chip">ESP32 &amp; Raspberry Pi 4</span>
+            <span class="chip">YOLO Computer Vision</span>
+            <span class="chip">RF Drive-Test 2G/3G/4G</span>
+            <span class="chip">Microstrip Antenna Design</span>
+            <span class="chip">Technical Documentation</span>
+            <span class="chip">Teamwork &amp; Problem Solving</span>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 8. 06 • CERTIFICATES -->
+    <!-- 9. 07 • CERTIFICATES (Dilengkapi Pratinjau Modal & Buka File PDF di GitHub) -->
     <section id="certificates" class="glass-panel" aria-label="Certificates">
-      <span class="section-tag">06 • Certifications &amp; Credentials</span>
+      <span class="section-tag">07 • Certifications &amp; Training</span>
       <h2 class="section-title">Certificates</h2>
       <div class="grid-2">
         <article class="item-card">
-          <div class="item-meta">BNSP • LSP Telekomunikasi</div>
-          <h3 class="item-title">Sertifikasi Kompetensi RF Engineer</h3>
-          <p class="item-desc">Sertifikasi profesi nasional di bidang rekayasa frekuensi radio dan sistem komunikasi nirkabel.</p>
+          <div class="item-meta">Kemkomdigi VSGA • 2025 (24 JP)</div>
+          <h3 class="item-title">Pelatihan Radio Frequency Engineer</h3>
+          <p class="item-desc">Sertifikat pelatihan kompetensi rekayasa frekuensi radio (RF Engineering) dan analisis jaringan komunikasi nirkabel.</p>
+          <div class="cert-actions">
+            <button type="button" class="btn-cert-preview" data-pdf="Sertifikat RFE.pdf" data-title="Sertifikat Pelatihan Radio Frequency Engineer (24 JP)">📄 Pratinjau PDF</button>
+            <a href="Sertifikat RFE.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-link">Buka PDF ↗</a>
+          </div>
         </article>
 
         <article class="item-card">
-          <div class="item-meta">MikroTik Certified</div>
-          <h3 class="item-title">MikroTik Network Certification</h3>
-          <p class="item-desc">Kompetensi konfigurasi routing, firewall, manajemen bandwidth, dan keamanan jaringan berbasis RouterOS.</p>
+          <div class="item-meta">Cisco Networking Academy • 2024</div>
+          <h3 class="item-title">CCNA: Introduction to Networks (ITN)</h3>
+          <p class="item-desc">Sertifikat penyelesaian kursus fundamental arsitektur jaringan, pengalamatan IPv4/IPv6, protokol Ethernet, dan konfigurasi dasar router/switch.</p>
+          <div class="cert-actions">
+            <button type="button" class="btn-cert-preview" data-pdf="ITN_Dias-Evanovianti.pdf" data-title="CCNA: Introduction to Networks — Cisco NetAcad">📄 Pratinjau PDF</button>
+            <a href="ITN_Dias-Evanovianti.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-link">Buka PDF ↗</a>
+          </div>
         </article>
 
         <article class="item-card">
-          <div class="item-meta">Cisco Networking Academy</div>
-          <h3 class="item-title">CCNA, Linux Unhatched &amp; DevNet Associate</h3>
-          <p class="item-desc">Sertifikat penyelesaian kursus jaringan enterprise, administrasi sistem Linux, dan otomasi jaringan.</p>
+          <div class="item-meta">Cisco Networking Academy • 2025</div>
+          <h3 class="item-title">CCNA: Switching, Routing, &amp; Wireless Essentials</h3>
+          <p class="item-desc">Sertifikat kompetensi konfigurasi VLAN, inter-VLAN routing, keamanan jaringan lokal, serta implementasi WLAN enterprise.</p>
+          <div class="cert-actions">
+            <button type="button" class="btn-cert-preview" data-pdf="_certificate_diaseva2951-gmail-com_70de6ca1-e600-4c84-90c3-92e758bdd009.pdf" data-title="CCNA: Switching, Routing, &amp; Wireless Essentials — Cisco">📄 Pratinjau PDF</button>
+            <a href="_certificate_diaseva2951-gmail-com_70de6ca1-e600-4c84-90c3-92e758bdd009.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-link">Buka PDF ↗</a>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div class="item-meta">Cisco Networking Academy • 2024</div>
+          <h3 class="item-title">Linux Unhatched</h3>
+          <p class="item-desc">Sertifikat penyelesaian dasar sistem operasi Linux, navigasi direktori, manajemen hak akses, serta pengoperasian Command Line Interface (CLI).</p>
+          <div class="cert-actions">
+            <button type="button" class="btn-cert-preview" data-pdf="_certificate_diaseva2951-gmail-com_aad74ae3-8fa6-4366-932b-f372da5f44c7.pdf" data-title="Linux Unhatched — Cisco Networking Academy">📄 Pratinjau PDF</button>
+            <a href="_certificate_diaseva2951-gmail-com_aad74ae3-8fa6-4366-932b-f372da5f44c7.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-link">Buka PDF ↗</a>
+          </div>
         </article>
       </div>
     </section>
 
-    <!-- 9. 07 • CONTACT ("Let's Connect!") -->
+    <!-- 10. 08 • CONTACT ("Let's Connect!") -->
     <section id="contact" class="glass-panel" aria-label="Contact">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--champagne-glow);">
         <span>Dias Evanovianti</span>
-        <span>07 • Contact</span>
+        <span>08 • Contact</span>
       </div>
 
       <h2 class="section-title" style="font-size: clamp(2rem, 3.5vw, 2.6rem); margin-bottom: 12px;">Let's Connect!</h2>
@@ -1016,12 +1208,28 @@
     </section>
   </main>
 
-  <!-- 10. Footer -->
+  <!-- 11. Footer -->
   <footer>
     © 2026 Dias Evanovianti — Teknik Telekomunikasi | Politeknik Negeri Semarang
   </footer>
 
-  <!-- 11. Floating Dias AI Assistant -->
+  <!-- Modal Pratinjau Sertifikat PDF -->
+  <div class="pdf-modal" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="pdf-modal-box">
+      <div class="pdf-modal-header">
+        <span class="pdf-modal-title" id="pdfModalTitle">Pratinjau Sertifikat</span>
+        <div class="pdf-modal-controls">
+          <a href="#" id="pdfModalNewTab" target="_blank" rel="noopener noreferrer" class="btn-mini">Buka Tab Baru ↗</a>
+          <button type="button" class="pdf-modal-close" id="pdfModalClose" aria-label="Tutup Pratinjau">&times;</button>
+        </div>
+      </div>
+      <div class="pdf-modal-body">
+        <iframe id="pdfModalFrame" src="" title="Pratinjau Dokumen Sertifikat PDF"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. Floating Dias AI Assistant -->
   <div class="ai-widget">
     <div class="ai-box" id="aiChatBox" role="dialog" aria-label="Dias AI Assistant">
       <div class="ai-header">
@@ -1029,12 +1237,12 @@
         <button type="button" class="ai-close" id="aiCloseBtn" aria-label="Tutup">&times;</button>
       </div>
       <div class="ai-messages" id="aiMessages">
-        <div class="ai-msg bot">Halo! Saya asisten virtual Dias Evanovianti. Silakan tanya apa saja seputar profil, pengalaman magang, proyek telekomunikasi/IoT, atau topik teknis lainnya!</div>
+        <div class="ai-msg bot">Halo! Saya asisten virtual Dias Evanovianti. Silakan tanya apa saja seputar profil, pengalaman magang, proyek telekomunikasi/IoT, atau sertifikasi Dias!</div>
       </div>
       <div class="ai-quick">
         <button type="button" data-q="Ceritakan pengalaman magang dan PKL Dias">Pengalaman</button>
         <button type="button" data-q="Apa saja proyek yang pernah dikerjakan Dias?">Proyek</button>
-        <button type="button" data-q="Apa keahlian utama Dias?">Keahlian</button>
+        <button type="button" data-q="Apa saja sertifikat yang dimiliki Dias?">Sertifikat</button>
       </div>
       <form class="ai-input-row" id="aiForm">
         <input type="text" id="aiInput" placeholder="Ketik pertanyaan..." autocomplete="off" />
@@ -1044,8 +1252,44 @@
     <button type="button" class="ai-toggle" id="aiToggleBtn">✨ Tanya AI tentang Dias</button>
   </div>
 
-  <!-- SCRIPT 1: Luminous Liquid-Silver Rippling Water, Realistic Translucent Obsidian Monarch Butterflies, 3D Network Core, Email Copy & AI Chat -->
+  <!-- SCRIPT 1: Luminous Liquid-Silver Rippling Water, Realistic Translucent Obsidian Monarch Butterflies, 3D Network Core, PDF Modal, Email Copy & AI Chat -->
   <script>
+    // 0. PDF Certificate Modal Viewer
+    (function initPdfModal() {
+      const modal = document.getElementById('pdfModal');
+      const frame = document.getElementById('pdfModalFrame');
+      const titleEl = document.getElementById('pdfModalTitle');
+      const newTabLink = document.getElementById('pdfModalNewTab');
+      const closeBtn = document.getElementById('pdfModalClose');
+
+      document.querySelectorAll('.btn-cert-preview').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const pdfFile = btn.getAttribute('data-pdf');
+          const certTitle = btn.getAttribute('data-title');
+          const encodedUrl = encodeURI(pdfFile);
+
+          titleEl.textContent = certTitle;
+          newTabLink.href = encodedUrl;
+          frame.src = encodedUrl;
+          modal.classList.add('open');
+        });
+      });
+
+      function closeModal() {
+        modal.classList.remove('open');
+        frame.src = '';
+      }
+
+      closeBtn?.addEventListener('click', closeModal);
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+    })();
+
     // 1. Click-to-Copy Email (using execCommand fallback for broad compatibility)
     const copyEmailCard = document.getElementById('copyEmailCard');
     const emailDisplay = document.getElementById('emailDisplay');
@@ -1069,7 +1313,7 @@
       });
     }
 
-    // 2. Luminous Liquid-Silver & Champagne Water Ripples + Realistic Veined Obsidian Crystal Butterflies (image_1a7703.jpg aesthetic)
+    // 2. Luminous Liquid-Silver & Champagne Water Ripples + Realistic Veined Obsidian Crystal Butterflies
     (function initLiquidSilverButterflies() {
       const canvas = document.getElementById('liquidButterflyCanvas');
       if (!canvas) return;
@@ -1083,7 +1327,6 @@
         h = canvas.height = window.innerHeight;
       });
 
-      // Specular water bokeh highlights (bright white & warm rose-champagne glints)
       const bokehGlints = Array.from({ length: 65 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -1093,7 +1336,6 @@
         warm: Math.random() > 0.45
       }));
 
-      // Translucent black crystal monarch butterflies with radiating water ripples
       const butterflyCount = w < 768 ? 7 : 12;
       const butterflies = Array.from({ length: butterflyCount }, (_, idx) => ({
         x: (w / butterflyCount) * idx + Math.random() * 90,
@@ -1105,7 +1347,7 @@
         flapSpeed: 0.055 + Math.random() * 0.035,
         angle: (Math.random() - 0.5) * 0.75,
         ripplePhase: Math.random() * 10,
-        blurDepth: idx % 4 === 0 ? 1.4 : 0 // subtle depth-of-field variation
+        blurDepth: idx % 4 === 0 ? 1.4 : 0
       }));
 
       let t = 0;
@@ -1113,7 +1355,6 @@
       function drawLuminousWater(time) {
         ctx.clearRect(0, 0, w, h);
 
-        // Soft liquid-silver caustic ribbons across the water surface
         for (let i = 0; i < 9; i++) {
           const yCenter = (h / 8) * i;
           ctx.beginPath();
@@ -1135,7 +1376,6 @@
           ctx.stroke();
         }
 
-        // Specular sunlight bokeh highlights sparkling on water crests
         bokehGlints.forEach((g) => {
           g.phase += g.speed;
           const intensity = Math.max(0, Math.sin(g.phase));
@@ -1160,7 +1400,6 @@
       }
 
       function drawVeinedObsidianButterfly(b, time) {
-        // 1. Concentric silver-white & shadow water ripples radiating around each butterfly
         for (let rIdx = 0; rIdx < 3; rIdx++) {
           const progress = (time * 0.28 + b.ripplePhase + rIdx * 0.33) % 1;
           const rx = b.size * (1.1 + progress * 2.5);
@@ -1176,7 +1415,6 @@
           ctx.stroke();
         }
 
-        // Soft water reflection shadow beneath butterfly
         ctx.save();
         ctx.translate(b.x + 4, b.y + 10);
         ctx.rotate(b.angle);
@@ -1186,7 +1424,6 @@
         ctx.fill();
         ctx.restore();
 
-        // 2. Butterfly body & translucent veined obsidian crystal wings
         const flap = 0.42 + Math.abs(Math.cos(b.wingPhase)) * 0.58;
         const s = b.size;
 
@@ -1201,7 +1438,6 @@
           ctx.save();
           ctx.scale(side * flap, 1);
 
-          // Upper Forewing (Monarch silhouette with smoked crystal translucency)
           const foreGrad = ctx.createLinearGradient(0, -s * 0.95, s * 1.5, s * 0.25);
           foreGrad.addColorStop(0, 'rgba(12, 13, 17, 0.92)');
           foreGrad.addColorStop(0.38, 'rgba(42, 44, 52, 0.44)');
@@ -1219,7 +1455,6 @@
           ctx.strokeStyle = 'rgba(10, 11, 15, 0.94)';
           ctx.stroke();
 
-          // Delicate Monarch Wing Veins on Forewing
           ctx.strokeStyle = 'rgba(12, 13, 18, 0.85)';
           ctx.lineWidth = 1.25;
           ctx.beginPath();
@@ -1233,7 +1468,6 @@
           ctx.quadraticCurveTo(s * 0.62, s * 0.05, s * 1.24, s * 0.08);
           ctx.stroke();
 
-          // Lower Hindwing (Scalloped translucent obsidian crystal)
           const hindGrad = ctx.createLinearGradient(0, 0, s * 1.12, s * 1.15);
           hindGrad.addColorStop(0, 'rgba(12, 13, 17, 0.88)');
           hindGrad.addColorStop(0.55, 'rgba(54, 56, 65, 0.38)');
@@ -1250,7 +1484,6 @@
           ctx.strokeStyle = 'rgba(10, 11, 15, 0.92)';
           ctx.stroke();
 
-          // Delicate Wing Veins on Hindwing
           ctx.strokeStyle = 'rgba(12, 13, 18, 0.8)';
           ctx.lineWidth = 1.15;
           ctx.beginPath();
@@ -1260,7 +1493,6 @@
           ctx.quadraticCurveTo(s * 0.4, s * 0.66, s * 0.66, s * 1.02);
           ctx.stroke();
 
-          // Sparkling Silver & Rose-Pink Glitter Specks along Wing Borders
           const glitters = [
             { gx: s * 1.32, gy: -s * 0.56, r: 1.8 },
             { gx: s * 1.38, gy: -s * 0.32, r: 1.5 },
@@ -1283,19 +1515,16 @@
           ctx.restore();
         });
 
-        // Obsidian Thorax, Abdomen & Delicate Antennae
         ctx.beginPath();
         ctx.ellipse(0, s * 0.16, 2.5, s * 0.46, 0, 0, Math.PI * 2);
         ctx.fillStyle = '#090A0E';
         ctx.fill();
 
-        // Thorax silver shimmer dot
         ctx.beginPath();
         ctx.arc(0, -s * 0.04, 1.3, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
         ctx.fill();
 
-        // Curved Antennae
         ctx.beginPath();
         ctx.moveTo(-1, -s * 0.26);
         ctx.quadraticCurveTo(-s * 0.22, -s * 0.66, -s * 0.34, -s * 0.74);
@@ -1443,19 +1672,19 @@
     function offlineFallbackReply(q) {
       const t = q.toLowerCase();
       if (t.includes('pengalaman') || t.includes('magang') || t.includes('pkl') || t.includes('telkom') || t.includes('btc')) {
-        return 'Dias pernah magang industri di PT Telkom Akses Pati (Divisi Service Operation / SO) menangani pengelolaan & administrasi material jaringan FTTH via SAP, Telegram, dan Lensa, serta PKL SMK di BTC Pati untuk instalasi software dan servis laptop (ganti harddisk/SSD & keyboard).';
+        return 'Dias pernah magang industri di PT Telkom Akses Pati (Divisi Service Operation / SO) menangani pengelolaan & administrasi material jaringan FTTH via SAP (Goods Movement), Telegram, dan Lensa, serta PKL SMK di BTC Pati untuk instalasi software dan servis laptop (ganti harddisk/SSD & keyboard).';
       }
       if (t.includes('proyek') || t.includes('project') || t.includes('splicing') || t.includes('antena') || t.includes('gas') || t.includes('yolo')) {
-        return 'Proyek yang dikerjakan Dias meliputi: (1) Smart Classroom Automation Berbasis YOLO & IoT (Tugas Akhir), (2) Sistem Deteksi Kebocoran Gas dan Adanya Api, (3) Penyambungan (Splicing) Kabel Fiber Optik di kampus, serta (4) Perancangan & Pembuatan Antena Mikrostrip Array 2×1.';
+        return 'Proyek & praktikum Dias meliputi: (1) Smart Classroom Berbasis YOLO & IoT, (2) Sistem Deteksi Kebocoran Gas dan Adanya Api, (3) Penyambungan (Splicing) Kabel Fiber Optik di Kampus, (4) Perancangan & Pembuatan Antena Mikrostrip Array 2×1, (5) Server Clustering Proxmox VE & MikroTik, serta (6) Analisis Kualitas Sinyal Drive-Test RF 2G/3G/4G.';
       }
       if (t.includes('keahlian') || t.includes('skill')) {
-        return 'Keahlian utama Dias mencakup jaringan FTTH & Fiber Splicing, MikroTik Routing, Cisco Networking, Wireshark/tcpdump, SAP Goods Movement, ESP32 & Raspberry Pi, Python (Pandas/YOLO), MATLAB, Linux Terminal, dan Antena Mikrostrip.';
+        return 'Keahlian utama Dias mencakup FTTH / GPON & Fiber Splicing, Cisco CCNA (Routing, Switching, VLAN), RF Drive-Test 2G/3G/4G & Microstrip Antenna Design, MikroTik RouterOS, Proxmox VE Clustering, Linux CLI, ESP32 & Raspberry Pi 4, YOLO Computer Vision, serta SAP Web Portal.';
       }
       if (t.includes('pendidikan') || t.includes('kuliah') || t.includes('polines') || t.includes('smk')) {
         return 'Dias Evanovianti (NIM 4.31.23.1.06) adalah mahasiswa Program Studi Teknik Telekomunikasi di Politeknik Negeri Semarang (2023 — Sekarang) dan lulusan Teknik Komputer dan Jaringan (TKJ) dari SMK Negeri 1 Pati.';
       }
       if (t.includes('sertifikat') || t.includes('cert')) {
-        return 'Dias memiliki sertifikasi kompetensi RF Engineer (BNSP / LSP Telekomunikasi), MikroTik Network Certification, serta sertifikat Cisco Networking Academy (CCNA, Linux Unhatched & DevNet Associate).';
+        return 'Dias memiliki sertifikat Pelatihan Radio Frequency Engineer (Kemkomdigi VSGA 24 JP - 2025), Cisco CCNA: Introduction to Networks (2024), CCNA: Switching, Routing, & Wireless Essentials (2025), serta Linux Unhatched (2024) yang PDF-nya dapat dibuka langsung di bagian Certificates.';
       }
       return 'Dias Evanovianti (NIM 4.31.23.1.06) adalah mahasiswa Teknik Telekomunikasi Politeknik Negeri Semarang. Hubungi Dias via WhatsApp (+62 858 7872 4478), email diaseva2951@gmail.com, atau LinkedIn linkedin.com/in/dias-evanovianti.';
     }
