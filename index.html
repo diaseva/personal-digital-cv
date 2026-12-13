@@ -1027,6 +1027,11 @@
       backdrop-filter: blur(14px);
     }
 
+    /* Hidden A4 Print Fallback Layout (Only visible when Ctrl+P is triggered directly) */
+    #atsPrintLayout {
+      display: none;
+    }
+
     @media (max-width: 960px) {
       .hero-grid,
       .bento-2,
@@ -1063,30 +1068,118 @@
       }
     }
 
+    @page {
+      size: A4 portrait;
+      margin: 12mm 14mm;
+    }
+
     @media print {
       #liquidButterflyCanvas,
-      #networkCoreCanvas,
       .preview-banner,
-      .navbar,
-      .upload-photo-btn,
-      .filter-bar,
+      header.navbar,
+      main,
+      footer,
+      .modal-backdrop,
       .ai-launcher,
-      .ai-chat-window {
+      .ai-chat-window,
+      .toast {
         display: none !important;
       }
-      body {
+
+      html, body {
         background: #FFFFFF !important;
-        color: #0F172A !important;
+        color: #1F2937 !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        font-size: 9.4pt !important;
+        line-height: 1.45 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
       }
-      .glass-panel {
+
+      #atsPrintLayout {
+        display: block !important;
         background: #FFFFFF !important;
-        border: 1px solid #CBD5E1 !important;
-        box-shadow: none !important;
-        color: #0F172A !important;
+        color: #1F2937 !important;
+        width: 100% !important;
       }
-      .hero-title, .section-title, .card-title {
-        -webkit-text-fill-color: #0F172A !important;
-        color: #0F172A !important;
+
+      .ats-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 18px;
+        margin-bottom: 12px;
+      }
+
+      .ats-name {
+        font-size: 21pt;
+        font-weight: 800;
+        color: #111827;
+        text-transform: uppercase;
+        line-height: 1.1;
+        margin-bottom: 3px;
+      }
+
+      .ats-subtitle {
+        font-size: 9.8pt;
+        font-weight: 600;
+        color: #4B5563;
+        margin-bottom: 8px;
+      }
+
+      .ats-contacts {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 8.6pt;
+        color: #374151;
+      }
+
+      .ats-photo {
+        width: 26mm;
+        height: 33mm;
+        object-fit: cover;
+        border: 1px solid #D1D5DB;
+        flex-shrink: 0;
+      }
+
+      .ats-sec {
+        margin-bottom: 10px;
+      }
+
+      .ats-sec-title {
+        font-size: 9.2pt;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #111827;
+        border-bottom: 1.2px solid #9CA3AF;
+        padding-bottom: 3px;
+        margin-bottom: 6px;
+      }
+
+      .ats-row-head {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+        color: #111827;
+        font-size: 9.1pt;
+        margin-bottom: 2px;
+      }
+
+      .ats-list {
+        padding-left: 15px;
+        margin-bottom: 5px;
+      }
+
+      .ats-two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px 20px;
+        padding-left: 15px;
+        font-size: 8.7pt;
       }
     }
   </style>
@@ -1102,7 +1195,7 @@
       <strong>SELAMAT DATANG DI DIGITAL CV DIAS EVANOVIANTI</strong>
     </div>
     <div>
-      <button type="button" class="btn-mini" onclick="window.print()">Cetak / Simpan PDF</button>
+      <a href="cv-hvs.html" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">Cetak / Simpan PDF</a>
     </div>
   </div>
 
@@ -1586,11 +1679,11 @@
           </div>
 
           <!-- WhatsApp -->
-          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="contact-capsule">
+          <a href="https://wa.me/6285878724478" target="_blank" rel="noopener noreferrer" class="contact-capsule">
             <span style="display: inline-flex; align-items: center;" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             </span>
-            <span>0812-3456-7890 ↗</span>
+            <span>+62 858 7872 4478 ↗</span>
           </a>
 
           <!-- LinkedIn -->
@@ -1600,22 +1693,6 @@
             </span>
             <span>linkedin.com/in/dias-evanovianti ↗</span>
           </a>
-
-          <!-- Instagram -->
-          <a href="https://instagram.com/username_anda" target="_blank" rel="noopener noreferrer" class="contact-capsule">
-            <span style="display: inline-flex; align-items: center;" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-            </span>
-            <span>@username_anda ↗</span>
-          </a>
-
-          <!-- GitHub -->
-          <a href="https://github.com/diaseva" target="_blank" rel="noopener noreferrer" class="contact-capsule">
-            <span style="display: inline-flex; align-items: center;" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-            </span>
-            <span>github.com/diaseva ↗</span>
-          </a>
         </div>
       </div>
     </section>
@@ -1624,6 +1701,84 @@
   <footer>
     <p>&copy; 2026 Dias Evanovianti &mdash; Teknik Telekomunikasi | Politeknik Negeri Semarang</p>
   </footer>
+
+  <!-- ATS A4 Print Layout (Cadangan jika halaman ini langsung di-Ctrl+P) -->
+  <section id="atsPrintLayout" aria-label="Versi Cetak CV Formal A4">
+    <div class="ats-header">
+      <div>
+        <h1 class="ats-name">DIAS EVANOVIANTI</h1>
+        <div class="ats-subtitle">Teknik Telekomunikasi | Politeknik Negeri Semarang</div>
+        <ul class="ats-contacts">
+          <li>📞 +62 858 7872 4478</li>
+          <li>✉️ diaseva2951@gmail.com</li>
+          <li>🔗 linkedin.com/in/dias-evanovianti</li>
+        </ul>
+      </div>
+      <img src="foto-dias.jpg" alt="Foto Dias Evanovianti" class="ats-photo" onerror="this.style.display='none'" />
+    </div>
+
+    <div class="ats-sec">
+      <div class="ats-sec-title">PROFIL</div>
+      <p style="text-align: justify; font-size: 9pt;">
+        Mahasiswa Program Studi Teknik Telekomunikasi Politeknik Negeri Semarang dengan latar belakang Teknik Komputer dan Jaringan (TKJ) dari SMK Negeri 1 Pati. Berkompetensi dalam manajemen jaringan komputer, fiber optik (FTTH &amp; <em>fusion splicing</em>), rekayasa frekuensi radio (RF), antena mikrostrip, serta integrasi Internet of Things (IoT) dan Edge Computer Vision.
+      </p>
+    </div>
+
+    <div class="ats-sec">
+      <div class="ats-sec-title">PENGALAMAN KERJA</div>
+      <div class="ats-row-head">
+        <span>Praktik Kerja Lapangan — Service Operation (SO) di PT Telkom Akses Pati</span>
+        <span>Pati, Jawa Tengah</span>
+      </div>
+      <ul class="ats-list">
+        <li>Mengelola validasi pengeluaran dan rekonsiliasi logistik material jaringan FTTH melalui portal web <strong>SAP (Goods Movement)</strong>.</li>
+        <li>Memverifikasi permintaan material teknisi lapangan sesuai nomor kontrak dan work order serta menyusun laporan harian operasional tim.</li>
+      </ul>
+
+      <div class="ats-row-head">
+        <span>Praktik Kerja Lapangan (PKL SMK) di BTC Pati — Pusat Service dan Sparepart Laptop</span>
+        <span>Pati, Jawa Tengah</span>
+      </div>
+      <ul class="ats-list">
+        <li>Melakukan instalasi sistem operasi (Windows), driver perangkat keras, serta perangkat lunak aplikasi pendukung.</li>
+        <li>Melakukan pembongkaran unit laptop untuk diagnosis kerusakan dan penggantian komponen <strong>harddisk (HDD/SSD)</strong> serta <strong>keyboard</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="ats-sec">
+      <div class="ats-sec-title">PENDIDIKAN</div>
+      <div class="ats-row-head">
+        <span>Politeknik Negeri Semarang (POLINES) — Program Studi Teknik Telekomunikasi</span>
+        <span>2023 – Sekarang</span>
+      </div>
+      <div class="ats-row-head">
+        <span>SMK Negeri 1 Pati — Jurusan Teknik Komputer dan Jaringan (TKJ)</span>
+        <span>Lulusan TKJ</span>
+      </div>
+    </div>
+
+    <div class="ats-sec">
+      <div class="ats-sec-title">PROYEK &amp; PRAKTIKUM</div>
+      <ul class="ats-two-col">
+        <li><strong>Smart Classroom YOLO &amp; IoT:</strong> Otomasi kendali lampu dan AC menggunakan Raspberry Pi 4 &amp; ESP32.</li>
+        <li><strong>Deteksi Kebocoran Gas &amp; Api:</strong> Sistem peringatan dini bahaya kebakaran berbasis mikrokontroler.</li>
+        <li><strong>Splicing Kabel Fiber Optik:</strong> Penyambungan <em>fusion splicing</em> FO, manajemen ODP, &amp; uji redaman OPM.</li>
+        <li><strong>Antena Mikrostrip Array 2×1:</strong> Perancangan patch, simulasi Return Loss S11 &amp; VSWR, hingga fabrikasi.</li>
+        <li><strong>Server Clustering Proxmox &amp; MikroTik:</strong> Virtualisasi 2-node cluster dan routing VLAN.</li>
+        <li><strong>Drive-Test RF Seluler:</strong> Analisis kualitas sinyal dan evaluasi cakupan jaringan radio.</li>
+      </ul>
+    </div>
+
+    <div class="ats-sec">
+      <div class="ats-sec-title">KEAHLIAN &amp; SERTIFIKASI</div>
+      <ul class="ats-two-col">
+        <li><strong>Radio Frequency Engineer (24 JP)</strong> — Kemkomdigi VSGA (2025)</li>
+        <li><strong>CCNA: Introduction to Networks</strong> — Cisco NetAcad (2024)</li>
+        <li><strong>CCNA: Switching, Routing, &amp; Wireless Essentials</strong> — Cisco (2025)</li>
+        <li><strong>Linux Unhatched</strong> — Cisco Networking Academy (2024)</li>
+      </ul>
+    </div>
+  </section>
 
   <!-- Modal Viewer Sertifikat PDF -->
   <div class="modal-backdrop" id="certModal" role="dialog" aria-modal="true" aria-labelledby="modalCertTitle">
@@ -2179,8 +2334,8 @@
       if (text.includes('skill') || text.includes('keahlian') || text.includes('kemampuan')) {
         return 'Keahlian Dias mencakup FTTH / Fiber Splicing, Cisco CCNA (ITN & SRWE), RF Drive-Test, MikroTik, Proxmox VE, Linux CLI, ESP32 & Raspberry Pi 4, YOLO Computer Vision, Microstrip Antenna Design, serta SAP Portal.';
       }
-      if (text.includes('kontak') || text.includes('email') || text.includes('hubungi') || text.includes('github') || text.includes('wa')) {
-        return 'Anda dapat menghubungi Dias melalui email diaseva2951@gmail.com, WhatsApp, LinkedIn, Instagram, atau melihat repository GitHub di github.com/diaseva pada bagian Contact.';
+      if (text.includes('kontak') || text.includes('email') || text.includes('hubungi') || text.includes('linkedin') || text.includes('wa')) {
+        return 'Anda dapat menghubungi Dias melalui email diaseva2951@gmail.com, WhatsApp +62 858 7872 4478, atau LinkedIn linkedin.com/in/dias-evanovianti pada bagian Contact.';
       }
       return 'Dias Evanovianti adalah mahasiswa Teknik Telekomunikasi Politeknik Negeri Semarang (lulusan TKJ SMK Negeri 1 Pati) dengan pengalaman PKL di PT Telkom Akses Pati dan BTC Pati. Silakan tanyakan detail Proyek, Pengalaman PKL, Pendidikan, atau Sertifikasi!';
     }
