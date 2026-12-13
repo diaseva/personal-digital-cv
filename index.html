@@ -799,53 +799,7 @@
       font-size: 0.82rem;
       cursor: pointer;
     }
-
-    /* Click-Triggered Burst of Translucent Obsidian Crystal Butterflies */
-    .click-butterfly {
-      position: fixed;
-      pointer-events: none;
-      z-index: 99999;
-      width: 34px;
-      height: 34px;
-      transform: translate(-50%, -50%);
-      animation: butterflyFlyUp 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .click-butterfly svg {
-      width: 100%;
-      height: 100%;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.38)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.95));
-      animation: butterflyFlap 0.2s ease-in-out infinite alternate;
-    }
-
-    @keyframes butterflyFlap {
-      0% { transform: scaleX(1) rotate(-7deg); }
-      100% { transform: scaleX(0.3) rotate(7deg); }
-    }
-
-    @keyframes butterflyFlyUp {
-      0% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
-      }
-      18% {
-        opacity: 1;
-        transform: translate(calc(-50% + var(--dx1)), calc(-50% + var(--dy1))) scale(1.05) rotate(var(--rot));
-      }
-      100% {
-        opacity: 0;
-        transform: translate(calc(-50% + var(--dx2)), calc(-50% + var(--dy2))) scale(0.75) rotate(calc(var(--rot) * 1.7));
-      }
-    }
-
-    @media (max-width: 820px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .info-grid-4 {
-        grid-template-columns: 1fr;
-      }
-    }
+     }
   </style>
 </head>
 <body>
@@ -1718,48 +1672,6 @@
 
     document.querySelectorAll('.ai-quick button').forEach((btn) => {
       btn.addEventListener('click', () => handleAiAsk(btn.getAttribute('data-q')));
-    });
-  </script>
-
-  <!-- SCRIPT 2: Click-Triggered Burst of Sparkling Translucent Obsidian Butterflies -->
-  <script>
-    document.addEventListener('click', function (e) {
-      const count = 4;
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement('div');
-        el.className = 'click-butterfly';
-        el.style.left = e.clientX + 'px';
-        el.style.top = e.clientY + 'px';
-
-        const angle = (-Math.PI / 2) + (Math.random() - 0.5) * 2.2;
-        const dist1 = 24 + Math.random() * 22;
-        const dist2 = 80 + Math.random() * 70;
-        const rot = (Math.random() - 0.5) * 52;
-
-        el.style.setProperty('--dx1', (Math.cos(angle) * dist1).toFixed(1) + 'px');
-        el.style.setProperty('--dy1', (Math.sin(angle) * dist1).toFixed(1) + 'px');
-        el.style.setProperty('--dx2', (Math.cos(angle) * dist2).toFixed(1) + 'px');
-        el.style.setProperty('--dy2', (Math.sin(angle) * dist2 - 22).toFixed(1) + 'px');
-        el.style.setProperty('--rot', rot.toFixed(1) + 'deg');
-
-        el.innerHTML = `
-          <svg viewBox="0 0 64 64" fill="none">
-            <path d="M32 30 C22 10, 4 12, 8 30 C10 38, 22 38, 32 34 Z" fill="rgba(14, 16, 22, 0.85)" stroke="#0B0C10" stroke-width="2"/>
-            <path d="M32 30 C42 10, 60 12, 56 30 C54 38, 42 38, 32 34 Z" fill="rgba(14, 16, 22, 0.85)" stroke="#0B0C10" stroke-width="2"/>
-            <path d="M32 34 C20 36, 10 46, 16 54 C22 58, 30 48, 32 38 Z" fill="rgba(22, 25, 34, 0.8)" stroke="#0B0C10" stroke-width="1.8"/>
-            <path d="M32 34 C44 36, 54 46, 48 54 C42 58, 34 48, 32 38 Z" fill="rgba(22, 25, 34, 0.8)" stroke="#0B0C10" stroke-width="1.8"/>
-            <path d="M32 30 L14 20 M32 30 L50 20 M32 34 L18 46 M32 34 L46 46" stroke="#0B0C10" stroke-width="1.2"/>
-            <circle cx="14" cy="21" r="1.8" fill="#FFFFFF"/>
-            <circle cx="50" cy="21" r="1.8" fill="#FFFFFF"/>
-            <circle cx="18" cy="46" r="1.5" fill="#FFD6E0"/>
-            <circle cx="46" cy="46" r="1.5" fill="#FFD6E0"/>
-            <line x1="32" y1="22" x2="32" y2="44" stroke="#090A0E" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-        `;
-
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1500);
-      }
     });
   </script>
 </body>
