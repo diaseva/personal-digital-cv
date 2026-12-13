@@ -22,7 +22,7 @@
       { "@type": "CollegeOrUniversity", "name": "Politeknik Negeri Semarang" },
       { "@type": "EducationalOrganization", "name": "SMK Negeri 1 Pati" }
     ],
-    "knowsAbout": ["Telecommunications Engineering", "FTTH", "Fiber Optic Splicing", "RF Engineering", "Microstrip Antenna", "Internet of Things", "Computer Vision", "Network Management"]
+    "knowsAbout": ["Telecommunications Engineering", "FTTH", "Fiber Optic Splicing", "RF Engineering", "Microstrip Antenna", "Internet of Things", "Computer Vision", "Network Management", "CCNA", "Linux"]
   }
   </script>
 
@@ -31,14 +31,14 @@
       --bg-chrome-deep: #141820;
       --bg-chrome-mid: #232934;
       --bg-chrome-light: #353E4D;
-      --glass-smoked: rgba(18, 22, 30, 0.68);
-      --glass-card: rgba(24, 29, 39, 0.74);
-      --border-subtle: rgba(255, 255, 255, 0.16);
-      --border-glow: rgba(255, 255, 255, 0.38);
+      --glass-smoked: rgba(18, 22, 30, 0.72);
+      --glass-card: rgba(24, 29, 39, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.18);
+      --border-glow: rgba(255, 255, 255, 0.42);
       --silver-bright: #F1F5F9;
       --champagne-glow: #F3DFC1;
       --text-primary: #FFFFFF;
-      --text-secondary: #CBD5E1;
+      --text-secondary: #E2E8F0;
       --text-muted: #94A3B8;
       --font-sans: 'Inter', sans-serif;
       --font-display: 'Plus Jakarta Sans', sans-serif;
@@ -58,14 +58,14 @@
     body {
       font-family: var(--font-sans);
       color: var(--text-primary);
-      background: radial-gradient(circle at 20% 15%, #374050 0%, #202632 45%, #11151C 100%);
+      background: linear-gradient(145deg, #c9c3c6 0%, #9b959a 35%, #5b575d 72%, #242228 100%);
       min-height: 100vh;
       line-height: 1.65;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Background Canvas 3D Liquid Chrome & Butterflies */
+    /* Background Canvas Liquid Silver-Champagne & Obsidian Butterflies */
     #liquidButterflyCanvas {
       position: fixed;
       inset: 0;
@@ -111,13 +111,13 @@
       border-radius: 999px;
       border: none;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.18);
+      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.22);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-mini:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.32);
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.36);
     }
 
     /* Sticky Navbar */
@@ -125,7 +125,7 @@
       position: sticky;
       top: 0;
       z-index: 18;
-      background: rgba(16, 20, 28, 0.78);
+      background: rgba(16, 20, 28, 0.82);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
@@ -199,7 +199,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: 22px;
       padding: 32px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     .section-tag {
@@ -317,7 +317,7 @@
 
     /* Right Card: 3D Interconnected Network Core + 4 Info Boxes */
     .network-card {
-      background: rgba(14, 18, 26, 0.78);
+      background: rgba(14, 18, 26, 0.8);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
       padding: 20px;
@@ -333,8 +333,8 @@
       height: 195px;
       border-radius: 14px;
       overflow: hidden;
-      background: radial-gradient(circle at center, rgba(243, 223, 193, 0.12) 0%, rgba(12, 16, 24, 0.92) 75%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at center, rgba(243, 223, 193, 0.14) 0%, rgba(12, 16, 24, 0.94) 75%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     #networkCoreCanvas {
@@ -363,8 +363,8 @@
     }
 
     .info-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 12px;
       padding: 11px 13px;
     }
@@ -400,6 +400,9 @@
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
       padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
@@ -462,29 +465,120 @@
       color: #F8FAFC;
     }
 
-    /* Certificates */
+    /* Certificates & PDF Preview Buttons */
+    .cert-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .cert-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(243, 223, 193, 0.12);
+      border: 1px solid rgba(243, 223, 193, 0.3);
+      color: var(--champagne-glow);
+    }
+
     .cert-actions {
-      margin-top: 14px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
 
     .btn-cert {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.8rem;
       font-weight: 600;
       padding: 7px 14px;
       border-radius: 999px;
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
       border: 1px solid var(--border-glow);
       cursor: pointer;
-      transition: background 0.2s ease;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
 
     .btn-cert:hover {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .btn-cert.primary-pdf {
+      background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 100%);
+      color: #0F172A;
+      border-color: #FFFFFF;
+    }
+
+    /* PDF Modal Viewer */
+    .pdf-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(8, 11, 17, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pdf-modal.open {
+      display: flex;
+    }
+
+    .pdf-modal-box {
+      width: 100%;
+      max-width: 920px;
+      height: 86vh;
+      background: #141820;
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .pdf-modal-header {
+      padding: 13px 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-modal-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #FFFFFF;
+    }
+
+    .pdf-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pdf-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #232934;
     }
 
     /* Footer */
@@ -496,7 +590,7 @@
       color: var(--text-secondary);
       font-size: 0.86rem;
       border-top: 1px solid var(--border-subtle);
-      background: rgba(12, 15, 22, 0.75);
+      background: rgba(12, 15, 22, 0.8);
     }
 
     /* Floating Dias AI Widget */
@@ -646,37 +740,37 @@
       cursor: pointer;
     }
 
-    /* Efek Kupu-Kupu Saat Klik */
+    /* Efek Kupu-Kupu Kristal Hitam Saat Klik */
     .click-butterfly {
       position: fixed;
       pointer-events: none;
-      z-index: 9999;
-      width: 28px;
-      height: 28px;
+      z-index: 99999;
+      width: 34px;
+      height: 34px;
       transform: translate(-50%, -50%);
-      animation: butterflyFlyUp 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: butterflyFlyUp 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .click-butterfly svg {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
-      animation: butterflyFlap 0.22s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 12px rgba(243, 210, 224, 0.65));
+      animation: butterflyFlap 0.2s ease-in-out infinite alternate;
     }
 
     @keyframes butterflyFlap {
       0% { transform: scaleX(1) rotate(-8deg); }
-      100% { transform: scaleX(0.32) rotate(8deg); }
+      100% { transform: scaleX(0.3) rotate(8deg); }
     }
 
     @keyframes butterflyFlyUp {
       0% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+        transform: translate(-50%, -50%) scale(0.45) rotate(0deg);
       }
-      15% {
+      16% {
         opacity: 1;
-        transform: translate(calc(-50% + var(--dx1)), calc(-50% + var(--dy1))) scale(1) rotate(var(--rot));
+        transform: translate(calc(-50% + var(--dx1)), calc(-50% + var(--dy1))) scale(1.05) rotate(var(--rot));
       }
       100% {
         opacity: 0;
@@ -692,7 +786,7 @@
   </style>
 </head>
 <body>
-  <!-- Kanvas Latar Belakang 3D Liquid Chrome & Kupu-Kupu -->
+  <!-- Kanvas Latar Belakang Air Perak-Champagne & Kupu-Kupu Kristal Hitam -->
   <canvas id="liquidButterflyCanvas" aria-hidden="true"></canvas>
 
   <!-- Bilah Sapaan Atas -->
@@ -779,25 +873,29 @@
       <h2 class="section-title">Experience</h2>
       <div class="grid-2">
         <article class="item-card">
-          <div class="item-meta">Magang Industri • Divisi Service Operation (SO)</div>
-          <h3 class="item-title">PT Telkom Akses Pati</h3>
-          <div class="item-subtitle">FTTH Logistics & Material Administration</div>
-          <ul class="item-list">
-            <li>Mengelola pencatatan dan rekonsiliasi stok material jaringan Fiber To The Home (FTTH) seperti kabel dropcore, ODP, konektor SC, dan tiang akses.</li>
-            <li>Memvalidasi permintaan material dari teknisi lapangan melalui Telegram dan aplikasi Lensa beserta bukti dokumentasi pemasangan.</li>
-            <li>Melakukan input dan pelaporan transaksi pengeluaran material (<em>Goods Movement</em>) pada portal sistem SAP secara akurat.</li>
-          </ul>
+          <div>
+            <div class="item-meta">Magang Industri • Divisi Service Operation (SO)</div>
+            <h3 class="item-title">PT Telkom Akses Pati</h3>
+            <div class="item-subtitle">FTTH Logistics & Material Administration</div>
+            <ul class="item-list">
+              <li>Mengelola pencatatan dan rekonsiliasi stok material jaringan Fiber To The Home (FTTH) seperti kabel dropcore, ODP, konektor SC, dan tiang akses.</li>
+              <li>Memvalidasi permintaan material dari teknisi lapangan melalui Telegram dan aplikasi Lensa beserta bukti dokumentasi pemasangan.</li>
+              <li>Melakukan input dan pelaporan transaksi pengeluaran material (<em>Goods Movement</em>) pada portal sistem SAP secara akurat.</li>
+            </ul>
+          </div>
         </article>
 
         <article class="item-card">
-          <div class="item-meta">Praktik Kerja Lapangan (PKL SMK)</div>
-          <h3 class="item-title">BTC Pati — Pusat Service Dan Sparepart Laptop</h3>
-          <div class="item-subtitle">Teknisi Perangkat Keras & Lunak Komputer</div>
-          <ul class="item-list">
-            <li>Melakukan instalasi sistem operasi, driver perangkat keras, serta aplikasi produktivitas pada laptop pelanggan.</li>
-            <li>Melakukan pembongkaran unit laptop untuk diagnosis kerusakan komponen internal.</li>
-            <li>Menangani penggantian komponen perangkat keras seperti harddisk/SSD dan keyboard laptop dengan rapi.</li>
-          </ul>
+          <div>
+            <div class="item-meta">Praktik Kerja Lapangan (PKL SMK)</div>
+            <h3 class="item-title">BTC Pati — Pusat Service Dan Sparepart Laptop</h3>
+            <div class="item-subtitle">Teknisi Perangkat Keras & Lunak Komputer</div>
+            <ul class="item-list">
+              <li>Melakukan instalasi sistem operasi, driver perangkat keras, serta aplikasi produktivitas pada laptop pelanggan.</li>
+              <li>Melakukan pembongkaran unit laptop untuk diagnosis kerusakan komponen internal.</li>
+              <li>Menangani penggantian komponen perangkat keras seperti harddisk/SSD dan keyboard laptop dengan rapi.</li>
+            </ul>
+          </div>
         </article>
       </div>
     </section>
@@ -808,21 +906,25 @@
       <h2 class="section-title">Education</h2>
       <div class="grid-2">
         <article class="item-card">
-          <div class="item-meta">2023 — Sekarang</div>
-          <h3 class="item-title">Politeknik Negeri Semarang</h3>
-          <div class="item-subtitle">Program Studi Teknik Telekomunikasi</div>
-          <p class="item-desc">
-            Mempelajari manajemen jaringan telekomunikasi, sistem komunikasi serat optik (FTTH), rekayasa frekuensi radio (RF) dan antena, jaringan komputer (CCNA), serta integrasi sistem berbasis Internet of Things (IoT).
-          </p>
+          <div>
+            <div class="item-meta">2023 — Sekarang</div>
+            <h3 class="item-title">Politeknik Negeri Semarang</h3>
+            <div class="item-subtitle">Program Studi Teknik Telekomunikasi</div>
+            <p class="item-desc">
+              Mempelajari manajemen jaringan telekomunikasi, sistem komunikasi serat optik (FTTH), rekayasa frekuensi radio (RF) dan antena, jaringan komputer (CCNA), serta integrasi sistem berbasis Internet of Things (IoT).
+            </p>
+          </div>
         </article>
 
         <article class="item-card">
-          <div class="item-meta">Lulusan Sekolah Menengah Kejuruan</div>
-          <h3 class="item-title">SMK Negeri 1 Pati</h3>
-          <div class="item-subtitle">Teknik Komputer dan Jaringan (TKJ)</div>
-          <p class="item-desc">
-            Menguasai dasar administrasi jaringan lokal (LAN/WLAN), konfigurasi router dasar, perakitan serta perawatan perangkat keras dan sistem operasi komputer.
-          </p>
+          <div>
+            <div class="item-meta">Lulusan Sekolah Menengah Kejuruan</div>
+            <h3 class="item-title">SMK Negeri 1 Pati</h3>
+            <div class="item-subtitle">Teknik Komputer dan Jaringan (TKJ)</div>
+            <p class="item-desc">
+              Menguasai dasar administrasi jaringan lokal (LAN/WLAN), konfigurasi router dasar, perakitan serta perawatan perangkat keras dan sistem operasi komputer.
+            </p>
+          </div>
         </article>
       </div>
     </section>
@@ -833,35 +935,43 @@
       <h2 class="section-title">Projects</h2>
       <div class="grid-2">
         <article class="item-card">
-          <div class="item-meta">Tugas Akhir • Computer Vision & IoT</div>
-          <h3 class="item-title">Smart Classroom Automation Berbasis YOLO & IoT</h3>
-          <p class="item-desc">
-            Sistem otomasi ruang kelas pintar menggunakan deteksi okupansi berbasis Computer Vision (YOLO) pada Raspberry Pi 4 dan mikrokontroler ESP32 untuk mengendalikan lampu, AC, dan proyektor secara otomatis demi efisiensi energi.
-          </p>
+          <div>
+            <div class="item-meta">Tugas Akhir • Computer Vision & IoT</div>
+            <h3 class="item-title">Smart Classroom Automation Berbasis YOLO & IoT</h3>
+            <p class="item-desc">
+              Sistem otomasi ruang kelas pintar menggunakan deteksi okupansi berbasis Computer Vision (YOLO) pada Raspberry Pi 4 dan mikrokontroler ESP32 untuk mengendalikan lampu, AC, dan proyektor secara otomatis demi efisiensi energi.
+            </p>
+          </div>
         </article>
 
         <article class="item-card">
-          <div class="item-meta">Proyek IoT & Sistem Keamanan</div>
-          <h3 class="item-title">Sistem Deteksi Kebocoran Gas dan Adanya Api</h3>
-          <p class="item-desc">
-            Perancangan sistem pemantauan dini berbasis mikrokontroler untuk mendeteksi kebocoran gas berbahaya serta kemunculan titik api secara real-time dengan peringatan dini otomatis.
-          </p>
+          <div>
+            <div class="item-meta">Proyek IoT & Sistem Keamanan</div>
+            <h3 class="item-title">Sistem Deteksi Kebocoran Gas dan Adanya Api</h3>
+            <p class="item-desc">
+              Perancangan sistem pemantauan dini berbasis mikrokontroler untuk mendeteksi kebocoran gas berbahaya serta kemunculan titik api secara real-time dengan peringatan dini otomatis.
+            </p>
+          </div>
         </article>
 
         <article class="item-card">
-          <div class="item-meta">Praktikum Jaringan Optik Kampus</div>
-          <h3 class="item-title">Penyambungan (Splicing) Kabel Fiber Optik di Kampus</h3>
-          <p class="item-desc">
-            Praktik pengupasan, pemotongan presisi (<em>cleaving</em>), penyambungan inti serat optik menggunakan <em>fusion splicer</em>, perlindungan sambungan dengan <em>protection sleeve</em>, serta pengukuran redaman sinyal optik.
-          </p>
+          <div>
+            <div class="item-meta">Praktikum Jaringan Optik Kampus</div>
+            <h3 class="item-title">Penyambungan (Splicing) Kabel Fiber Optik di Kampus</h3>
+            <p class="item-desc">
+              Praktik pengupasan, pemotongan presisi (<em>cleaving</em>), penyambungan inti serat optik menggunakan <em>fusion splicer</em>, perlindungan sambungan dengan <em>protection sleeve</em>, serta pengukuran redaman sinyal optik.
+            </p>
+          </div>
         </article>
 
         <article class="item-card">
-          <div class="item-meta">Proyek Rekayasa RF & Antena</div>
-          <h3 class="item-title">Perancangan & Pembuatan Antena Mikrostrip Array 2×1</h3>
-          <p class="item-desc">
-            Perancangan dimensi patch, simulasi parameter return loss serta pola radiasi, hingga fabrikasi dan pengujian kinerja antena mikrostrip susun (<em>array</em>) 2×1 untuk peningkatan penguatan sinyal nirkabel.
-          </p>
+          <div>
+            <div class="item-meta">Proyek Rekayasa RF & Antena</div>
+            <h3 class="item-title">Perancangan & Pembuatan Antena Mikrostrip Array 2×1</h3>
+            <p class="item-desc">
+              Perancangan dimensi patch, simulasi parameter return loss serta pola radiasi, hingga fabrikasi dan pengujian kinerja antena mikrostrip susun (<em>array</em>) 2×1 untuk peningkatan penguatan sinyal nirkabel.
+            </p>
+          </div>
         </article>
       </div>
     </section>
@@ -872,56 +982,119 @@
       <h2 class="section-title">Skills</h2>
       <div class="grid-2">
         <article class="item-card">
-          <h3 class="item-title">Jaringan Telekomunikasi & Fiber Optik</h3>
-          <p class="item-desc">
-            Mampu menangani konfigurasi perangkat jaringan, analisis lalu lintas paket data, penyambungan kabel serat optik, serta administrasi logistik material jaringan FTTH.
-          </p>
-          <div class="chip-wrap">
-            <span class="chip">FTTH & Fiber Splicing</span>
-            <span class="chip">MikroTik Routing</span>
-            <span class="chip">Cisco Networking</span>
-            <span class="chip">Wireshark / tcpdump</span>
-            <span class="chip">SAP Goods Movement</span>
+          <div>
+            <h3 class="item-title">Jaringan Telekomunikasi & Fiber Optik</h3>
+            <p class="item-desc">
+              Mampu menangani konfigurasi perangkat jaringan, analisis lalu lintas paket data, penyambungan kabel serat optik, serta administrasi logistik material jaringan FTTH.
+            </p>
+            <div class="chip-wrap">
+              <span class="chip">FTTH & Fiber Splicing</span>
+              <span class="chip">MikroTik Routing</span>
+              <span class="chip">Cisco Networking</span>
+              <span class="chip">Wireshark / tcpdump</span>
+              <span class="chip">SAP Goods Movement</span>
+            </div>
           </div>
         </article>
 
         <article class="item-card">
-          <h3 class="item-title">IoT, Pemrograman & Rekayasa RF</h3>
-          <p class="item-desc">
-            Terbiasa membangun purwarupa sistem kendali berbasis mikrokontroler, pengolahan data menggunakan Python & MATLAB, serta perancangan antena mikrostrip.
-          </p>
-          <div class="chip-wrap">
-            <span class="chip">ESP32 & Raspberry Pi</span>
-            <span class="chip">Python (Pandas/YOLO)</span>
-            <span class="chip">MATLAB</span>
-            <span class="chip">Linux Terminal</span>
-            <span class="chip">Antena Mikrostrip</span>
+          <div>
+            <h3 class="item-title">IoT, Pemrograman & Rekayasa RF</h3>
+            <p class="item-desc">
+              Terbiasa membangun purwarupa sistem kendali berbasis mikrokontroler, pengolahan data menggunakan Python & MATLAB, serta perancangan antena mikrostrip.
+            </p>
+            <div class="chip-wrap">
+              <span class="chip">ESP32 & Raspberry Pi</span>
+              <span class="chip">Python (Pandas/YOLO)</span>
+              <span class="chip">MATLAB</span>
+              <span class="chip">Linux Terminal</span>
+              <span class="chip">Antena Mikrostrip</span>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 6. CERTIFICATES -->
+    <!-- 6. CERTIFICATES (DENGAN PRATINJAU PDF LANGSUNG) -->
     <section id="certificates" class="glass-panel" aria-label="Certificates">
-      <span class="section-tag">06 • Certifications & Credentials</span>
+      <span class="section-tag">06 • Certifications & Credentials (PDF Verified)</span>
       <h2 class="section-title">Certificates</h2>
       <div class="grid-2">
+        <!-- Sertifikat 1: Radio Frequency Engineer (VSGA Komdigi 2025) -->
         <article class="item-card">
-          <div class="item-meta">BNSP • LSP Telekomunikasi</div>
-          <h3 class="item-title">Sertifikasi Kompetensi RF Engineer</h3>
-          <p class="item-desc">Sertifikasi profesi nasional di bidang rekayasa frekuensi radio dan sistem komunikasi nirkabel.</p>
+          <div>
+            <div class="item-meta">KOMDIGI Digital Talent Scholarship • 12–13 Agustus 2025</div>
+            <h3 class="item-title">Pelatihan Radio Frequency Engineer (VSGA)</h3>
+            <div class="item-subtitle">BPSDMP Yogyakarta • 24 Jam Pelatihan</div>
+            <p class="item-desc">
+              Pelatihan nasional meliputi analisis <em>drivetest</em> jaringan 2G/3G/4G, pengukuran <em>user experience</em>, monitoring alarm Base Station & Cell Level, serta rekomendasi optimasi fisik sistem antena.
+            </p>
+            <div class="cert-badge-row">
+              <span class="cert-tag">No: 193107501110-10/VSGA/BLSDM.Komdigi/2025</span>
+              <span class="cert-tag">Tanda Tangan Elektronik BSrE</span>
+            </div>
+          </div>
+          <div class="cert-actions">
+            <button type="button" class="btn-cert primary-pdf" onclick="openPdfModal('Sertifikat RFE.pdf', 'Sertifikat Pelatihan Radio Frequency Engineer (VSGA Komdigi 2025)')">👁️ Lihat PDF</button>
+            <a href="Sertifikat RFE.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert">↗ Buka File PDF</a>
+          </div>
         </article>
 
+        <!-- Sertifikat 2: CCNA Introduction to Networks -->
         <article class="item-card">
-          <div class="item-meta">MikroTik Certified</div>
-          <h3 class="item-title">MikroTik Network Certification</h3>
-          <p class="item-desc">Kompetensi konfigurasi routing, firewall, manajemen bandwidth, dan keamanan jaringan berbasis RouterOS.</p>
+          <div>
+            <div class="item-meta">Cisco Networking Academy • 23 April 2026</div>
+            <h3 class="item-title">CCNA: Introduction to Networks (ITN)</h3>
+            <div class="item-subtitle">Politeknik Negeri Semarang • Instructor: Muhammad Anif</div>
+            <p class="item-desc">
+              Sertifikasi dasar arsitektur jaringan komputer, protokol TCP/IP, pengalamatan IPv4/IPv6, konfigurasi dasar switch dan router Cisco, serta keamanan jaringan dasar.
+            </p>
+            <div class="cert-badge-row">
+              <span class="cert-tag">Cert ID: 192dfd07-e606-445b-a317-e3cf49e027db</span>
+            </div>
+          </div>
+          <div class="cert-actions">
+            <button type="button" class="btn-cert primary-pdf" onclick="openPdfModal('ITN_Dias-Evanovianti.pdf', 'CCNA: Introduction to Networks — Dias Evanovianti')">👁️ Lihat PDF</button>
+            <a href="ITN_Dias-Evanovianti.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert">↗ Buka File PDF</a>
+          </div>
         </article>
 
+        <!-- Sertifikat 3: CCNA Switching, Routing, and Wireless Essentials -->
         <article class="item-card">
-          <div class="item-meta">Cisco Networking Academy</div>
-          <h3 class="item-title">CCNA, Linux Unhatched & DevNet Associate</h3>
-          <p class="item-desc">Sertifikat penyelesaian kursus jaringan enterprise, administrasi sistem Linux, dan otomasi jaringan.</p>
+          <div>
+            <div class="item-meta">Cisco Networking Academy • 17 Juni 2025</div>
+            <h3 class="item-title">CCNA: Switching, Routing, and Wireless Essentials</h3>
+            <div class="item-subtitle">Politeknik Negeri Semarang • Instructor: Ari Sriyanto Nugroho</div>
+            <p class="item-desc">
+              Sertifikasi kompetensi konfigurasi VLAN, Spanning Tree Protocol (STP), EtherChannel, routing statis/dinamis, keamanan layer 2, serta implementasi jaringan nirkabel (WLAN).
+            </p>
+            <div class="cert-badge-row">
+              <span class="cert-tag">Cisco NetAcad Verified</span>
+            </div>
+          </div>
+          <div class="cert-actions">
+            <button type="button" class="btn-cert primary-pdf" onclick="openPdfModal('_certificate_diaseva2951-gmail-com_70de6ca1-e600-4c84-90c3-92e758bdd009.pdf', 'CCNA: Switching, Routing, and Wireless Essentials')">👁️ Lihat PDF</button>
+            <a href="_certificate_diaseva2951-gmail-com_70de6ca1-e600-4c84-90c3-92e758bdd009.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert">↗ Buka File PDF</a>
+          </div>
+        </article>
+
+        <!-- Sertifikat 4: Linux Unhatched -->
+        <article class="item-card">
+          <div>
+            <div class="item-meta">Cisco Networking Academy • 18 Desember 2024</div>
+            <h3 class="item-title">Linux Unhatched</h3>
+            <div class="item-subtitle">Politeknik Negeri Semarang • Instructor: Catur Budi Waluyo</div>
+            <p class="item-desc">
+              Sertifikasi penguasaan dasar sistem operasi Linux, navigasi struktur direktori, manajemen hak akses file, serta eksekusi perintah dasar pada antarmuka terminal (CLI).
+            </p>
+            <div class="cert-badge-row">
+              <span class="cert-tag">Cisco NetAcad Verified</span>
+            </div>
+          </div>
+          <div class="cert-actions">
+            <button type="button" class="btn-cert primary-pdf" onclick="openPdfModal('_certificate_diaseva2951-gmail-com_aad74ae3-8fa6-4366-932b-f372da5f44c7.pdf', 'Linux Unhatched — Cisco Networking Academy')">👁️ Lihat PDF</button>
+            <a href="_certificate_diaseva2951-gmail-com_aad74ae3-8fa6-4366-932b-f372da5f44c7.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert">↗ Buka File PDF</a>
+          </div>
         </article>
       </div>
     </section>
@@ -987,6 +1160,20 @@
     </section>
   </main>
 
+  <!-- Modal Pratinjau Sertifikat PDF -->
+  <div class="pdf-modal" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="pdf-modal-box">
+      <div class="pdf-modal-header">
+        <span class="pdf-modal-title" id="pdfModalTitle">Pratinjau Sertifikat PDF</span>
+        <div class="pdf-modal-actions">
+          <a id="pdfExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-mini">↗ Buka / Unduh PDF</a>
+          <button type="button" class="btn-cert" onclick="closePdfModal()">✕ Tutup</button>
+        </div>
+      </div>
+      <iframe id="pdfViewerFrame" class="pdf-frame" src="" title="Pratinjau Dokumen Sertifikat PDF"></iframe>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer>
     © 2026 Dias Evanovianti — Teknik Telekomunikasi | Politeknik Negeri Semarang
@@ -1000,12 +1187,12 @@
         <button type="button" class="ai-close" id="aiCloseBtn" aria-label="Tutup">×</button>
       </div>
       <div class="ai-messages" id="aiMessages">
-        <div class="ai-msg bot">Halo! Saya asisten virtual Dias Evanovianti. Silakan tanya apa saja seputar profil, pengalaman magang, proyek telekomunikasi/IoT, atau topik teknis lainnya!</div>
+        <div class="ai-msg bot">Halo! Saya asisten virtual Dias Evanovianti. Silakan tanya apa saja seputar profil, pengalaman magang, proyek telekomunikasi/IoT, sertifikat, atau topik teknis lainnya!</div>
       </div>
       <div class="ai-quick">
         <button type="button" data-q="Ceritakan pengalaman magang dan PKL Dias">Pengalaman</button>
         <button type="button" data-q="Apa saja proyek yang pernah dikerjakan Dias?">Proyek</button>
-        <button type="button" data-q="Apa keahlian utama Dias?">Keahlian</button>
+        <button type="button" data-q="Apa saja sertifikat yang dimiliki Dias?">Sertifikat</button>
       </div>
       <form class="ai-input-row" id="aiForm">
         <input type="text" id="aiInput" placeholder="Ketik pertanyaan..." autocomplete="off" />
@@ -1015,8 +1202,36 @@
     <button type="button" class="ai-toggle" id="aiToggleBtn">✨ Tanya AI tentang Dias</button>
   </div>
 
-  <!-- SCRIPT 1: Animasi 3D Latar Belakang, 3D Network Core, Copy Email & AI Chat -->
+  <!-- SCRIPT 1: PDF Modal, Copy Email, Background Liquid Silver & Butterflies, 3D Core & AI -->
   <script>
+    // 0. PDF Modal Viewer
+    const pdfModal = document.getElementById('pdfModal');
+    const pdfViewerFrame = document.getElementById('pdfViewerFrame');
+    const pdfModalTitle = document.getElementById('pdfModalTitle');
+    const pdfExternalLink = document.getElementById('pdfExternalLink');
+
+    function openPdfModal(fileUrl, title) {
+      if (!pdfModal || !pdfViewerFrame) return;
+      pdfModalTitle.textContent = title;
+      pdfViewerFrame.src = encodeURI(fileUrl);
+      pdfExternalLink.href = encodeURI(fileUrl);
+      pdfModal.classList.add('open');
+    }
+
+    function closePdfModal() {
+      if (!pdfModal || !pdfViewerFrame) return;
+      pdfModal.classList.remove('open');
+      pdfViewerFrame.src = '';
+    }
+
+    pdfModal?.addEventListener('click', (e) => {
+      if (e.target === pdfModal) closePdfModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && pdfModal?.classList.contains('open')) closePdfModal();
+    });
+
     // 1. Copy Email
     const copyEmailCard = document.getElementById('copyEmailCard');
     const emailDisplay = document.getElementById('emailDisplay');
@@ -1029,7 +1244,7 @@
       });
     }
 
-    // 2. Background 3D Liquid Chrome Ripples & Flying Obsidian Butterflies
+    // 2. Background Liquid Silver-Champagne Water Ripples & Obsidian Butterflies
     (function initLiquidButterflies() {
       const canvas = document.getElementById('liquidButterflyCanvas');
       if (!canvas) return;
@@ -1042,72 +1257,132 @@
         h = canvas.height = window.innerHeight;
       });
 
-      const butterflies = Array.from({ length: 14 }, () => ({
+      const sparkles = Array.from({ length: 42 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        size: 14 + Math.random() * 16,
-        vx: (Math.random() - 0.5) * 0.7,
-        vy: -0.25 - Math.random() * 0.45,
+        r: 1.5 + Math.random() * 4.5,
         phase: Math.random() * Math.PI * 2,
-        flapSpeed: 0.08 + Math.random() * 0.06
+        pink: Math.random() > 0.65
+      }));
+
+      const butterflies = Array.from({ length: 9 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        size: 20 + Math.random() * 22,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: -0.18 - Math.random() * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        flapSpeed: 0.055 + Math.random() * 0.04,
+        rot: (Math.random() - 0.5) * 0.7
       }));
 
       let t = 0;
       function draw() {
-        t += 0.015;
+        t += 0.016;
         ctx.clearRect(0, 0, w, h);
 
-        // Subtle liquid chrome shimmer waves
-        for (let i = 0; i < 4; i++) {
+        // Soft glossy liquid-silver & rose-champagne waves
+        for (let i = 0; i < 6; i++) {
           ctx.beginPath();
-          const baseY = (h * 0.22) * (i + 1);
-          for (let x = 0; x <= w; x += 28) {
-            const y = baseY + Math.sin(x * 0.004 + t + i) * 26 + Math.cos(x * 0.009 - t * 0.8) * 12;
+          const baseY = (h / 5) * i;
+          for (let x = 0; x <= w; x += 24) {
+            const y = baseY + Math.sin(x * 0.0045 + t + i * 1.1) * 32 + Math.cos(x * 0.009 - t * 0.7) * 14;
             if (x === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
-          ctx.strokeStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.05)' : 'rgba(243, 223, 193, 0.045)';
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.14)' : 'rgba(247, 214, 224, 0.12)';
+          ctx.lineWidth = 3;
           ctx.stroke();
         }
 
-        // Draw 3D Obsidian Butterflies
-        butterflies.forEach((b) => {
-          b.phase += b.flapSpeed;
-          b.x += b.vx + Math.sin(t + b.phase * 0.3) * 0.35;
-          b.y += b.vy;
+        // Bokeh water glints
+        sparkles.forEach((s) => {
+          const pulse = 0.25 + 0.75 * Math.abs(Math.sin(t * 1.4 + s.phase));
+          const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 3.2);
+          if (s.pink) {
+            grad.addColorStop(0, `rgba(255, 228, 238, ${(0.85 * pulse).toFixed(2)})`);
+            grad.addColorStop(1, 'rgba(255, 228, 238, 0)');
+          } else {
+            grad.addColorStop(0, `rgba(255, 255, 255, ${(0.9 * pulse).toFixed(2)})`); grad.addColorStop(1, 'rgba(255, 255, 255, 0)'); } ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 3.2, 0, Math.PI * 2); ctx.fill(); });  // Translucent Obsidian Monarch Butterflies + Concentric Water Ripples butterflies.forEach((b) => { b.phase += b.flapSpeed; b.x += b.vx + Math.sin(t + b.phase * 0.25) * 0.3; b.y += b.vy;  if (b.y < -60) { b.y = h + 60; b.x = Math.random() * w; } if (b.x < -60) b.x = w + 60; if (b.x > w + 60) b.x = -60;  // Concentric water ripples around butterfly for (let rIdx = 1; rIdx <= 2; rIdx++) { const rippleRadius = b.size * (1.25 + rIdx * 0.55) + Math.sin(t * 2 + b.phase + rIdx) * 4; ctx.beginPath(); ctx.ellipse(b.x, b.y + 4, rippleRadius, rippleRadius * 0.62, 0, 0, Math.PI * 2); ctx.strokeStyle = `rgba(255, 255, 255, ${(0.22 / rIdx).toFixed(2)})`;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+          }
 
-          if (b.y < -40) { b.y = h + 40; b.x = Math.random() * w; }
-          if (b.x < -40) b.x = w + 40;
-          if (b.x > w + 40) b.x = -40;
-
-          const flap = Math.abs(Math.cos(b.phase)) * 0.85 + 0.15;
+          const flap = Math.abs(Math.cos(b.phase)) * 0.72 + 0.28;
           ctx.save();
           ctx.translate(b.x, b.y);
-          ctx.rotate(Math.sin(t + b.phase * 0.2) * 0.25);
+          ctx.rotate(b.rot + Math.sin(t + b.phase * 0.2) * 0.15);
 
-          // Left & Right Crystal Wings
           [-1, 1].forEach((dir) => {
             ctx.save();
             ctx.scale(dir * flap, 1);
+
+            // Upper forewing (translucent smoky obsidian)
             ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.bezierCurveTo(b.size * 0.9, -b.size * 1.1, b.size * 1.6, -b.size * 0.2, b.size * 0.95, b.size * 0.45);
-            ctx.bezierCurveTo(b.size * 1.2, b.size * 0.95, b.size * 0.35, b.size * 1.05, 0, b.size * 0.3);
+            ctx.moveTo(0, -2);
+            ctx.bezierCurveTo(b.size * 0.55, -b.size * 1.15, b.size * 1.65, -b.size * 0.95, b.size * 1.45, -b.size * 0.08);
+            ctx.bezierCurveTo(b.size * 1.2, b.size * 0.28, b.size * 0.45, b.size * 0.22, 0, 0.08 * b.size);
             ctx.closePath();
-            ctx.fillStyle = 'rgba(15, 19, 27, 0.72)';
+            ctx.fillStyle = 'rgba(15, 17, 22, 0.56)';
             ctx.fill();
-            ctx.strokeStyle = 'rgba(241, 245, 249, 0.55)';
+            ctx.strokeStyle = 'rgba(10, 12, 16, 0.92)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Lower hindwing
+            ctx.beginPath();
+            ctx.moveTo(0, 0.06 * b.size);
+            ctx.bezierCurveTo(b.size * 0.85, b.size * 0.12, b.size * 1.18, b.size * 0.85, b.size * 0.58, b.size * 1.05);
+            ctx.bezierCurveTo(b.size * 0.2, b.size * 1.12, b.size * 0.08, b.size * 0.55, 0, 0.22 * b.size);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(18, 20, 26, 0.52)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(10, 12, 16, 0.88)';
+            ctx.lineWidth = 1.7;
+            ctx.stroke();
+
+            // Inner wing veins
+            ctx.beginPath();
+            ctx.moveTo(0, -1);
+            ctx.lineTo(b.size * 1.15, -b.size * 0.58);
+            ctx.moveTo(0, 0);
+            ctx.lineTo(b.size * 1.18, -b.size * 0.15);
+            ctx.moveTo(0, 2);
+            ctx.lineTo(b.size * 0.72, b.size * 0.65);
+            ctx.strokeStyle = 'rgba(12, 14, 18, 0.75)';
             ctx.lineWidth = 1.1;
             ctx.stroke();
 
-            // Wing sparkle
-            ctx.beginPath();
-            ctx.arc(b.size * 0.72, -b.size * 0.25, 1.3, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-            ctx.fill();
+            // Glitter sparkles on wing margin
+            [
+              [b.size * 1.28, -b.size * 0.62],
+              [b.size * 1.32, -b.size * 0.22],
+              [b.size * 0.78, b.size * 0.72],
+              [b.size * 0.45, -b.size * 0.55]
+            ].forEach(([gx, gy], idx) => {
+              ctx.beginPath();
+              ctx.arc(gx, gy, idx % 2 === 0 ? 1.5 : 1.1, 0, Math.PI * 2);
+              ctx.fillStyle = idx % 2 === 0 ? 'rgba(255, 255, 255, 0.92)' : 'rgba(255, 214, 232, 0.9)';
+              ctx.fill();
+            });
+
             ctx.restore();
           });
+
+          // Thorax & antennae
+          ctx.beginPath();
+          ctx.ellipse(0, 0.06 * b.size, 1.8, b.size * 0.34, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#090A0F';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(-1, -b.size * 0.25);
+          ctx.quadraticCurveTo(-b.size * 0.28, -b.size * 0.68, -b.size * 0.42, -b.size * 0.72);
+          ctx.moveTo(1, -b.size * 0.25);
+          ctx.quadraticCurveTo(b.size * 0.28, -b.size * 0.68, b.size * 0.42, -b.size * 0.72);
+          ctx.strokeStyle = '#090A0F';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
 
           ctx.restore();
         });
@@ -1175,7 +1450,6 @@
           };
         });
 
-        // Draw connections
         for (let i = 0; i < projected.length; i++) {
           for (let j = i + 1; j < projected.length; j++) {
             const dx = projected[i].px - projected[j].px;
@@ -1186,40 +1460,7 @@
               ctx.beginPath();
               ctx.moveTo(projected[i].px, projected[i].py);
               ctx.lineTo(projected[j].px, projected[j].py);
-              ctx.strokeStyle = `rgba(243, 223, 193, ${alpha.toFixed(2)})`;
-              ctx.lineWidth = 1;
-              ctx.stroke();
-            }
-          }
-        }
-
-        // Draw nodes
-        projected.forEach((p) => {
-          ctx.beginPath();
-          ctx.arc(p.px, p.py, 2.6 * p.scale, 0, Math.PI * 2);
-          ctx.fillStyle = p.z > 0 ? '#FFFFFF' : 'rgba(203, 213, 225, 0.5)';
-          ctx.fill();
-        });
-
-        requestAnimationFrame(render);
-      }
-      render();
-    })();
-
-    // 4. Dias AI Assistant (Connected to /api/chat with offline fallback)
-    const aiToggleBtn = document.getElementById('aiToggleBtn');
-    const aiChatBox = document.getElementById('aiChatBox');
-    const aiCloseBtn = document.getElementById('aiCloseBtn');
-    const aiForm = document.getElementById('aiForm');
-    const aiInput = document.getElementById('aiInput');
-    const aiMessages = document.getElementById('aiMessages');
-
-    aiToggleBtn?.addEventListener('click', () => aiChatBox.classList.toggle('open'));
-    aiCloseBtn?.addEventListener('click', () => aiChatBox.classList.remove('open'));
-
-    function appendAiBubble(text, sender) {
-      const div = document.createElement('div');
-      div.className = `ai-msg ${sender}`;
+              ctx.strokeStyle = `rgba(243, 223, 193, ${alpha.toFixed(2)})`; ctx.lineWidth = 1; ctx.stroke(); } } }  projected.forEach((p) => { ctx.beginPath(); ctx.arc(p.px, p.py, 2.6 * p.scale, 0, Math.PI * 2); ctx.fillStyle = p.z > 0 ? '#FFFFFF' : 'rgba(203, 213, 225, 0.5)'; ctx.fill(); });  requestAnimationFrame(render); } render(); })();  // 4. Dias AI Assistant (Connected to /api/chat with offline fallback) const aiToggleBtn = document.getElementById('aiToggleBtn'); const aiChatBox = document.getElementById('aiChatBox'); const aiCloseBtn = document.getElementById('aiCloseBtn'); const aiForm = document.getElementById('aiForm'); const aiInput = document.getElementById('aiInput'); const aiMessages = document.getElementById('aiMessages');  aiToggleBtn?.addEventListener('click', () => aiChatBox.classList.toggle('open')); aiCloseBtn?.addEventListener('click', () => aiChatBox.classList.remove('open'));  function appendAiBubble(text, sender) { const div = document.createElement('div'); div.className = `ai-msg ${sender}`;
       div.textContent = text;
       aiMessages.appendChild(div);
       aiMessages.scrollTop = aiMessages.scrollHeight;
@@ -1234,8 +1475,8 @@
       if (t.includes('proyek') || t.includes('project')) {
         return 'Proyek yang dikerjakan Dias meliputi: Smart Classroom Automation (YOLO & IoT), Sistem Deteksi Kebocoran Gas dan Api, Penyambungan (Splicing) Kabel Fiber Optik di kampus, serta Antena Mikrostrip Array 2×1.';
       }
-      if (t.includes('keahlian') || t.includes('skill')) {
-        return 'Keahlian utama Dias mencakup jaringan FTTH & splicing FO, MikroTik, Cisco (CCNA), Wireshark/tcpdump, SAP Goods Movement, ESP32/Raspberry Pi, Python, MATLAB, dan perancangan Antena Mikrostrip.';
+      if (t.includes('sertifikat') || t.includes('certificate')) {
+        return 'Dias memiliki 4 sertifikat terverifikasi PDF: Pelatihan Radio Frequency Engineer (VSGA Komdigi 2025), CCNA: Introduction to Networks (2026), CCNA: Switching, Routing, and Wireless Essentials (2025), dan Linux Unhatched (2024).';
       }
       return 'Dias Evanovianti adalah mahasiswa Teknik Telekomunikasi Politeknik Negeri Semarang. Hubungi Dias via WhatsApp (+62 858 7872 4478) atau email diaseva2951@gmail.com.';
     }
@@ -1272,7 +1513,7 @@
     });
   </script>
 
-  <!-- SCRIPT 2: Efek Muncul Kupu-Kupu Kristal Saat Klik -->
+  <!-- SCRIPT 2: Efek Muncul Kupu-Kupu Kristal Hitam Saat Klik -->
   <script>
     document.addEventListener('click', function (e) {
       const count = 4;
@@ -1295,20 +1536,6 @@
 
         el.innerHTML = `
           <svg viewBox="0 0 64 64" fill="none">
-            <path d="M32 30 C22 10, 4 12, 8 30 C10 38, 22 38, 32 34 Z" fill="rgba(18, 22, 30, 0.9)" stroke="#E2E8F0" stroke-width="1.8"/>
-            <path d="M32 30 C42 10, 60 12, 56 30 C54 38, 42 38, 32 34 Z" fill="rgba(18, 22, 30, 0.9)" stroke="#E2E8F0" stroke-width="1.8"/>
-            <path d="M32 34 C20 36, 10 46, 16 54 C22 58, 30 48, 32 38 Z" fill="rgba(28, 34, 46, 0.88)" stroke="#CBD5E1" stroke-width="1.5"/>
-            <path d="M32 34 C44 36, 54 46, 48 54 C42 58, 34 48, 32 38 Z" fill="rgba(28, 34, 46, 0.88)" stroke="#CBD5E1" stroke-width="1.5"/>
-            <circle cx="16" cy="22" r="1.6" fill="#FFFFFF"/>
-            <circle cx="48" cy="22" r="1.6" fill="#FFFFFF"/>
-            <line x1="32" y1="22" x2="32" y2="44" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        `;
-
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1400);
-      }
-    });
-  </script>
-</body>
-</html>
+            <path d="M32 30 C22 10, 4 12, 8 30 C10 38, 22 38, 32 34 Z" fill="rgba(14, 16, 22, 0.78)" stroke="#090A0F" stroke-width="2"/>
+            <path d="M32 30 C42 10, 60 12, 56 30 C54 38, 42 38, 32 34 Z" fill="rgba(14, 16, 22, 0.78)" stroke="#090A0F" stroke-width="2"/>
+            <path d="M32 34 C20 36, 10 46, 16 54 C22 58, 30 48, 32 38 Z
