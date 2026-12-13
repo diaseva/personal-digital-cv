@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dias Evanovianti — Personal Digital CV</title>
-  <meta name="description" content="Personal Digital CV Dias Evanovianti — Mahasiswa Teknik Telekomunikasi Politeknik Negeri Semarang." />
+  <meta name="description" content="Personal Digital CV Dias Evanovianti (NIM 4.31.23.1.06) — Teknik Telekomunikasi | Politeknik Negeri Semarang." />
+  <meta name="keywords" content="Dias Evanovianti, Teknik Telekomunikasi, Polines, FTTH, Fiber Splicing, Antena Mikrostrip, IoT, YOLO, Digital CV" />
+  <meta name="author" content="Dias Evanovianti" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -17,29 +19,32 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Dias Evanovianti",
+    "identifier": "4.31.23.1.06",
     "jobTitle": "Telecommunications Engineering Student & IoT Enthusiast",
     "alumniOf": [
       { "@type": "CollegeOrUniversity", "name": "Politeknik Negeri Semarang" },
       { "@type": "EducationalOrganization", "name": "SMK Negeri 1 Pati" }
     ],
-    "knowsAbout": ["Telecommunications Engineering", "FTTH", "Fiber Optic Splicing", "RF Engineering", "Microstrip Antenna", "Internet of Things", "Computer Vision", "Network Management", "CCNA", "Linux"]
+    "knowsAbout": ["Telecommunications Engineering", "FTTH", "Fiber Optic Splicing", "RF Engineering", "Microstrip Antenna", "Internet of Things", "Computer Vision", "Network Management"]
   }
   </script>
 
   <style>
     :root {
-      --bg-chrome-deep: #141820;
-      --bg-chrome-mid: #232934;
-      --bg-chrome-light: #353E4D;
-      --glass-smoked: rgba(18, 22, 30, 0.72);
-      --glass-card: rgba(24, 29, 39, 0.78);
-      --border-subtle: rgba(255, 255, 255, 0.18);
-      --border-glow: rgba(255, 255, 255, 0.42);
-      --silver-bright: #F1F5F9;
-      --champagne-glow: #F3DFC1;
+      --water-silver-light: #E8E6E8;
+      --water-champagne: #DFD5D4;
+      --water-slate-deep: #8C8B94;
+      --glass-smoked: rgba(14, 17, 24, 0.78);
+      --glass-smoked-hover: rgba(18, 22, 31, 0.86);
+      --glass-card: rgba(20, 24, 34, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.24);
+      --border-glow: rgba(255, 236, 240, 0.55);
+      --silver-bright: #F8FAFC;
+      --champagne-glow: #F7DCE0;
+      --diamond-ice: #E0F2FE;
       --text-primary: #FFFFFF;
       --text-secondary: #E2E8F0;
-      --text-muted: #94A3B8;
+      --text-muted: #CBD5E1;
       --font-sans: 'Inter', sans-serif;
       --font-display: 'Plus Jakarta Sans', sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -51,21 +56,23 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       font-family: var(--font-sans);
       color: var(--text-primary);
-      background: linear-gradient(145deg, #c9c3c6 0%, #9b959a 35%, #5b575d 72%, #242228 100%);
+      /* Luminous liquid-silver & warm champagne water base matching image_1a7703.jpg */
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.92) 0%, rgba(235, 231, 233, 0.55) 35%, transparent 65%),
+        radial-gradient(circle at 78% 35%, rgba(246, 230, 228, 0.85) 0%, rgba(196, 189, 194, 0.5) 45%, transparent 72%),
+        radial-gradient(circle at 45% 85%, rgba(226, 226, 232, 0.85) 0%, rgba(145, 143, 152, 0.65) 55%, transparent 85%),
+        linear-gradient(155deg, #D9D7DC 0%, #B8B4BC 46%, #94919B 100%);
+      background-attachment: fixed;
       min-height: 100vh;
       line-height: 1.65;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Background Canvas Liquid Silver-Champagne & Obsidian Butterflies */
+    /* Full-Screen Luminous Liquid Silver Water Ripples & Obsidian Crystal Butterflies */
     #liquidButterflyCanvas {
       position: fixed;
       inset: 0;
@@ -75,27 +82,29 @@
       pointer-events: none;
     }
 
-    /* Preview / Welcome Top Bar */
+    /* Top Welcome Bar */
     .preview-banner {
       position: relative;
-      z-index: 20;
-      background: rgba(13, 16, 23, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
+      z-index: 30;
+      background: rgba(12, 15, 22, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
       padding: 10px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       letter-spacing: 0.04em;
     }
 
     .preview-banner strong {
       font-family: var(--font-display);
-      color: var(--silver-bright);
+      background: linear-gradient(90deg, #FFFFFF, #F7DCE0, #E0F2FE);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .btn-mini {
@@ -103,33 +112,34 @@
       align-items: center;
       gap: 6px;
       text-decoration: none;
-      background: linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 100%);
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7DCE0 100%);
       color: #0F172A;
       font-weight: 700;
       font-size: 0.82rem;
-      padding: 7px 15px;
+      padding: 7px 16px;
       border-radius: 999px;
       border: none;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-mini:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.36);
+      box-shadow: 0 6px 22px rgba(255, 255, 255, 0.45);
     }
 
-    /* Sticky Navbar */
+    /* Sticky Smoked Obsidian Glass Navbar */
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 18;
-      background: rgba(16, 20, 28, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
+      z-index: 25;
+      background: rgba(14, 17, 25, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
       padding: 12px 24px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
     }
 
     .nav-inner {
@@ -150,7 +160,7 @@
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
     .brand-dot {
@@ -158,7 +168,7 @@
       height: 9px;
       border-radius: 50%;
       background: var(--champagne-glow);
-      box-shadow: 0 0 10px var(--champagne-glow);
+      box-shadow: 0 0 12px #FFFFFF;
     }
 
     .nav-links {
@@ -173,11 +183,14 @@
       text-decoration: none;
       font-size: 0.85rem;
       font-weight: 500;
-      transition: color 0.2s ease;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
     }
 
     .nav-links a:hover {
-      color: #FFFFFF;
+      color: #0F172A;
+      background: rgba(255, 255, 255, 0.9);
     }
 
     /* Main Container */
@@ -186,20 +199,27 @@
       z-index: 5;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 36px 20px 90px;
+      padding: 36px 20px 92px;
       display: flex;
       flex-direction: column;
       gap: 32px;
     }
 
+    /* Smoked Obsidian Crystal Cards for Crisp Contrast on Luminous Water */
     .glass-panel {
       background: var(--glass-smoked);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(20px) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
       border: 1px solid var(--border-subtle);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 32px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 48px rgba(15, 19, 28, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .glass-panel:hover {
+      background: var(--glass-smoked-hover);
+      border-color: var(--border-glow);
     }
 
     .section-tag {
@@ -237,14 +257,16 @@
     }
 
     .avatar-wrap {
-      width: 96px;
-      height: 96px;
-      border-radius: 20px;
+      width: 98px;
+      height: 98px;
+      border-radius: 22px;
       overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
       flex-shrink: 0;
-      background: #1E2430;
+      background: #1B202C;
+      display: grid;
+      place-items: center;
     }
 
     .avatar-wrap img {
@@ -259,7 +281,7 @@
       font-size: clamp(1.85rem, 3.4vw, 2.5rem);
       font-weight: 800;
       line-height: 1.15;
-      background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 55%, #F3DFC1 100%);
+      background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 55%, #F7DCE0 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -285,25 +307,26 @@
 
     .btn-primary {
       text-decoration: none;
-      background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 100%);
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7DCE0 100%);
       color: #0F172A;
       font-weight: 700;
       font-size: 0.9rem;
       padding: 11px 22px;
       border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.25);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 26px rgba(255, 255, 255, 0.4);
     }
 
     .btn-outline {
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       color: #FFFFFF;
-      border: 1px solid var(--border-glow);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       font-weight: 600;
       font-size: 0.9rem;
       padding: 11px 22px;
@@ -312,13 +335,13 @@
     }
 
     .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.18);
     }
 
-    /* Right Card: 3D Interconnected Network Core + 4 Info Boxes */
+    /* Right Card: 3D Interconnected Network Core + 4 Exact Info Boxes */
     .network-card {
-      background: rgba(14, 18, 26, 0.8);
-      border: 1px solid var(--border-subtle);
+      background: rgba(11, 14, 21, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 18px;
       padding: 20px;
       display: flex;
@@ -333,8 +356,8 @@
       height: 195px;
       border-radius: 14px;
       overflow: hidden;
-      background: radial-gradient(circle at center, rgba(243, 223, 193, 0.14) 0%, rgba(12, 16, 24, 0.94) 75%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: radial-gradient(circle at center, rgba(247, 220, 224, 0.16) 0%, rgba(10, 13, 20, 0.94) 75%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     #networkCoreCanvas {
@@ -350,10 +373,10 @@
       font-family: var(--font-mono);
       font-size: 0.7rem;
       color: var(--champagne-glow);
-      background: rgba(12, 16, 24, 0.75);
-      padding: 3px 9px;
+      background: rgba(10, 13, 20, 0.82);
+      padding: 3px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .info-grid-4 {
@@ -363,8 +386,8 @@
     }
 
     .info-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 12px;
       padding: 11px 13px;
     }
@@ -397,12 +420,9 @@
 
     .item-card {
       background: var(--glass-card);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 16px;
       padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
@@ -460,125 +480,34 @@
       font-size: 0.78rem;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #F8FAFC;
-    }
-
-    /* Certificates & PDF Preview Buttons */
-    .cert-badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .cert-tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: rgba(243, 223, 193, 0.12);
-      border: 1px solid rgba(243, 223, 193, 0.3);
-      color: var(--champagne-glow);
-    }
-
-    .cert-actions {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-cert {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
-      text-decoration: none;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: #FFFFFF;
-      border: 1px solid var(--border-glow);
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
     }
 
-    .btn-cert:hover {
-      background: rgba(255, 255, 255, 0.24);
-      transform: translateY(-1px);
-    }
-
-    .btn-cert.primary-pdf {
-      background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 100%);
-      color: #0F172A;
-      border-color: #FFFFFF;
-    }
-
-    /* PDF Modal Viewer */
-    .pdf-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(8, 11, 17, 0.86);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding: 20px;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .pdf-modal.open {
-      display: flex;
-    }
-
-    .pdf-modal-box {
-      width: 100%;
-      max-width: 920px;
-      height: 86vh;
-      background: #141820;
-      border: 1px solid var(--border-glow);
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
-    }
-
-    .pdf-modal-header {
-      padding: 13px 20px;
-      background: rgba(255, 255, 255, 0.06);
-      border-bottom: 1px solid var(--border-subtle);
+    /* Contact Capsules */
+    .contact-capsule {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .pdf-modal-title {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.95rem;
+      padding: 15px 24px;
+      border-radius: 999px;
+      background: rgba(16, 20, 28, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      text-decoration: none;
       color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.22s ease;
+      cursor: pointer;
     }
 
-    .pdf-modal-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pdf-frame {
-      flex: 1;
-      width: 100%;
-      border: none;
-      background: #232934;
+    .contact-capsule:hover {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7DCE0 100%);
+      color: #0F172A;
+      border-color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(255, 255, 255, 0.35);
     }
 
     /* Footer */
@@ -587,13 +516,14 @@
       z-index: 5;
       text-align: center;
       padding: 24px 16px 36px;
-      color: var(--text-secondary);
+      color: #FFFFFF;
       font-size: 0.86rem;
-      border-top: 1px solid var(--border-subtle);
-      background: rgba(12, 15, 22, 0.8);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(12, 15, 22, 0.84);
+      backdrop-filter: blur(14px);
     }
 
-    /* Floating Dias AI Widget */
+    /* Floating Dias AI Assistant */
     .ai-widget {
       position: fixed;
       right: 22px;
@@ -606,33 +536,35 @@
     }
 
     .ai-toggle {
-      background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 60%, #F3DFC1 100%);
-      color: #0F172A;
-      border: none;
+      background: linear-gradient(135deg, #10141D 0%, #242B3A 100%);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
       border-radius: 999px;
       padding: 12px 20px;
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 0.88rem;
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 255, 255, 0.25);
-      transition: transform 0.2s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), 0 0 18px rgba(255, 255, 255, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
     .ai-toggle:hover {
       transform: translateY(-2px);
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7DCE0 100%);
+      color: #0F172A;
     }
 
     .ai-box {
       display: none;
-      width: 340px;
+      width: 345px;
       max-width: calc(100vw - 36px);
-      background: rgba(16, 20, 29, 0.95);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--border-glow);
+      background: rgba(14, 17, 25, 0.95);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.42);
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
     }
 
     .ai-box.open {
@@ -642,8 +574,8 @@
 
     .ai-header {
       padding: 13px 16px;
-      background: rgba(255, 255, 255, 0.06);
-      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -677,15 +609,15 @@
     }
 
     .ai-msg.bot {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       color: #F8FAFC;
       align-self: flex-start;
     }
 
     .ai-msg.user {
-      background: #F8FAFC;
+      background: linear-gradient(135deg, #FFFFFF, #F7DCE0);
       color: #0F172A;
-      font-weight: 500;
+      font-weight: 600;
       align-self: flex-end;
     }
 
@@ -697,8 +629,8 @@
     }
 
     .ai-quick button {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: var(--text-secondary);
       font-size: 0.74rem;
       padding: 4px 10px;
@@ -707,21 +639,21 @@
     }
 
     .ai-quick button:hover {
-      color: #FFFFFF;
-      border-color: #FFFFFF;
+      color: #0F172A;
+      background: #FFFFFF;
     }
 
     .ai-input-row {
       display: flex;
       gap: 8px;
       padding: 12px;
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .ai-input-row input {
       flex: 1;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
       padding: 8px 14px;
       color: #FFFFFF;
@@ -730,7 +662,7 @@
     }
 
     .ai-input-row button {
-      background: #FFFFFF;
+      background: linear-gradient(135deg, #FFFFFF, #F7DCE0);
       color: #0F172A;
       border: none;
       border-radius: 999px;
@@ -740,7 +672,7 @@
       cursor: pointer;
     }
 
-    /* Efek Kupu-Kupu Kristal Hitam Saat Klik */
+    /* Click-Triggered Burst of Translucent Obsidian Crystal Butterflies */
     .click-butterfly {
       position: fixed;
       pointer-events: none;
@@ -754,27 +686,27 @@
     .click-butterfly svg {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 12px rgba(243, 210, 224, 0.65));
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.38)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.95));
       animation: butterflyFlap 0.2s ease-in-out infinite alternate;
     }
 
     @keyframes butterflyFlap {
-      0% { transform: scaleX(1) rotate(-8deg); }
-      100% { transform: scaleX(0.3) rotate(8deg); }
+      0% { transform: scaleX(1) rotate(-7deg); }
+      100% { transform: scaleX(0.3) rotate(7deg); }
     }
 
     @keyframes butterflyFlyUp {
       0% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.45) rotate(0deg);
+        transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
       }
-      16% {
+      18% {
         opacity: 1;
         transform: translate(calc(-50% + var(--dx1)), calc(-50% + var(--dy1))) scale(1.05) rotate(var(--rot));
       }
       100% {
         opacity: 0;
-        transform: translate(calc(-50% + var(--dx2)), calc(-50% + var(--dy2))) scale(0.75) rotate(calc(var(--rot) * 1.8));
+        transform: translate(calc(-50% + var(--dx2)), calc(-50% + var(--dy2))) scale(0.75) rotate(calc(var(--rot) * 1.7));
       }
     }
 
@@ -782,14 +714,17 @@
       .hero-grid {
         grid-template-columns: 1fr;
       }
+      .info-grid-4 {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Kanvas Latar Belakang Air Perak-Champagne & Kupu-Kupu Kristal Hitam -->
+  <!-- Full-Screen Liquid Silver Water Ripples & Obsidian Crystal Butterflies -->
   <canvas id="liquidButterflyCanvas" aria-hidden="true"></canvas>
 
-  <!-- Bilah Sapaan Atas -->
+  <!-- 1. Top Welcome Bar -->
   <div class="preview-banner">
     <div>
       <strong>SELAMAT DATANG DI DIGITAL CV DIAS EVANOVIANTI</strong>
@@ -799,7 +734,7 @@
     </div>
   </div>
 
-  <!-- Navigasi -->
+  <!-- 2. Sticky Glassmorphism Navbar -->
   <nav class="navbar" aria-label="Navigasi Utama">
     <div class="nav-inner">
       <a href="#profile" class="brand"><span class="brand-dot"></span> Dias Evanovianti</a>
@@ -816,14 +751,14 @@
   </nav>
 
   <main class="container">
-    <!-- 1. PROFILE -->
-    <section id="profile" class="glass-panel" aria-label="Profile">
+    <!-- 3. 01 • PERSONAL PROFILE -->
+    <section id="profile" class="glass-panel" aria-label="Personal Profile">
       <div class="hero-grid">
         <div>
           <span class="section-tag">01 • Personal Profile</span>
           <div class="profile-header">
             <div class="avatar-wrap">
-              <img src="foto-dias.jpg" alt="Foto Profil Dias Evanovianti" onerror="this.style.display='none'" />
+              <img src="foto-dias.jpg" alt="Foto Profil Dias Evanovianti" onerror="this.onerror=null; this.src='https://placehold.co/200x200/1b202c/ffffff?text=DE';" />
             </div>
             <div>
               <h1 class="hero-name">Dias Evanovianti</h1>
@@ -831,7 +766,7 @@
             </div>
           </div>
           <p class="hero-bio">
-            Mahasiswa Teknik Telekomunikasi di Politeknik Negeri Semarang dengan ketertarikan mendalam pada manajemen jaringan telekomunikasi, infrastruktur Fiber To The Home (FTTH), sistem komunikasi radio/antena, serta pengembangan solusi berbasis Internet of Things (IoT) dan Computer Vision. Berpengalaman langsung dalam pengelolaan logistik material jaringan fiber optik serta perawatan perangkat keras dan lunak komputer.
+            Mahasiswa Teknik Telekomunikasi (NIM 4.31.23.1.06) di Politeknik Negeri Semarang dengan ketertarikan mendalam pada manajemen jaringan telekomunikasi, infrastruktur Fiber To The Home (FTTH), rekayasa frekuensi radio (RF) &amp; antena mikrostrip, serta integrasi sistem Internet of Things (IoT) dan Computer Vision.
           </p>
           <div class="hero-actions">
             <a href="#contact" class="btn-primary">Hubungi Saya</a>
@@ -839,10 +774,10 @@
           </div>
         </div>
 
-        <!-- 3D Interconnected Network Core + 4 Kotak Data -->
+        <!-- Right Side: Interactive 3D Telecom & IoT Network Core + 4 Exact Data Boxes -->
         <div class="network-card">
-          <div class="network-canvas-box">
-            <span class="network-badge">3D TELECOM & IOT MESH</span>
+          <div class="network-canvas-box" title="Gerakkan kursor untuk memutar mesh jaringan 3D">
+            <span class="network-badge">3D TELECOM &amp; IOT MESH</span>
             <canvas id="networkCoreCanvas"></canvas>
           </div>
           <div class="info-grid-4">
@@ -852,7 +787,7 @@
             </div>
             <div class="info-box">
               <div class="info-box-label">BIDANG FOKUS</div>
-              <div class="info-box-value">Telekomunikasi & IoT</div>
+              <div class="info-box-value">Telekomunikasi &amp; IoT</div>
             </div>
             <div class="info-box">
               <div class="info-box-label">PENGALAMAN</div>
@@ -860,246 +795,167 @@
             </div>
             <div class="info-box">
               <div class="info-box-label">STATUS</div>
-              <div class="info-box-value status-active">● Active & Ready</div>
+              <div class="info-box-value status-active">● Active &amp; Ready</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. EXPERIENCE -->
+    <!-- 4. 02 • EXPERIENCE -->
     <section id="experience" class="glass-panel" aria-label="Experience">
-      <span class="section-tag">02 • Internship & Field Experience</span>
+      <span class="section-tag">02 • Internship &amp; Field Experience</span>
       <h2 class="section-title">Experience</h2>
       <div class="grid-2">
         <article class="item-card">
-          <div>
-            <div class="item-meta">Magang Industri • Divisi Service Operation (SO)</div>
-            <h3 class="item-title">PT Telkom Akses Pati</h3>
-            <div class="item-subtitle">FTTH Logistics & Material Administration</div>
-            <ul class="item-list">
-              <li>Mengelola pencatatan dan rekonsiliasi stok material jaringan Fiber To The Home (FTTH) seperti kabel dropcore, ODP, konektor SC, dan tiang akses.</li>
-              <li>Memvalidasi permintaan material dari teknisi lapangan melalui Telegram dan aplikasi Lensa beserta bukti dokumentasi pemasangan.</li>
-              <li>Melakukan input dan pelaporan transaksi pengeluaran material (<em>Goods Movement</em>) pada portal sistem SAP secara akurat.</li>
-            </ul>
-          </div>
+          <div class="item-meta">Magang Industri • Divisi Service Operation (SO)</div>
+          <h3 class="item-title">PT Telkom Akses Pati</h3>
+          <div class="item-subtitle">FTTH Logistics &amp; Material Administration</div>
+          <ul class="item-list">
+            <li>Mengelola pencatatan dan rekonsiliasi stok material jaringan Fiber To The Home (FTTH) seperti kabel dropcore, ODP, konektor SC, dan tiang akses.</li>
+            <li>Memvalidasi permintaan material dari teknisi lapangan melalui Telegram dan aplikasi Lensa beserta bukti dokumentasi pemasangan.</li>
+            <li>Melakukan input dan pelaporan transaksi pengeluaran material (<em>Goods Movement</em>) pada portal sistem SAP secara akurat.</li>
+          </ul>
         </article>
 
         <article class="item-card">
-          <div>
-            <div class="item-meta">Praktik Kerja Lapangan (PKL SMK)</div>
-            <h3 class="item-title">BTC Pati — Pusat Service Dan Sparepart Laptop</h3>
-            <div class="item-subtitle">Teknisi Perangkat Keras & Lunak Komputer</div>
-            <ul class="item-list">
-              <li>Melakukan instalasi sistem operasi, driver perangkat keras, serta aplikasi produktivitas pada laptop pelanggan.</li>
-              <li>Melakukan pembongkaran unit laptop untuk diagnosis kerusakan komponen internal.</li>
-              <li>Menangani penggantian komponen perangkat keras seperti harddisk/SSD dan keyboard laptop dengan rapi.</li>
-            </ul>
-          </div>
+          <div class="item-meta">Praktik Kerja Lapangan (PKL SMK)</div>
+          <h3 class="item-title">BTC Pati — Pusat Service Dan Sparepart Laptop</h3>
+          <div class="item-subtitle">Teknisi Perangkat Keras &amp; Lunak Komputer</div>
+          <ul class="item-list">
+            <li>Melakukan instalasi sistem operasi, driver perangkat keras, serta aplikasi produktivitas pada laptop pelanggan.</li>
+            <li>Melakukan pembongkaran unit laptop untuk diagnosis kerusakan komponen internal.</li>
+            <li>Menangani penggantian komponen perangkat keras seperti harddisk/SSD dan keyboard laptop dengan rapi.</li>
+          </ul>
         </article>
       </div>
     </section>
 
-    <!-- 3. EDUCATION -->
+    <!-- 5. 03 • EDUCATION -->
     <section id="education" class="glass-panel" aria-label="Education">
       <span class="section-tag">03 • Academic Background</span>
       <h2 class="section-title">Education</h2>
       <div class="grid-2">
         <article class="item-card">
-          <div>
-            <div class="item-meta">2023 — Sekarang</div>
-            <h3 class="item-title">Politeknik Negeri Semarang</h3>
-            <div class="item-subtitle">Program Studi Teknik Telekomunikasi</div>
-            <p class="item-desc">
-              Mempelajari manajemen jaringan telekomunikasi, sistem komunikasi serat optik (FTTH), rekayasa frekuensi radio (RF) dan antena, jaringan komputer (CCNA), serta integrasi sistem berbasis Internet of Things (IoT).
-            </p>
-          </div>
+          <div class="item-meta">2023 — Sekarang</div>
+          <h3 class="item-title">Politeknik Negeri Semarang</h3>
+          <div class="item-subtitle">Program Studi Teknik Telekomunikasi</div>
+          <p class="item-desc">
+            Mempelajari manajemen jaringan telekomunikasi, sistem komunikasi serat optik (FTTH), rekayasa frekuensi radio (RF) dan antena, jaringan komputer (CCNA), serta integrasi sistem berbasis Internet of Things (IoT).
+          </p>
         </article>
 
         <article class="item-card">
-          <div>
-            <div class="item-meta">Lulusan Sekolah Menengah Kejuruan</div>
-            <h3 class="item-title">SMK Negeri 1 Pati</h3>
-            <div class="item-subtitle">Teknik Komputer dan Jaringan (TKJ)</div>
-            <p class="item-desc">
-              Menguasai dasar administrasi jaringan lokal (LAN/WLAN), konfigurasi router dasar, perakitan serta perawatan perangkat keras dan sistem operasi komputer.
-            </p>
-          </div>
+          <div class="item-meta">Lulusan Sekolah Menengah Kejuruan</div>
+          <h3 class="item-title">SMK Negeri 1 Pati</h3>
+          <div class="item-subtitle">Teknik Komputer dan Jaringan (TKJ)</div>
+          <p class="item-desc">
+            Menguasai dasar administrasi jaringan lokal (LAN/WLAN), konfigurasi router dasar, perakitan serta perawatan perangkat keras dan sistem operasi komputer.
+          </p>
         </article>
       </div>
     </section>
 
-    <!-- 4. PROJECTS -->
+    <!-- 6. 04 • PROJECTS (Strictly 4 Projects) -->
     <section id="projects" class="glass-panel" aria-label="Projects">
-      <span class="section-tag">04 • Technical Projects & Practicums</span>
+      <span class="section-tag">04 • Technical Projects &amp; Practicums</span>
       <h2 class="section-title">Projects</h2>
       <div class="grid-2">
         <article class="item-card">
-          <div>
-            <div class="item-meta">Tugas Akhir • Computer Vision & IoT</div>
-            <h3 class="item-title">Smart Classroom Automation Berbasis YOLO & IoT</h3>
-            <p class="item-desc">
-              Sistem otomasi ruang kelas pintar menggunakan deteksi okupansi berbasis Computer Vision (YOLO) pada Raspberry Pi 4 dan mikrokontroler ESP32 untuk mengendalikan lampu, AC, dan proyektor secara otomatis demi efisiensi energi.
-            </p>
-          </div>
+          <div class="item-meta">Tugas Akhir • Computer Vision &amp; IoT</div>
+          <h3 class="item-title">Smart Classroom Automation Berbasis YOLO &amp; IoT</h3>
+          <p class="item-desc">
+            Sistem otomasi ruang kelas pintar menggunakan deteksi okupansi berbasis Computer Vision (YOLO) pada Raspberry Pi 4 dan mikrokontroler ESP32 untuk mengendalikan lampu, AC, dan proyektor secara otomatis demi efisiensi energi.
+          </p>
         </article>
 
         <article class="item-card">
-          <div>
-            <div class="item-meta">Proyek IoT & Sistem Keamanan</div>
-            <h3 class="item-title">Sistem Deteksi Kebocoran Gas dan Adanya Api</h3>
-            <p class="item-desc">
-              Perancangan sistem pemantauan dini berbasis mikrokontroler untuk mendeteksi kebocoran gas berbahaya serta kemunculan titik api secara real-time dengan peringatan dini otomatis.
-            </p>
-          </div>
+          <div class="item-meta">Proyek IoT &amp; Sistem Keamanan</div>
+          <h3 class="item-title">Sistem Deteksi Kebocoran Gas dan Adanya Api</h3>
+          <p class="item-desc">
+            Perancangan sistem pemantauan dini berbasis mikrokontroler untuk mendeteksi kebocoran gas berbahaya serta kemunculan titik api secara real-time dengan peringatan dini otomatis.
+          </p>
         </article>
 
         <article class="item-card">
-          <div>
-            <div class="item-meta">Praktikum Jaringan Optik Kampus</div>
-            <h3 class="item-title">Penyambungan (Splicing) Kabel Fiber Optik di Kampus</h3>
-            <p class="item-desc">
-              Praktik pengupasan, pemotongan presisi (<em>cleaving</em>), penyambungan inti serat optik menggunakan <em>fusion splicer</em>, perlindungan sambungan dengan <em>protection sleeve</em>, serta pengukuran redaman sinyal optik.
-            </p>
-          </div>
+          <div class="item-meta">Praktikum Jaringan Optik Kampus</div>
+          <h3 class="item-title">Penyambungan (Splicing) Kabel Fiber Optik di Kampus</h3>
+          <p class="item-desc">
+            Praktik pengupasan, pemotongan presisi (<em>cleaving</em>), penyambungan inti serat optik menggunakan <em>fusion splicer</em>, perlindungan sambungan dengan <em>protection sleeve</em>, serta pengukuran redaman sinyal optik.
+          </p>
         </article>
 
         <article class="item-card">
-          <div>
-            <div class="item-meta">Proyek Rekayasa RF & Antena</div>
-            <h3 class="item-title">Perancangan & Pembuatan Antena Mikrostrip Array 2×1</h3>
-            <p class="item-desc">
-              Perancangan dimensi patch, simulasi parameter return loss serta pola radiasi, hingga fabrikasi dan pengujian kinerja antena mikrostrip susun (<em>array</em>) 2×1 untuk peningkatan penguatan sinyal nirkabel.
-            </p>
-          </div>
+          <div class="item-meta">Proyek Rekayasa RF &amp; Antena</div>
+          <h3 class="item-title">Perancangan &amp; Pembuatan Antena Mikrostrip Array 2×1</h3>
+          <p class="item-desc">
+            Perancangan dimensi patch, simulasi parameter return loss serta pola radiasi, hingga fabrikasi dan pengujian kinerja antena mikrostrip susun (<em>array</em>) 2×1 untuk peningkatan penguatan sinyal nirkabel.
+          </p>
         </article>
       </div>
     </section>
 
-    <!-- 5. SKILLS -->
+    <!-- 7. 05 • SKILLS (Without "Sensor" and "HTML") -->
     <section id="skills" class="glass-panel" aria-label="Skills">
       <span class="section-tag">05 • Core Competencies</span>
       <h2 class="section-title">Skills</h2>
       <div class="grid-2">
         <article class="item-card">
-          <div>
-            <h3 class="item-title">Jaringan Telekomunikasi & Fiber Optik</h3>
-            <p class="item-desc">
-              Mampu menangani konfigurasi perangkat jaringan, analisis lalu lintas paket data, penyambungan kabel serat optik, serta administrasi logistik material jaringan FTTH.
-            </p>
-            <div class="chip-wrap">
-              <span class="chip">FTTH & Fiber Splicing</span>
-              <span class="chip">MikroTik Routing</span>
-              <span class="chip">Cisco Networking</span>
-              <span class="chip">Wireshark / tcpdump</span>
-              <span class="chip">SAP Goods Movement</span>
-            </div>
+          <h3 class="item-title">Jaringan Telekomunikasi &amp; Fiber Optik</h3>
+          <p class="item-desc">
+            Mampu menangani konfigurasi perangkat jaringan, analisis lalu lintas paket data, penyambungan kabel serat optik, serta administrasi logistik material jaringan FTTH.
+          </p>
+          <div class="chip-wrap">
+            <span class="chip">FTTH &amp; Fiber Splicing</span>
+            <span class="chip">MikroTik Routing</span>
+            <span class="chip">Cisco Networking</span>
+            <span class="chip">Wireshark / tcpdump</span>
+            <span class="chip">SAP Goods Movement</span>
           </div>
         </article>
 
         <article class="item-card">
-          <div>
-            <h3 class="item-title">IoT, Pemrograman & Rekayasa RF</h3>
-            <p class="item-desc">
-              Terbiasa membangun purwarupa sistem kendali berbasis mikrokontroler, pengolahan data menggunakan Python & MATLAB, serta perancangan antena mikrostrip.
-            </p>
-            <div class="chip-wrap">
-              <span class="chip">ESP32 & Raspberry Pi</span>
-              <span class="chip">Python (Pandas/YOLO)</span>
-              <span class="chip">MATLAB</span>
-              <span class="chip">Linux Terminal</span>
-              <span class="chip">Antena Mikrostrip</span>
-            </div>
+          <h3 class="item-title">IoT, Pemrograman &amp; Rekayasa RF</h3>
+          <p class="item-desc">
+            Terbiasa membangun purwarupa sistem kendali berbasis mikrokontroler, pengolahan data menggunakan Python &amp; MATLAB, serta perancangan antena mikrostrip.
+          </p>
+          <div class="chip-wrap">
+            <span class="chip">ESP32 &amp; Raspberry Pi</span>
+            <span class="chip">Python (Pandas/YOLO)</span>
+            <span class="chip">MATLAB</span>
+            <span class="chip">Linux Terminal</span>
+            <span class="chip">Antena Mikrostrip</span>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 6. CERTIFICATES (DENGAN PRATINJAU PDF LANGSUNG) -->
+    <!-- 8. 06 • CERTIFICATES -->
     <section id="certificates" class="glass-panel" aria-label="Certificates">
-      <span class="section-tag">06 • Certifications & Credentials (PDF Verified)</span>
+      <span class="section-tag">06 • Certifications &amp; Credentials</span>
       <h2 class="section-title">Certificates</h2>
       <div class="grid-2">
-        <!-- Sertifikat 1: Radio Frequency Engineer (VSGA Komdigi 2025) -->
         <article class="item-card">
-          <div>
-            <div class="item-meta">KOMDIGI Digital Talent Scholarship • 12–13 Agustus 2025</div>
-            <h3 class="item-title">Pelatihan Radio Frequency Engineer (VSGA)</h3>
-            <div class="item-subtitle">BPSDMP Yogyakarta • 24 Jam Pelatihan</div>
-            <p class="item-desc">
-              Pelatihan nasional meliputi analisis <em>drivetest</em> jaringan 2G/3G/4G, pengukuran <em>user experience</em>, monitoring alarm Base Station & Cell Level, serta rekomendasi optimasi fisik sistem antena.
-            </p>
-            <div class="cert-badge-row">
-              <span class="cert-tag">No: 193107501110-10/VSGA/BLSDM.Komdigi/2025</span>
-              <span class="cert-tag">Tanda Tangan Elektronik BSrE</span>
-            </div>
-          </div>
-          <div class="cert-actions">
-            <button type="button" class="btn-cert primary-pdf" onclick="openPdfModal('Sertifikat RFE.pdf', 'Sertifikat Pelatihan Radio Frequency Engineer (VSGA Komdigi 2025)')">👁️ Lihat PDF</button>
-            <a href="Sertifikat RFE.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert">↗ Buka File PDF</a>
-          </div>
+          <div class="item-meta">BNSP • LSP Telekomunikasi</div>
+          <h3 class="item-title">Sertifikasi Kompetensi RF Engineer</h3>
+          <p class="item-desc">Sertifikasi profesi nasional di bidang rekayasa frekuensi radio dan sistem komunikasi nirkabel.</p>
         </article>
 
-        <!-- Sertifikat 2: CCNA Introduction to Networks -->
         <article class="item-card">
-          <div>
-            <div class="item-meta">Cisco Networking Academy • 23 April 2026</div>
-            <h3 class="item-title">CCNA: Introduction to Networks (ITN)</h3>
-            <div class="item-subtitle">Politeknik Negeri Semarang • Instructor: Muhammad Anif</div>
-            <p class="item-desc">
-              Sertifikasi dasar arsitektur jaringan komputer, protokol TCP/IP, pengalamatan IPv4/IPv6, konfigurasi dasar switch dan router Cisco, serta keamanan jaringan dasar.
-            </p>
-            <div class="cert-badge-row">
-              <span class="cert-tag">Cert ID: 192dfd07-e606-445b-a317-e3cf49e027db</span>
-            </div>
-          </div>
-          <div class="cert-actions">
-            <button type="button" class="btn-cert primary-pdf" onclick="openPdfModal('ITN_Dias-Evanovianti.pdf', 'CCNA: Introduction to Networks — Dias Evanovianti')">👁️ Lihat PDF</button>
-            <a href="ITN_Dias-Evanovianti.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert">↗ Buka File PDF</a>
-          </div>
+          <div class="item-meta">MikroTik Certified</div>
+          <h3 class="item-title">MikroTik Network Certification</h3>
+          <p class="item-desc">Kompetensi konfigurasi routing, firewall, manajemen bandwidth, dan keamanan jaringan berbasis RouterOS.</p>
         </article>
 
-        <!-- Sertifikat 3: CCNA Switching, Routing, and Wireless Essentials -->
         <article class="item-card">
-          <div>
-            <div class="item-meta">Cisco Networking Academy • 17 Juni 2025</div>
-            <h3 class="item-title">CCNA: Switching, Routing, and Wireless Essentials</h3>
-            <div class="item-subtitle">Politeknik Negeri Semarang • Instructor: Ari Sriyanto Nugroho</div>
-            <p class="item-desc">
-              Sertifikasi kompetensi konfigurasi VLAN, Spanning Tree Protocol (STP), EtherChannel, routing statis/dinamis, keamanan layer 2, serta implementasi jaringan nirkabel (WLAN).
-            </p>
-            <div class="cert-badge-row">
-              <span class="cert-tag">Cisco NetAcad Verified</span>
-            </div>
-          </div>
-          <div class="cert-actions">
-            <button type="button" class="btn-cert primary-pdf" onclick="openPdfModal('_certificate_diaseva2951-gmail-com_70de6ca1-e600-4c84-90c3-92e758bdd009.pdf', 'CCNA: Switching, Routing, and Wireless Essentials')">👁️ Lihat PDF</button>
-            <a href="_certificate_diaseva2951-gmail-com_70de6ca1-e600-4c84-90c3-92e758bdd009.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert">↗ Buka File PDF</a>
-          </div>
-        </article>
-
-        <!-- Sertifikat 4: Linux Unhatched -->
-        <article class="item-card">
-          <div>
-            <div class="item-meta">Cisco Networking Academy • 18 Desember 2024</div>
-            <h3 class="item-title">Linux Unhatched</h3>
-            <div class="item-subtitle">Politeknik Negeri Semarang • Instructor: Catur Budi Waluyo</div>
-            <p class="item-desc">
-              Sertifikasi penguasaan dasar sistem operasi Linux, navigasi struktur direktori, manajemen hak akses file, serta eksekusi perintah dasar pada antarmuka terminal (CLI).
-            </p>
-            <div class="cert-badge-row">
-              <span class="cert-tag">Cisco NetAcad Verified</span>
-            </div>
-          </div>
-          <div class="cert-actions">
-            <button type="button" class="btn-cert primary-pdf" onclick="openPdfModal('_certificate_diaseva2951-gmail-com_aad74ae3-8fa6-4366-932b-f372da5f44c7.pdf', 'Linux Unhatched — Cisco Networking Academy')">👁️ Lihat PDF</button>
-            <a href="_certificate_diaseva2951-gmail-com_aad74ae3-8fa6-4366-932b-f372da5f44c7.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert">↗ Buka File PDF</a>
-          </div>
+          <div class="item-meta">Cisco Networking Academy</div>
+          <h3 class="item-title">CCNA, Linux Unhatched &amp; DevNet Associate</h3>
+          <p class="item-desc">Sertifikat penyelesaian kursus jaringan enterprise, administrasi sistem Linux, dan otomasi jaringan.</p>
         </article>
       </div>
     </section>
 
-    <!-- 7. CONTACT -->
+    <!-- 9. 07 • CONTACT ("Let's Connect!") -->
     <section id="contact" class="glass-panel" aria-label="Contact">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--champagne-glow);">
         <span>Dias Evanovianti</span>
@@ -1109,90 +965,76 @@
       <h2 class="section-title" style="font-size: clamp(2rem, 3.5vw, 2.6rem); margin-bottom: 12px;">Let's Connect!</h2>
 
       <p style="color: var(--text-secondary); margin-bottom: 20px; max-width: 720px;">
-        Tertarik berdiskusi mengenai jaringan komputer, proyek telekomunikasi & IoT, atau peluang karier? Silakan hubungi saya melalui kanal profesional di bawah ini.
+        Tertarik berdiskusi mengenai jaringan komputer, proyek telekomunikasi &amp; IoT, atau peluang karier? Silakan hubungi saya melalui kanal profesional di bawah ini.
       </p>
 
-      <div style="background: rgba(14, 18, 26, 0.78); border: 1px solid var(--border-subtle); border-left: 4px solid var(--champagne-glow); border-radius: 12px; padding: 14px 18px; margin-bottom: 26px; font-size: 0.88rem; color: var(--text-secondary);">
+      <div style="background: rgba(11, 14, 21, 0.82); border: 1px solid rgba(255, 255, 255, 0.18); border-left: 4px solid var(--champagne-glow); border-radius: 12px; padding: 14px 18px; margin-bottom: 26px; font-size: 0.88rem; color: var(--text-secondary);">
         <strong style="color: #FFFFFF;">Catatan Privasi Publik:</strong> Demi menjaga keamanan data pribadi di halaman web publik, alamat rumah lengkap tidak ditampilkan.
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 14px;">
-        <!-- Email -->
-        <div id="copyEmailCard" title="Klik untuk menyalin email" style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 15px 24px; border-radius: 999px; background: rgba(24, 29, 38, 0.85); border: 1.5px solid rgba(255, 255, 255, 0.35); transition: all 0.2s ease;">
-          <span style="display: inline-flex; align-items: center; color: #FFFFFF;" aria-hidden="true">
+        <!-- Email (Click-to-copy) -->
+        <div id="copyEmailCard" class="contact-capsule" title="Klik untuk menyalin email">
+          <span style="display: inline-flex; align-items: center;" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           </span>
-          <span id="emailDisplay" style="font-weight: 600; font-size: 0.95rem; color: #FFFFFF;">diaseva2951@gmail.com</span>
+          <span id="emailDisplay">diaseva2951@gmail.com</span>
         </div>
 
         <!-- WhatsApp -->
-        <a href="https://wa.me/6285878724478" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: flex; justify-content: space-between; align-items: center; padding: 15px 24px; border-radius: 999px; background: rgba(24, 29, 38, 0.85); border: 1.5px solid rgba(255, 255, 255, 0.35); transition: all 0.2s ease;">
-          <span style="display: inline-flex; align-items: center; color: #FFFFFF;" aria-hidden="true">
+        <a href="https://wa.me/6285878724478" target="_blank" rel="noopener noreferrer" class="contact-capsule">
+          <span style="display: inline-flex; align-items: center;" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </span>
-          <span style="font-weight: 600; font-size: 0.95rem; color: #FFFFFF;">+62 858 7872 4478 ↗</span>
+          <span>+62 858 7872 4478 ↗</span>
         </a>
 
         <!-- LinkedIn -->
-        <a href="https://linkedin.com/in/dias-evanovianti" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: flex; justify-content: space-between; align-items: center; padding: 15px 24px; border-radius: 999px; background: rgba(24, 29, 38, 0.85); border: 1.5px solid rgba(255, 255, 255, 0.35); transition: all 0.2s ease;">
-          <span style="display: inline-flex; align-items: center; color: #FFFFFF;" aria-hidden="true">
+        <a href="https://linkedin.com/in/dias-evanovianti" target="_blank" rel="noopener noreferrer" class="contact-capsule">
+          <span style="display: inline-flex; align-items: center;" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
           </span>
-          <span style="font-weight: 600; font-size: 0.95rem; color: #FFFFFF;">linkedin.com/in/dias-evanovianti ↗</span>
+          <span>linkedin.com/in/dias-evanovianti ↗</span>
         </a>
 
         <!-- Instagram -->
-        <a href="https://instagram.com/username_ig_kamu" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: flex; justify-content: space-between; align-items: center; padding: 15px 24px; border-radius: 999px; background: rgba(24, 29, 38, 0.85); border: 1.5px solid rgba(255, 255, 255, 0.35); transition: all 0.2s ease;">
-          <span style="display: inline-flex; align-items: center; color: #FFFFFF;" aria-hidden="true">
+        <a href="https://instagram.com/username_ig_kamu" target="_blank" rel="noopener noreferrer" class="contact-capsule">
+          <span style="display: inline-flex; align-items: center;" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
           </span>
-          <span style="font-weight: 600; font-size: 0.95rem; color: #FFFFFF;">@username_ig_kamu ↗</span>
+          <span>@username_ig_kamu ↗</span>
         </a>
 
         <!-- GitHub -->
-        <a href="https://github.com/diaseva" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: flex; justify-content: space-between; align-items: center; padding: 15px 24px; border-radius: 999px; background: rgba(24, 29, 38, 0.85); border: 1.5px solid rgba(255, 255, 255, 0.35); transition: all 0.2s ease;">
-          <span style="display: inline-flex; align-items: center; color: #FFFFFF;" aria-hidden="true">
+        <a href="https://github.com/diaseva" target="_blank" rel="noopener noreferrer" class="contact-capsule">
+          <span style="display: inline-flex; align-items: center;" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
           </span>
-          <span style="font-weight: 600; font-size: 0.95rem; color: #FFFFFF;">github.com/diaseva ↗</span>
+          <span>github.com/diaseva ↗</span>
         </a>
       </div>
     </section>
   </main>
 
-  <!-- Modal Pratinjau Sertifikat PDF -->
-  <div class="pdf-modal" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
-    <div class="pdf-modal-box">
-      <div class="pdf-modal-header">
-        <span class="pdf-modal-title" id="pdfModalTitle">Pratinjau Sertifikat PDF</span>
-        <div class="pdf-modal-actions">
-          <a id="pdfExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-mini">↗ Buka / Unduh PDF</a>
-          <button type="button" class="btn-cert" onclick="closePdfModal()">✕ Tutup</button>
-        </div>
-      </div>
-      <iframe id="pdfViewerFrame" class="pdf-frame" src="" title="Pratinjau Dokumen Sertifikat PDF"></iframe>
-    </div>
-  </div>
-
-  <!-- Footer -->
+  <!-- 10. Footer -->
   <footer>
     © 2026 Dias Evanovianti — Teknik Telekomunikasi | Politeknik Negeri Semarang
   </footer>
 
-  <!-- Floating Dias AI Assistant -->
+  <!-- 11. Floating Dias AI Assistant -->
   <div class="ai-widget">
     <div class="ai-box" id="aiChatBox" role="dialog" aria-label="Dias AI Assistant">
       <div class="ai-header">
         <span>✨ Dias AI Assistant</span>
-        <button type="button" class="ai-close" id="aiCloseBtn" aria-label="Tutup">×</button>
+        <button type="button" class="ai-close" id="aiCloseBtn" aria-label="Tutup">&times;</button>
       </div>
       <div class="ai-messages" id="aiMessages">
-        <div class="ai-msg bot">Halo! Saya asisten virtual Dias Evanovianti. Silakan tanya apa saja seputar profil, pengalaman magang, proyek telekomunikasi/IoT, sertifikat, atau topik teknis lainnya!</div>
+        <div class="ai-msg bot">Halo! Saya asisten virtual Dias Evanovianti. Silakan tanya apa saja seputar profil, pengalaman magang, proyek telekomunikasi/IoT, atau topik teknis lainnya!</div>
       </div>
       <div class="ai-quick">
         <button type="button" data-q="Ceritakan pengalaman magang dan PKL Dias">Pengalaman</button>
         <button type="button" data-q="Apa saja proyek yang pernah dikerjakan Dias?">Proyek</button>
-        <button type="button" data-q="Apa saja sertifikat yang dimiliki Dias?">Sertifikat</button>
+        <button type="button" data-q="Apa keahlian utama Dias?">Keahlian</button>
       </div>
       <form class="ai-input-row" id="aiForm">
         <input type="text" id="aiInput" placeholder="Ketik pertanyaan..." autocomplete="off" />
@@ -1202,53 +1044,37 @@
     <button type="button" class="ai-toggle" id="aiToggleBtn">✨ Tanya AI tentang Dias</button>
   </div>
 
-  <!-- SCRIPT 1: PDF Modal, Copy Email, Background Liquid Silver & Butterflies, 3D Core & AI -->
+  <!-- SCRIPT 1: Luminous Liquid-Silver Rippling Water, Realistic Translucent Obsidian Monarch Butterflies, 3D Network Core, Email Copy & AI Chat -->
   <script>
-    // 0. PDF Modal Viewer
-    const pdfModal = document.getElementById('pdfModal');
-    const pdfViewerFrame = document.getElementById('pdfViewerFrame');
-    const pdfModalTitle = document.getElementById('pdfModalTitle');
-    const pdfExternalLink = document.getElementById('pdfExternalLink');
-
-    function openPdfModal(fileUrl, title) {
-      if (!pdfModal || !pdfViewerFrame) return;
-      pdfModalTitle.textContent = title;
-      pdfViewerFrame.src = encodeURI(fileUrl);
-      pdfExternalLink.href = encodeURI(fileUrl);
-      pdfModal.classList.add('open');
-    }
-
-    function closePdfModal() {
-      if (!pdfModal || !pdfViewerFrame) return;
-      pdfModal.classList.remove('open');
-      pdfViewerFrame.src = '';
-    }
-
-    pdfModal?.addEventListener('click', (e) => {
-      if (e.target === pdfModal) closePdfModal();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && pdfModal?.classList.contains('open')) closePdfModal();
-    });
-
-    // 1. Copy Email
+    // 1. Click-to-Copy Email (using execCommand fallback for broad compatibility)
     const copyEmailCard = document.getElementById('copyEmailCard');
     const emailDisplay = document.getElementById('emailDisplay');
     if (copyEmailCard && emailDisplay) {
       copyEmailCard.addEventListener('click', () => {
-        navigator.clipboard?.writeText('diaseva2951@gmail.com');
+        const emailText = 'diaseva2951@gmail.com';
+        const tempInput = document.createElement('input');
+        tempInput.value = emailText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          if (navigator.clipboard) navigator.clipboard.writeText(emailText);
+        }
+        document.body.removeChild(tempInput);
+
         const original = emailDisplay.textContent;
-        emailDisplay.textContent = 'Tersalin: diaseva2951@gmail.com ✓';
+        emailDisplay.textContent = 'Tersalin: ' + emailText + ' ✓';
         setTimeout(() => { emailDisplay.textContent = original; }, 1800);
       });
     }
 
-    // 2. Background Liquid Silver-Champagne Water Ripples & Obsidian Butterflies
-    (function initLiquidButterflies() {
+    // 2. Luminous Liquid-Silver & Champagne Water Ripples + Realistic Veined Obsidian Crystal Butterflies (image_1a7703.jpg aesthetic)
+    (function initLiquidSilverButterflies() {
       const canvas = document.getElementById('liquidButterflyCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
+
       let w = (canvas.width = window.innerWidth);
       let h = (canvas.height = window.innerHeight);
 
@@ -1257,142 +1083,257 @@
         h = canvas.height = window.innerHeight;
       });
 
-      const sparkles = Array.from({ length: 42 }, () => ({
+      // Specular water bokeh highlights (bright white & warm rose-champagne glints)
+      const bokehGlints = Array.from({ length: 65 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: 1.5 + Math.random() * 4.5,
+        r: 1.5 + Math.random() * 5.2,
         phase: Math.random() * Math.PI * 2,
-        pink: Math.random() > 0.65
+        speed: 0.018 + Math.random() * 0.032,
+        warm: Math.random() > 0.45
       }));
 
-      const butterflies = Array.from({ length: 9 }, () => ({
-        x: Math.random() * w,
+      // Translucent black crystal monarch butterflies with radiating water ripples
+      const butterflyCount = w < 768 ? 7 : 12;
+      const butterflies = Array.from({ length: butterflyCount }, (_, idx) => ({
+        x: (w / butterflyCount) * idx + Math.random() * 90,
         y: Math.random() * h,
-        size: 20 + Math.random() * 22,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: -0.18 - Math.random() * 0.35,
-        phase: Math.random() * Math.PI * 2,
-        flapSpeed: 0.055 + Math.random() * 0.04,
-        rot: (Math.random() - 0.5) * 0.7
+        size: 26 + Math.random() * 22,
+        vx: (Math.random() - 0.5) * 0.36,
+        vy: -0.14 - Math.random() * 0.28,
+        wingPhase: Math.random() * Math.PI * 2,
+        flapSpeed: 0.055 + Math.random() * 0.035,
+        angle: (Math.random() - 0.5) * 0.75,
+        ripplePhase: Math.random() * 10,
+        blurDepth: idx % 4 === 0 ? 1.4 : 0 // subtle depth-of-field variation
       }));
 
       let t = 0;
-      function draw() {
-        t += 0.016;
+
+      function drawLuminousWater(time) {
         ctx.clearRect(0, 0, w, h);
 
-        // Soft glossy liquid-silver & rose-champagne waves
-        for (let i = 0; i < 6; i++) {
+        // Soft liquid-silver caustic ribbons across the water surface
+        for (let i = 0; i < 9; i++) {
+          const yCenter = (h / 8) * i;
           ctx.beginPath();
-          const baseY = (h / 5) * i;
-          for (let x = 0; x <= w; x += 24) {
-            const y = baseY + Math.sin(x * 0.0045 + t + i * 1.1) * 32 + Math.cos(x * 0.009 - t * 0.7) * 14;
-            if (x === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
+          for (let x = 0; x <= w; x += 36) {
+            const waveY =
+              yCenter +
+              Math.sin(x * 0.0045 + time * 0.85 + i * 0.9) * 24 +
+              Math.cos(x * 0.011 - time * 0.65 + i) * 11;
+            if (x === 0) ctx.moveTo(x, waveY);
+            else ctx.lineTo(x, waveY);
           }
-          ctx.strokeStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.14)' : 'rgba(247, 214, 224, 0.12)';
-          ctx.lineWidth = 3;
+          const grad = ctx.createLinearGradient(0, yCenter - 25, w, yCenter + 25);
+          grad.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
+          grad.addColorStop(0.35, 'rgba(255, 255, 255, 0.34)');
+          grad.addColorStop(0.65, 'rgba(247, 224, 224, 0.28)');
+          grad.addColorStop(1, 'rgba(130, 128, 138, 0.14)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 10 + (i % 3) * 5;
           ctx.stroke();
         }
 
-        // Bokeh water glints
-        sparkles.forEach((s) => {
-          const pulse = 0.25 + 0.75 * Math.abs(Math.sin(t * 1.4 + s.phase));
-          const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 3.2);
-          if (s.pink) {
-            grad.addColorStop(0, `rgba(255, 228, 238, ${(0.85 * pulse).toFixed(2)})`);
-            grad.addColorStop(1, 'rgba(255, 228, 238, 0)');
-          } else {
-            grad.addColorStop(0, `rgba(255, 255, 255, ${(0.9 * pulse).toFixed(2)})`); grad.addColorStop(1, 'rgba(255, 255, 255, 0)'); } ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 3.2, 0, Math.PI * 2); ctx.fill(); });  // Translucent Obsidian Monarch Butterflies + Concentric Water Ripples butterflies.forEach((b) => { b.phase += b.flapSpeed; b.x += b.vx + Math.sin(t + b.phase * 0.25) * 0.3; b.y += b.vy;  if (b.y < -60) { b.y = h + 60; b.x = Math.random() * w; } if (b.x < -60) b.x = w + 60; if (b.x > w + 60) b.x = -60;  // Concentric water ripples around butterfly for (let rIdx = 1; rIdx <= 2; rIdx++) { const rippleRadius = b.size * (1.25 + rIdx * 0.55) + Math.sin(t * 2 + b.phase + rIdx) * 4; ctx.beginPath(); ctx.ellipse(b.x, b.y + 4, rippleRadius, rippleRadius * 0.62, 0, 0, Math.PI * 2); ctx.strokeStyle = `rgba(255, 255, 255, ${(0.22 / rIdx).toFixed(2)})`;
-            ctx.lineWidth = 1.4;
-            ctx.stroke();
+        // Specular sunlight bokeh highlights sparkling on water crests
+        bokehGlints.forEach((g) => {
+          g.phase += g.speed;
+          const intensity = Math.max(0, Math.sin(g.phase));
+          if (intensity > 0.08) {
+            const rad = g.r * (0.65 + intensity * 0.65);
+            const glow = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, rad * 2.2);
+            if (g.warm) {
+              glow.addColorStop(0, `rgba(255, 252, 250, ${intensity * 0.92})`);
+              glow.addColorStop(0.45, `rgba(248, 224, 226, ${intensity * 0.55})`);
+              glow.addColorStop(1, 'rgba(248, 224, 226, 0)');
+            } else {
+              glow.addColorStop(0, `rgba(255, 255, 255, ${intensity * 0.95})`);
+              glow.addColorStop(0.5, `rgba(235, 240, 248, ${intensity * 0.45})`);
+              glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            }
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, rad * 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = glow;
+            ctx.fill();
           }
+        });
+      }
 
-          const flap = Math.abs(Math.cos(b.phase)) * 0.72 + 0.28;
-          ctx.save();
-          ctx.translate(b.x, b.y);
-          ctx.rotate(b.rot + Math.sin(t + b.phase * 0.2) * 0.15);
-
-          [-1, 1].forEach((dir) => {
-            ctx.save();
-            ctx.scale(dir * flap, 1);
-
-            // Upper forewing (translucent smoky obsidian)
-            ctx.beginPath();
-            ctx.moveTo(0, -2);
-            ctx.bezierCurveTo(b.size * 0.55, -b.size * 1.15, b.size * 1.65, -b.size * 0.95, b.size * 1.45, -b.size * 0.08);
-            ctx.bezierCurveTo(b.size * 1.2, b.size * 0.28, b.size * 0.45, b.size * 0.22, 0, 0.08 * b.size);
-            ctx.closePath();
-            ctx.fillStyle = 'rgba(15, 17, 22, 0.56)';
-            ctx.fill();
-            ctx.strokeStyle = 'rgba(10, 12, 16, 0.92)';
-            ctx.lineWidth = 2;
-            ctx.stroke();
-
-            // Lower hindwing
-            ctx.beginPath();
-            ctx.moveTo(0, 0.06 * b.size);
-            ctx.bezierCurveTo(b.size * 0.85, b.size * 0.12, b.size * 1.18, b.size * 0.85, b.size * 0.58, b.size * 1.05);
-            ctx.bezierCurveTo(b.size * 0.2, b.size * 1.12, b.size * 0.08, b.size * 0.55, 0, 0.22 * b.size);
-            ctx.closePath();
-            ctx.fillStyle = 'rgba(18, 20, 26, 0.52)';
-            ctx.fill();
-            ctx.strokeStyle = 'rgba(10, 12, 16, 0.88)';
-            ctx.lineWidth = 1.7;
-            ctx.stroke();
-
-            // Inner wing veins
-            ctx.beginPath();
-            ctx.moveTo(0, -1);
-            ctx.lineTo(b.size * 1.15, -b.size * 0.58);
-            ctx.moveTo(0, 0);
-            ctx.lineTo(b.size * 1.18, -b.size * 0.15);
-            ctx.moveTo(0, 2);
-            ctx.lineTo(b.size * 0.72, b.size * 0.65);
-            ctx.strokeStyle = 'rgba(12, 14, 18, 0.75)';
-            ctx.lineWidth = 1.1;
-            ctx.stroke();
-
-            // Glitter sparkles on wing margin
-            [
-              [b.size * 1.28, -b.size * 0.62],
-              [b.size * 1.32, -b.size * 0.22],
-              [b.size * 0.78, b.size * 0.72],
-              [b.size * 0.45, -b.size * 0.55]
-            ].forEach(([gx, gy], idx) => {
-              ctx.beginPath();
-              ctx.arc(gx, gy, idx % 2 === 0 ? 1.5 : 1.1, 0, Math.PI * 2);
-              ctx.fillStyle = idx % 2 === 0 ? 'rgba(255, 255, 255, 0.92)' : 'rgba(255, 214, 232, 0.9)';
-              ctx.fill();
-            });
-
-            ctx.restore();
-          });
-
-          // Thorax & antennae
-          ctx.beginPath();
-          ctx.ellipse(0, 0.06 * b.size, 1.8, b.size * 0.34, 0, 0, Math.PI * 2);
-          ctx.fillStyle = '#090A0F';
-          ctx.fill();
+      function drawVeinedObsidianButterfly(b, time) {
+        // 1. Concentric silver-white & shadow water ripples radiating around each butterfly
+        for (let rIdx = 0; rIdx < 3; rIdx++) {
+          const progress = (time * 0.28 + b.ripplePhase + rIdx * 0.33) % 1;
+          const rx = b.size * (1.1 + progress * 2.5);
+          const ry = rx * 0.62;
+          const alpha = (1 - progress) * 0.38;
 
           ctx.beginPath();
-          ctx.moveTo(-1, -b.size * 0.25);
-          ctx.quadraticCurveTo(-b.size * 0.28, -b.size * 0.68, -b.size * 0.42, -b.size * 0.72);
-          ctx.moveTo(1, -b.size * 0.25);
-          ctx.quadraticCurveTo(b.size * 0.28, -b.size * 0.68, b.size * 0.42, -b.size * 0.72);
-          ctx.strokeStyle = '#090A0F';
-          ctx.lineWidth = 1.1;
+          ctx.ellipse(b.x, b.y + b.size * 0.22, rx, ry, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = rIdx % 2 === 0
+            ? `rgba(255, 255, 255, ${alpha})`
+            : `rgba(110, 108, 118, ${alpha * 0.7})`;
+          ctx.lineWidth = 2.1;
           ctx.stroke();
+        }
+
+        // Soft water reflection shadow beneath butterfly
+        ctx.save();
+        ctx.translate(b.x + 4, b.y + 10);
+        ctx.rotate(b.angle);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, b.size * 1.15, b.size * 0.55, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(65, 64, 72, 0.22)';
+        ctx.fill();
+        ctx.restore();
+
+        // 2. Butterfly body & translucent veined obsidian crystal wings
+        const flap = 0.42 + Math.abs(Math.cos(b.wingPhase)) * 0.58;
+        const s = b.size;
+
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.angle + Math.sin(time * 0.8 + b.ripplePhase) * 0.08);
+        if (b.blurDepth > 0) {
+          ctx.filter = `blur(${b.blurDepth}px)`;
+        }
+
+        [-1, 1].forEach((side) => {
+          ctx.save();
+          ctx.scale(side * flap, 1);
+
+          // Upper Forewing (Monarch silhouette with smoked crystal translucency)
+          const foreGrad = ctx.createLinearGradient(0, -s * 0.95, s * 1.5, s * 0.25);
+          foreGrad.addColorStop(0, 'rgba(12, 13, 17, 0.92)');
+          foreGrad.addColorStop(0.38, 'rgba(42, 44, 52, 0.44)');
+          foreGrad.addColorStop(0.76, 'rgba(72, 74, 84, 0.36)');
+          foreGrad.addColorStop(1, 'rgba(10, 11, 15, 0.94)');
+
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 0.14);
+          ctx.bezierCurveTo(s * 0.52, -s * 1.18, s * 1.62, -s * 0.98, s * 1.48, -s * 0.14);
+          ctx.bezierCurveTo(s * 1.34, s * 0.34, s * 0.48, s * 0.32, 0, s * 0.1);
+          ctx.closePath();
+          ctx.fillStyle = foreGrad;
+          ctx.fill();
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = 'rgba(10, 11, 15, 0.94)';
+          ctx.stroke();
+
+          // Delicate Monarch Wing Veins on Forewing
+          ctx.strokeStyle = 'rgba(12, 13, 18, 0.85)';
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 0.1);
+          ctx.quadraticCurveTo(s * 0.65, -s * 0.58, s * 1.38, -s * 0.56);
+          ctx.moveTo(s * 0.48, -s * 0.46);
+          ctx.lineTo(s * 1.18, -s * 0.78);
+          ctx.moveTo(0, -s * 0.02);
+          ctx.quadraticCurveTo(s * 0.72, -s * 0.26, s * 1.42, -s * 0.22);
+          ctx.moveTo(0, s * 0.05);
+          ctx.quadraticCurveTo(s * 0.62, s * 0.05, s * 1.24, s * 0.08);
+          ctx.stroke();
+
+          // Lower Hindwing (Scalloped translucent obsidian crystal)
+          const hindGrad = ctx.createLinearGradient(0, 0, s * 1.12, s * 1.15);
+          hindGrad.addColorStop(0, 'rgba(12, 13, 17, 0.88)');
+          hindGrad.addColorStop(0.55, 'rgba(54, 56, 65, 0.38)');
+          hindGrad.addColorStop(1, 'rgba(12, 13, 17, 0.92)');
+
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.08);
+          ctx.bezierCurveTo(s * 0.68, s * 0.14, s * 1.22, s * 0.62, s * 0.88, s * 1.06);
+          ctx.bezierCurveTo(s * 0.5, s * 1.26, s * 0.14, s * 0.86, 0, s * 0.44);
+          ctx.closePath();
+          ctx.fillStyle = hindGrad;
+          ctx.fill();
+          ctx.lineWidth = 2.0;
+          ctx.strokeStyle = 'rgba(10, 11, 15, 0.92)';
+          ctx.stroke();
+
+          // Delicate Wing Veins on Hindwing
+          ctx.strokeStyle = 'rgba(12, 13, 18, 0.8)';
+          ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.16);
+          ctx.quadraticCurveTo(s * 0.52, s * 0.44, s * 0.96, s * 0.66);
+          ctx.moveTo(0, s * 0.26);
+          ctx.quadraticCurveTo(s * 0.4, s * 0.66, s * 0.66, s * 1.02);
+          ctx.stroke();
+
+          // Sparkling Silver & Rose-Pink Glitter Specks along Wing Borders
+          const glitters = [
+            { gx: s * 1.32, gy: -s * 0.56, r: 1.8 },
+            { gx: s * 1.38, gy: -s * 0.32, r: 1.5 },
+            { gx: s * 1.28, gy: -s * 0.08, r: 1.6 },
+            { gx: s * 0.95, gy: -s * 0.72, r: 1.4 },
+            { gx: s * 0.94, gy: s * 0.56, r: 1.6 },
+            { gx: s * 0.76, gy: s * 0.88, r: 1.8 },
+            { gx: s * 0.48, gy: s * 1.02, r: 1.4 }
+          ];
+          glitters.forEach((gl, gIdx) => {
+            const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(time * 3.4 + b.ripplePhase * 5 + gIdx));
+            ctx.beginPath();
+            ctx.arc(gl.gx, gl.gy, gl.r, 0, Math.PI * 2);
+            ctx.fillStyle = gIdx % 2 === 0
+              ? `rgba(255, 255, 255, ${twinkle})`
+              : `rgba(255, 214, 224, ${twinkle})`;
+            ctx.fill();
+          });
 
           ctx.restore();
         });
 
-        requestAnimationFrame(draw);
+        // Obsidian Thorax, Abdomen & Delicate Antennae
+        ctx.beginPath();
+        ctx.ellipse(0, s * 0.16, 2.5, s * 0.46, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#090A0E';
+        ctx.fill();
+
+        // Thorax silver shimmer dot
+        ctx.beginPath();
+        ctx.arc(0, -s * 0.04, 1.3, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+        ctx.fill();
+
+        // Curved Antennae
+        ctx.beginPath();
+        ctx.moveTo(-1, -s * 0.26);
+        ctx.quadraticCurveTo(-s * 0.22, -s * 0.66, -s * 0.34, -s * 0.74);
+        ctx.moveTo(1, -s * 0.26);
+        ctx.quadraticCurveTo(s * 0.22, -s * 0.66, s * 0.34, -s * 0.74);
+        ctx.strokeStyle = '#090A0E';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+
+        ctx.restore();
       }
-      draw();
+
+      function animate() {
+        t += 0.015;
+        drawLuminousWater(t);
+
+        butterflies.forEach((b) => {
+          b.wingPhase += b.flapSpeed;
+          b.x += b.vx + Math.sin(t * 0.7 + b.ripplePhase) * 0.22;
+          b.y += b.vy;
+
+          if (b.y < -80) {
+            b.y = h + 80;
+            b.x = Math.random() * w;
+          }
+          if (b.x < -80) b.x = w + 80;
+          if (b.x > w + 80) b.x = -80;
+
+          drawVeinedObsidianButterfly(b, t);
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
     })();
 
-    // 3. 3D Interconnected Network Core Canvas (in Profile Card)
+    // 3. Interactive 3D Telecom & IoT Network Core Mesh (in Profile Card)
     (function initNetworkCore() {
       const canvas = document.getElementById('networkCoreCanvas');
       if (!canvas) return;
@@ -1456,11 +1397,43 @@
             const dy = projected[i].py - projected[j].py;
             const dist = Math.hypot(dx, dy);
             if (dist < radius * 0.95) {
-              const alpha = (1 - dist / (radius * 0.95)) * 0.42;
+              const alpha = (1 - dist / (radius * 0.95)) * 0.45;
               ctx.beginPath();
               ctx.moveTo(projected[i].px, projected[i].py);
               ctx.lineTo(projected[j].px, projected[j].py);
-              ctx.strokeStyle = `rgba(243, 223, 193, ${alpha.toFixed(2)})`; ctx.lineWidth = 1; ctx.stroke(); } } }  projected.forEach((p) => { ctx.beginPath(); ctx.arc(p.px, p.py, 2.6 * p.scale, 0, Math.PI * 2); ctx.fillStyle = p.z > 0 ? '#FFFFFF' : 'rgba(203, 213, 225, 0.5)'; ctx.fill(); });  requestAnimationFrame(render); } render(); })();  // 4. Dias AI Assistant (Connected to /api/chat with offline fallback) const aiToggleBtn = document.getElementById('aiToggleBtn'); const aiChatBox = document.getElementById('aiChatBox'); const aiCloseBtn = document.getElementById('aiCloseBtn'); const aiForm = document.getElementById('aiForm'); const aiInput = document.getElementById('aiInput'); const aiMessages = document.getElementById('aiMessages');  aiToggleBtn?.addEventListener('click', () => aiChatBox.classList.toggle('open')); aiCloseBtn?.addEventListener('click', () => aiChatBox.classList.remove('open'));  function appendAiBubble(text, sender) { const div = document.createElement('div'); div.className = `ai-msg ${sender}`;
+              ctx.strokeStyle = `rgba(247, 220, 224, ${alpha.toFixed(2)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+
+        projected.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.px, p.py, 2.6 * p.scale, 0, Math.PI * 2);
+          ctx.fillStyle = p.z > 0 ? '#FFFFFF' : 'rgba(203, 213, 225, 0.55)';
+          ctx.fill();
+        });
+
+        requestAnimationFrame(render);
+      }
+      render();
+    })();
+
+    // 4. Dias AI Assistant (Connected to /api/chat with smart offline fallback)
+    const aiToggleBtn = document.getElementById('aiToggleBtn');
+    const aiChatBox = document.getElementById('aiChatBox');
+    const aiCloseBtn = document.getElementById('aiCloseBtn');
+    const aiForm = document.getElementById('aiForm');
+    const aiInput = document.getElementById('aiInput');
+    const aiMessages = document.getElementById('aiMessages');
+
+    aiToggleBtn?.addEventListener('click', () => aiChatBox.classList.toggle('open'));
+    aiCloseBtn?.addEventListener('click', () => aiChatBox.classList.remove('open'));
+
+    function appendAiBubble(text, sender) {
+      const div = document.createElement('div');
+      div.className = `ai-msg ${sender}`;
       div.textContent = text;
       aiMessages.appendChild(div);
       aiMessages.scrollTop = aiMessages.scrollHeight;
@@ -1469,16 +1442,22 @@
 
     function offlineFallbackReply(q) {
       const t = q.toLowerCase();
-      if (t.includes('pengalaman') || t.includes('magang') || t.includes('pkl')) {
-        return 'Dias pernah magang di PT Telkom Akses Pati (Divisi Service Operation) menangani logistik & administrasi material FTTH via SAP, Telegram, dan Lensa, serta PKL SMK di BTC Pati untuk instalasi software dan servis laptop (ganti harddisk & keyboard).';
+      if (t.includes('pengalaman') || t.includes('magang') || t.includes('pkl') || t.includes('telkom') || t.includes('btc')) {
+        return 'Dias pernah magang industri di PT Telkom Akses Pati (Divisi Service Operation / SO) menangani pengelolaan & administrasi material jaringan FTTH via SAP, Telegram, dan Lensa, serta PKL SMK di BTC Pati untuk instalasi software dan servis laptop (ganti harddisk/SSD & keyboard).';
       }
-      if (t.includes('proyek') || t.includes('project')) {
-        return 'Proyek yang dikerjakan Dias meliputi: Smart Classroom Automation (YOLO & IoT), Sistem Deteksi Kebocoran Gas dan Api, Penyambungan (Splicing) Kabel Fiber Optik di kampus, serta Antena Mikrostrip Array 2×1.';
+      if (t.includes('proyek') || t.includes('project') || t.includes('splicing') || t.includes('antena') || t.includes('gas') || t.includes('yolo')) {
+        return 'Proyek yang dikerjakan Dias meliputi: (1) Smart Classroom Automation Berbasis YOLO & IoT (Tugas Akhir), (2) Sistem Deteksi Kebocoran Gas dan Adanya Api, (3) Penyambungan (Splicing) Kabel Fiber Optik di kampus, serta (4) Perancangan & Pembuatan Antena Mikrostrip Array 2×1.';
       }
-      if (t.includes('sertifikat') || t.includes('certificate')) {
-        return 'Dias memiliki 4 sertifikat terverifikasi PDF: Pelatihan Radio Frequency Engineer (VSGA Komdigi 2025), CCNA: Introduction to Networks (2026), CCNA: Switching, Routing, and Wireless Essentials (2025), dan Linux Unhatched (2024).';
+      if (t.includes('keahlian') || t.includes('skill')) {
+        return 'Keahlian utama Dias mencakup jaringan FTTH & Fiber Splicing, MikroTik Routing, Cisco Networking, Wireshark/tcpdump, SAP Goods Movement, ESP32 & Raspberry Pi, Python (Pandas/YOLO), MATLAB, Linux Terminal, dan Antena Mikrostrip.';
       }
-      return 'Dias Evanovianti adalah mahasiswa Teknik Telekomunikasi Politeknik Negeri Semarang. Hubungi Dias via WhatsApp (+62 858 7872 4478) atau email diaseva2951@gmail.com.';
+      if (t.includes('pendidikan') || t.includes('kuliah') || t.includes('polines') || t.includes('smk')) {
+        return 'Dias Evanovianti (NIM 4.31.23.1.06) adalah mahasiswa Program Studi Teknik Telekomunikasi di Politeknik Negeri Semarang (2023 — Sekarang) dan lulusan Teknik Komputer dan Jaringan (TKJ) dari SMK Negeri 1 Pati.';
+      }
+      if (t.includes('sertifikat') || t.includes('cert')) {
+        return 'Dias memiliki sertifikasi kompetensi RF Engineer (BNSP / LSP Telekomunikasi), MikroTik Network Certification, serta sertifikat Cisco Networking Academy (CCNA, Linux Unhatched & DevNet Associate).';
+      }
+      return 'Dias Evanovianti (NIM 4.31.23.1.06) adalah mahasiswa Teknik Telekomunikasi Politeknik Negeri Semarang. Hubungi Dias via WhatsApp (+62 858 7872 4478), email diaseva2951@gmail.com, atau LinkedIn linkedin.com/in/dias-evanovianti.';
     }
 
     async function handleAiAsk(question) {
@@ -1513,7 +1492,7 @@
     });
   </script>
 
-  <!-- SCRIPT 2: Efek Muncul Kupu-Kupu Kristal Hitam Saat Klik -->
+  <!-- SCRIPT 2: Click-Triggered Burst of Sparkling Translucent Obsidian Butterflies -->
   <script>
     document.addEventListener('click', function (e) {
       const count = 4;
@@ -1524,18 +1503,35 @@
         el.style.top = e.clientY + 'px';
 
         const angle = (-Math.PI / 2) + (Math.random() - 0.5) * 2.2;
-        const dist1 = 22 + Math.random() * 20;
-        const dist2 = 75 + Math.random() * 65;
-        const rot = (Math.random() - 0.5) * 50;
+        const dist1 = 24 + Math.random() * 22;
+        const dist2 = 80 + Math.random() * 70;
+        const rot = (Math.random() - 0.5) * 52;
 
         el.style.setProperty('--dx1', (Math.cos(angle) * dist1).toFixed(1) + 'px');
         el.style.setProperty('--dy1', (Math.sin(angle) * dist1).toFixed(1) + 'px');
         el.style.setProperty('--dx2', (Math.cos(angle) * dist2).toFixed(1) + 'px');
-        el.style.setProperty('--dy2', (Math.sin(angle) * dist2 - 20).toFixed(1) + 'px');
+        el.style.setProperty('--dy2', (Math.sin(angle) * dist2 - 22).toFixed(1) + 'px');
         el.style.setProperty('--rot', rot.toFixed(1) + 'deg');
 
         el.innerHTML = `
           <svg viewBox="0 0 64 64" fill="none">
-            <path d="M32 30 C22 10, 4 12, 8 30 C10 38, 22 38, 32 34 Z" fill="rgba(14, 16, 22, 0.78)" stroke="#090A0F" stroke-width="2"/>
-            <path d="M32 30 C42 10, 60 12, 56 30 C54 38, 42 38, 32 34 Z" fill="rgba(14, 16, 22, 0.78)" stroke="#090A0F" stroke-width="2"/>
-            <path d="M32 34 C20 36, 10 46, 16 54 C22 58, 30 48, 32 38 Z
+            <path d="M32 30 C22 10, 4 12, 8 30 C10 38, 22 38, 32 34 Z" fill="rgba(14, 16, 22, 0.85)" stroke="#0B0C10" stroke-width="2"/>
+            <path d="M32 30 C42 10, 60 12, 56 30 C54 38, 42 38, 32 34 Z" fill="rgba(14, 16, 22, 0.85)" stroke="#0B0C10" stroke-width="2"/>
+            <path d="M32 34 C20 36, 10 46, 16 54 C22 58, 30 48, 32 38 Z" fill="rgba(22, 25, 34, 0.8)" stroke="#0B0C10" stroke-width="1.8"/>
+            <path d="M32 34 C44 36, 54 46, 48 54 C42 58, 34 48, 32 38 Z" fill="rgba(22, 25, 34, 0.8)" stroke="#0B0C10" stroke-width="1.8"/>
+            <path d="M32 30 L14 20 M32 30 L50 20 M32 34 L18 46 M32 34 L46 46" stroke="#0B0C10" stroke-width="1.2"/>
+            <circle cx="14" cy="21" r="1.8" fill="#FFFFFF"/>
+            <circle cx="50" cy="21" r="1.8" fill="#FFFFFF"/>
+            <circle cx="18" cy="46" r="1.5" fill="#FFD6E0"/>
+            <circle cx="46" cy="46" r="1.5" fill="#FFD6E0"/>
+            <line x1="32" y1="22" x2="32" y2="44" stroke="#090A0E" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        `;
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1500);
+      }
+    });
+  </script>
+</body>
+</html>
