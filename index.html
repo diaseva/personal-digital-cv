@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Personal Digital CV Dias Evanovianti — Mahasiswa Teknik Telekomunikasi Politeknik Negeri Semarang dengan fokus pada Manajemen Jaringan, FTTH, RF Engineering, dan IoT Telemetry Systems." />
-  <meta name="keywords" content="Dias Evanovianti, Teknik Telekomunikasi, IoT, FTTH, RF Engineer, CCNA, Polines, SMK Negeri 1 Pati, Digital CV" />
+  <meta name="description" content="Personal Digital CV Dias Evanovianti — Teknik Telekomunikasi | Politeknik Negeri Semarang dengan fokus pada Manajemen Jaringan, FTTH, RF Engineering, Antena Mikrostrip, dan IoT." />
+  <meta name="keywords" content="Dias Evanovianti, Teknik Telekomunikasi, IoT, FTTH, Splicing FO, Antena Mikrostrip, RF Engineer, CCNA, Polines, SMK Negeri 1 Pati, Digital CV" />
   <meta name="author" content="Dias Evanovianti" />
   <meta property="og:title" content="Dias Evanovianti — Personal Digital CV" />
-  <meta property="og:description" content="Portofolio digital interaktif di bidang Teknik Telekomunikasi." />
+  <meta property="og:description" content="Portofolio digital interaktif Teknik Telekomunikasi | Politeknik Negeri Semarang." />
   <meta property="og:type" content="website" />
   <title>Dias Evanovianti — Personal Digital CV</title>
 
@@ -27,7 +27,7 @@
       { "@type": "CollegeOrUniversity", "name": "Politeknik Negeri Semarang" },
       { "@type": "EducationalOrganization", "name": "SMK Negeri 1 Pati" }
     ],
-    "knowsAbout": ["Telecommunications Engineering", "FTTH", "RF Engineering", "Internet of Things", "Computer Vision", "Network Management"]
+    "knowsAbout": ["Telecommunications Engineering", "FTTH", "Fiber Optic Splicing", "RF Engineering", "Microstrip Antenna", "Internet of Things", "Computer Vision", "Network Management"]
   }
   </script>
 
@@ -375,7 +375,7 @@
 
     .hero-role {
       font-family: var(--font-mono);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--champagne-glow);
       margin-top: 6px;
@@ -438,22 +438,20 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .metric-box {
-      background: rgba(10, 13, 18, 0.48);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       padding: 12px 14px;
     }
 
     .metric-val {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--silver-bright);
     }
 
     .metric-label {
@@ -462,12 +460,12 @@
       color: var(--silver-muted);
     }
 
-    /* Right Crystal Obsidian Butterfly Emblem Card */
+    /* Right 3D Interconnected Network Core Card */
     .crystal-side-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: linear-gradient(155deg, rgba(24, 30, 40, 0.78), rgba(12, 15, 22, 0.88));
+      background: linear-gradient(155deg, rgba(24, 30, 40, 0.82), rgba(11, 14, 21, 0.92));
     }
 
     .spec-header {
@@ -477,54 +475,72 @@
       font-family: var(--font-mono);
       font-size: 0.74rem;
       color: var(--silver-muted);
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .butterfly-emblem {
-      margin: 18px auto;
-      width: 132px;
-      height: 132px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, rgba(245, 208, 220, 0.12) 55%, transparent 75%);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), inset 0 0 22px rgba(255, 255, 255, 0.2);
-      animation: floatEmblem 4.5s ease-in-out infinite;
+    .network-3d-stage {
+      position: relative;
+      width: 100%;
+      height: 225px;
+      margin: 14px 0 16px;
+      border-radius: 18px;
+      background: radial-gradient(circle at center, rgba(186, 230, 253, 0.12) 0%, rgba(245, 208, 220, 0.06) 45%, rgba(8, 11, 17, 0.72) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
     }
 
-    @keyframes floatEmblem {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(2deg); }
+    #networkCoreCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    .spec-rows {
+    .network-hud-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--diamond-ice);
+      pointer-events: none;
+      opacity: 0.88;
+    }
+
+    .spec-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
     .spec-row {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 13px;
+      padding: 11px 13px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
     }
 
     .spec-row span:first-child {
       color: var(--silver-muted);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
     }
 
     .spec-row span:last-child {
       font-weight: 700;
+      font-size: 0.84rem;
       color: #FFFFFF;
+      line-height: 1.3;
     }
 
     /* Section Headers */
@@ -586,11 +602,18 @@
       margin-bottom: 10px;
     }
 
+    .skill-desc {
+      color: var(--silver-text);
+      font-size: 0.9rem;
+      line-height: 1.58;
+      margin-bottom: 12px;
+    }
+
     .chip-list {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .tech-chip {
@@ -1034,13 +1057,15 @@
         flex-direction: column;
         align-items: flex-start;
       }
-      .telemetry-strip {
+      .telemetry-strip,
+      .spec-grid-2x2 {
         grid-template-columns: 1fr;
       }
     }
 
     @media print {
       #liquidButterflyCanvas,
+      #networkCoreCanvas,
       .preview-banner,
       .navbar,
       .upload-photo-btn,
@@ -1074,7 +1099,7 @@
   <!-- Welcome Bar -->
   <div class="preview-banner">
     <div>
-      <strong>SELAMAT DATANG DI DIGITAL CV DIAS EVANOVIANTI </strong> 
+      <strong>SELAMAT DATANG DI DIGITAL CV DIAS EVANOVIANTI</strong>
     </div>
     <div>
       <button type="button" class="btn-mini" onclick="window.print()">Cetak / Simpan PDF</button>
@@ -1088,7 +1113,7 @@
         <div class="brand-badge">DE</div>
         <div>
           <span class="brand-title">Dias Evanovianti</span>
-          <span class="brand-sub">TEKNIK TELEKOMUNIKASI | POLITEKNIK NEGERI SEMARANG</span>
+          <span class="brand-sub">TELECOM &amp; IOT PORTFOLIO</span>
         </div>
       </a>
 
@@ -1128,12 +1153,12 @@
 
           <div>
             <h1 class="hero-title">Dias Evanovianti</h1>
-            <p class="hero-role">Telecommunications Engineering • FTTH Operations &amp; IoT Systems</p>
+            <p class="hero-role">Teknik Telekomunikasi | Politeknik Negeri Semarang</p>
           </div>
         </div>
 
         <p class="hero-desc">
-          Mahasiswa Teknik Telekomunikasi Politeknik Negeri Semarang dengan latar belakang Teknik Komputer dan Jaringan (TKJ). Berfokus pada manajemen jaringan komputer, infrastruktur fiber optik (FTTH), rekayasa frekuensi radio (RF), serta integrasi sistem Internet of Things (IoT) dan Edge Computer Vision.
+          Mahasiswa Teknik Telekomunikasi Politeknik Negeri Semarang dengan latar belakang Teknik Komputer dan Jaringan (TKJ). Berfokus pada manajemen jaringan komputer, infrastruktur fiber optik (FTTH), rekayasa frekuensi radio (RF), antena mikrostrip, serta integrasi sistem Internet of Things (IoT) dan Edge Computer Vision.
         </p>
 
         <div class="hero-cta-group">
@@ -1157,31 +1182,22 @@
         </div>
       </div>
 
-      <!-- Right Side Aesthetic Crystal Butterfly Card -->
-      <aside class="glass-panel crystal-side-card" aria-label="Ringkasan Identitas Digital">
+      <!-- Right Side 3D Interconnected Network Core Card -->
+      <aside class="glass-panel crystal-side-card" aria-label="Ringkasan Identitas & Topologi Jaringan 3D">
         <div class="spec-header">
-          <span>DIGITAL IDENTITY // 2026</span>
-          <span>SEMARANG, ID</span>
+          <span>TELECOM &amp; IOT NETWORK TOPOLOGY</span>
+          <span style="color: var(--diamond-ice);">3D LIVE MESH</span>
         </div>
 
-        <div class="butterfly-emblem" aria-hidden="true">
-          <svg width="78" height="78" viewBox="0 0 100 100" fill="none">
-            <path d="M50 48C42 24 12 12 10 36C8 54 34 57 48 52C31 59 16 74 27 86C36 95 47 75 50 56" fill="rgba(10,13,18,0.88)" stroke="#F5D0DC" stroke-width="1.8"/>
-            <path d="M50 48C58 24 88 12 90 36C92 54 66 57 52 52C69 59 84 74 73 86C64 95 53 75 50 56" fill="rgba(10,13,18,0.88)" stroke="#F5D0DC" stroke-width="1.8"/>
-            <path d="M48 48C36 34 22 28 16 36M48 50C35 44 22 44 16 48M48 53C38 64 28 74 28 82" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
-            <path d="M52 48C64 34 78 28 84 36M52 50C65 44 78 44 84 48M52 53C62 64 72 74 72 82" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
-            <circle cx="28" cy="32" r="2.2" fill="#FFFFFF"/>
-            <circle cx="72" cy="32" r="2.2" fill="#FFFFFF"/>
-            <circle cx="22" cy="43" r="1.5" fill="#F5D0DC"/>
-            <circle cx="78" cy="43" r="1.5" fill="#F5D0DC"/>
-            <circle cx="33" cy="72" r="2" fill="#BAE6FD"/>
-            <circle cx="67" cy="72" r="2" fill="#BAE6FD"/>
-            <line x1="50" y1="28" x2="50" y2="75" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M50 28C46 20 41 17 37 17M50 28C54 20 59 17 63 17" stroke="#F5D0DC" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
+        <div class="network-3d-stage" id="networkStage" title="Gerakkan kursor untuk memutar topologi jaringan 3D">
+          <canvas id="networkCoreCanvas"></canvas>
+          <div class="network-hud-tag">
+            <span>FTTH • RF • IOT NODES</span>
+            <span>SYNC: 99.8%</span>
+          </div>
         </div>
 
-        <div class="spec-rows">
+        <div class="spec-grid-2x2">
           <div class="spec-row">
             <span>INSTITUSI</span>
             <span>Politeknik Negeri Semarang</span>
@@ -1216,7 +1232,7 @@
           <span class="card-sub">MINAT &amp; FOKUS KEAHLIAN</span>
           <h3 class="card-title">Infrastruktur Jaringan Modern &amp; Otomasi Cerdas</h3>
           <p style="color: var(--silver-text);">
-            Saya memiliki minat besar pada pengelolaan jaringan telekomunikasi, optimasi jaringan akses optik (FTTH) dan radio (RF), serta pengembangan perangkat Internet of Things (IoT) berbasis mikrokontroler dan Computer Vision untuk menciptakan solusi efisiensi energi yang presisi.
+            Saya memiliki minat besar pada pengelolaan jaringan telekomunikasi, optimasi jaringan akses optik (FTTH) dan radio (RF), perancangan antena mikrostrip, serta pengembangan perangkat Internet of Things (IoT) berbasis mikrokontroler dan Computer Vision untuk menciptakan solusi efisiensi energi dan keamanan yang presisi.
           </p>
         </div>
 
@@ -1245,12 +1261,12 @@
           <h3 class="card-title">Politeknik Negeri Semarang (POLINES)</h3>
           <p style="font-weight: 700; color: #FFFFFF; margin-bottom: 8px;">Program Studi Teknik Telekomunikasi</p>
           <p style="color: var(--silver-text); font-size: 0.94rem;">
-            Menempuh pendidikan tinggi vokasi dengan penguasaan kompetensi CCNA Networking (ITN &amp; SRWE), Linux CLI, optimasi jaringan seluler 2G/3G/4G (RF Drive-Test), pengelolaan jaringan FTTH, virtualisasi server Proxmox VE &amp; MikroTik, hingga perancangan sistem otomasi cerdas berbasis IoT dan Computer Vision (YOLO).
+            Menempuh pendidikan tinggi vokasi dengan penguasaan kompetensi CCNA Networking (ITN &amp; SRWE), Linux CLI, optimasi jaringan seluler 2G/3G/4G (RF Drive-Test), penyambungan fiber optik (FTTH), perancangan antena mikrostrip, virtualisasi server Proxmox VE &amp; MikroTik, hingga perancangan sistem otomasi cerdas berbasis IoT dan Computer Vision (YOLO).
           </p>
           <div class="chip-list">
             <span class="tech-chip dark">CCNA &amp; Linux</span>
             <span class="tech-chip">RF Engineering 2G/3G/4G</span>
-            <span class="tech-chip">FTTH &amp; Proxmox</span>
+            <span class="tech-chip">FTTH &amp; Antena Mikrostrip</span>
             <span class="tech-chip">IoT &amp; Computer Vision</span>
           </div>
         </div>
@@ -1260,12 +1276,12 @@
           <h3 class="card-title">SMK Negeri 1 Pati</h3>
           <p style="font-weight: 700; color: #FFFFFF; margin-bottom: 8px;">Teknik Komputer dan Jaringan (TKJ)</p>
           <p style="color: var(--silver-text); font-size: 0.94rem;">
-            Membangun fondasi kuat dalam perakitan perangkat keras komputer, instalasi jaringan lokal (LAN/WLAN), konfigurasi dasar router &amp; switch, administrasi server dasar, serta pemeliharaan infrastruktur jaringan komputer.
+            Membangun fondasi kuat dalam perakitan dan perbaikan perangkat keras komputer/laptop, instalasi jaringan lokal (LAN/WLAN), konfigurasi dasar router &amp; switch, administrasi server dasar, serta pemeliharaan infrastruktur jaringan komputer.
           </p>
           <div class="chip-list">
             <span class="tech-chip dark">Teknik Komputer &amp; Jaringan</span>
+            <span class="tech-chip">Hardware &amp; Laptop Repair</span>
             <span class="tech-chip">LAN / WLAN Setup</span>
-            <span class="tech-chip">Network Troubleshooting</span>
           </div>
         </div>
       </div>
@@ -1284,8 +1300,11 @@
         <div class="glass-panel">
           <span class="card-sub">TECHNICAL • TELECOM &amp; NETWORK</span>
           <h3 class="card-title">Jaringan &amp; Infrastruktur Telekomunikasi</h3>
+          <p class="skill-desc">
+            Mampu menangani instalasi serta penyambungan fiber optik (FTTH), konfigurasi routing &amp; switching, virtualisasi server, hingga pengukuran kualitas sinyal radio seluler.
+          </p>
           <div class="chip-list">
-            <span class="tech-chip dark">FTTH / GPON</span>
+            <span class="tech-chip dark">FTTH / Fiber Splicing</span>
             <span class="tech-chip">Cisco CCNA (ITN &amp; SRWE)</span>
             <span class="tech-chip">RF Drive-Test 2G/3G/4G</span>
             <span class="tech-chip">MikroTik RouterOS</span>
@@ -1295,21 +1314,26 @@
         </div>
 
         <div class="glass-panel">
-          <span class="card-sub">TECHNICAL • IOT &amp; SOFTWARE</span>
-          <h3 class="card-title">IoT, Embedded &amp; Data</h3>
+          <span class="card-sub">TECHNICAL • IOT &amp; SYSTEM</span>
+          <h3 class="card-title">IoT, Antena &amp; Sistem Operasional</h3>
+          <p class="skill-desc">
+            Berpengalaman merancang perangkat IoT otomatis berbasis mikrokontroler, model deteksi objek Computer Vision, simulasi antena mikrostrip, serta manajemen logistik SAP.
+          </p>
           <div class="chip-list">
             <span class="tech-chip dark">ESP32 &amp; Raspberry Pi 4</span>
             <span class="tech-chip">YOLO Computer Vision</span>
-            <span class="tech-chip">Sensor BH1750 &amp; SHT31</span>
+            <span class="tech-chip">Microstrip Antenna Design</span>
             <span class="tech-chip">SAP Web Portal (Logistics)</span>
             <span class="tech-chip">Google Looker Studio</span>
-            <span class="tech-chip">HTML5, CSS3 &amp; JavaScript</span>
           </div>
         </div>
 
         <div class="glass-panel">
           <span class="card-sub">NON-TECHNICAL • SOFT SKILLS</span>
           <h3 class="card-title">Kompetensi Profesional</h3>
+          <p class="skill-desc">
+            Menjunjung ketelitian dalam pencatatan teknis, kemampuan analisis pemecahan masalah lapangan, serta komunikasi kerja tim yang efektif.
+          </p>
           <div class="chip-list">
             <span class="tech-chip dark">Technical Documentation</span>
             <span class="tech-chip">Operational Reconciliation</span>
@@ -1330,14 +1354,26 @@
         </div>
       </div>
 
-      <div class="glass-panel timeline-card">
-        <span class="card-sub">PRAKTIK KERJA LAPANGAN (INTERNSHIP) • PT TELKOM AKSES PATI</span>
-        <h3 class="card-title">Service Operation (SO) — Pengelolaan Material Jaringan FTTH</h3>
-        <ul class="bullet-list">
-          <li>Mengelola validasi pengeluaran dan rekonsiliasi material jaringan Fiber To The Home (FTTH) melalui portal web <strong style="color:#FFFFFF;">SAP (Goods Movement)</strong> secara akurat.</li>
-          <li>Melakukan verifikasi permintaan material teknisi lapangan (kabel distribusi &amp; dropcore AC-OF-SM, ODP Solid, Tiang T7, dan aksesoris instalasi) berbasis dokumentasi teknis lapangan.</li>
-          <li>Menyusun laporan evaluasi alur kerja digitalisasi logistik material guna mendukung kelancaran operasional jaringan FTTH.</li>
-        </ul>
+      <div style="display: flex; flex-direction: column; gap: 22px;">
+        <div class="glass-panel timeline-card">
+          <span class="card-sub">PRAKTIK KERJA LAPANGAN (INTERNSHIP) • PT TELKOM AKSES PATI</span>
+          <h3 class="card-title">Service Operation (SO) — Pengelolaan Material Jaringan FTTH</h3>
+          <ul class="bullet-list">
+            <li>Mengelola validasi pengeluaran dan rekonsiliasi material jaringan Fiber To The Home (FTTH) melalui portal web <strong style="color:#FFFFFF;">SAP (Goods Movement)</strong> secara akurat.</li>
+            <li>Melakukan verifikasi permintaan material teknisi lapangan (kabel distribusi &amp; dropcore AC-OF-SM, ODP Solid, Optical Rosette, dan konektor SC/UPC) sesuai nomor kontrak proyek dan work order.</li>
+            <li>Menyusun dokumentasi pelaporan stok gudang dan laporan harian operasional tim untuk memastikan kelancaran penyambungan jaringan pelanggan.</li>
+          </ul>
+        </div>
+
+        <div class="glass-panel timeline-card">
+          <span class="card-sub">PRAKTIK KERJA LAPANGAN (PKL SMK — TKJ) • BTC PATI</span>
+          <h3 class="card-title">BTC Pati — Pusat Service dan Sparepart Laptop</h3>
+          <ul class="bullet-list">
+            <li>Melakukan instalasi sistem operasi (Windows), driver perangkat keras, serta berbagai perangkat lunak aplikasi pendukung sesuai kebutuhan pengguna.</li>
+            <li>Melakukan pembongkaran unit laptop secara teliti sesuai prosedur teknis untuk diagnosis kerusakan perangkat keras.</li>
+            <li>Melaksanakan penggantian suku cadang (*sparepart*) laptop meliputi penggantian <strong style="color:#FFFFFF;">harddisk (HDD/SSD)</strong> dan penggantian <strong style="color:#FFFFFF;">keyboard</strong> hingga perangkat siap digunakan kembali.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -1345,76 +1381,112 @@
     <section id="projects" aria-label="Projects">
       <div class="section-head">
         <div>
-          <span class="section-kicker">05 // ENGINEERING &amp; LAB WORKS</span>
-          <h2 class="section-title">Projects</h2>
+          <span class="section-kicker">05 // ENGINEERING PORTFOLIO</span>
+          <h2 class="section-title">Projects &amp; Praktikum</h2>
         </div>
 
-        <div class="filter-bar" role="group" aria-label="Filter Proyek">
-          <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+        <div class="filter-bar" role="group" aria-label="Filter Kategori Proyek">
+          <button type="button" class="filter-btn active" data-filter="all">Semua (6)</button>
           <button type="button" class="filter-btn" data-filter="iot">IoT &amp; AI</button>
-          <button type="button" class="filter-btn" data-filter="telecom">Telecom &amp; RF</button>
-          <button type="button" class="filter-btn" data-filter="network">Network &amp; Cloud</button>
+          <button type="button" class="filter-btn" data-filter="telecom">Telecom, FO &amp; RF</button>
+          <button type="button" class="filter-btn" data-filter="network">Network &amp; Server</button>
         </div>
       </div>
 
-      <div class="bento-2">
+      <div class="bento-3" id="projectsGrid">
+        <!-- Project 1 -->
         <article class="glass-panel project-card" data-category="iot">
           <div>
-            <span class="project-badge">IOT &amp; EDGE AI • TUGAS AKHIR</span>
-            <h3 class="card-title">Smart Classroom Berbasis Computer Vision YOLO &amp; IoT</h3>
-            <p style="color: var(--silver-text); font-size: 0.93rem;">
-              Sistem otomasi perangkat listrik ruang kelas (lampu, AC, dan proyektor) berdasarkan deteksi jumlah penghuni secara real-time menggunakan Raspberry Pi 4 (YOLO) yang terintegrasi dengan mikrokontroler ESP32, sensor cahaya BH1750/LDR, sensor suhu SHT31, modul relay, dan kendali inframerah.
+            <span class="project-badge">IOT &amp; EDGE AI</span>
+            <h3 class="card-title">Smart Classroom Berbasis Computer Vision (YOLO) &amp; IoT</h3>
+            <p style="color: var(--silver-text); font-size: 0.92rem;">
+              Sistem kendali lampu dan AC otomatis menggunakan Raspberry Pi 4 dan ESP32 yang memadukan deteksi okupansi manusia real-time serta pemantauan kondisi ruang untuk efisiensi energi.
             </p>
           </div>
           <div class="chip-list">
-            <span class="tech-chip dark">YOLO Vision</span>
-            <span class="tech-chip">Raspberry Pi 4</span>
+            <span class="tech-chip dark">Raspberry Pi 4</span>
             <span class="tech-chip">ESP32</span>
+            <span class="tech-chip">YOLOv8</span>
           </div>
         </article>
 
+        <!-- Project 2 -->
+        <article class="glass-panel project-card" data-category="iot">
+          <div>
+            <span class="project-badge">IOT &amp; SAFETY SYSTEM</span>
+            <h3 class="card-title">Sistem Deteksi Kebocoran Gas dan Adanya Api</h3>
+            <p style="color: var(--silver-text); font-size: 0.92rem;">
+              Perancangan sistem peringatan dini kebocoran gas dan deteksi nyala api berbasis mikrokontroler yang dilengkapi indikator alarm serta notifikasi otomatis untuk pencegahan bahaya kebakaran.
+            </p>
+          </div>
+          <div class="chip-list">
+            <span class="tech-chip dark">Microcontroller</span>
+            <span class="tech-chip">Gas &amp; Fire Detection</span>
+            <span class="tech-chip">IoT Alert</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="glass-panel project-card" data-category="telecom">
+          <div>
+            <span class="project-badge">FIBER OPTIC • FTTH</span>
+            <h3 class="card-title">Penyambungan (Splicing) Kabel Fiber Optik di Kampus</h3>
+            <p style="color: var(--silver-text); font-size: 0.92rem;">
+              Praktik lapangan penyambungan kabel serat optik menggunakan metode <em>fusion splicing</em>, manajemen <em>core</em> pada ODP/closure, serta pengujian redaman sinyal menggunakan OPM untuk memastikan kualitas sambungan.
+            </p>
+          </div>
+          <div class="chip-list">
+            <span class="tech-chip dark">Fusion Splicer</span>
+            <span class="tech-chip">Core &amp; ODP Management</span>
+            <span class="tech-chip">OPM Loss Test</span>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="glass-panel project-card" data-category="telecom">
+          <div>
+            <span class="project-badge">ANTENNA &amp; RF DESIGN</span>
+            <h3 class="card-title">Perancangan &amp; Pembuatan Antena Mikrostrip Array 2×1</h3>
+            <p style="color: var(--silver-text); font-size: 0.92rem;">
+              Perancangan dimensi patch serta pencatu <em>array</em> 2×1, simulasi parameter kinerja antena (Return Loss S11, VSWR, dan Gain), hingga fabrikasi fisik dan pengujian karakteristik frekuensi kerjanya.
+            </p>
+          </div>
+          <div class="chip-list">
+            <span class="tech-chip dark">Microstrip Array 2×1</span>
+            <span class="tech-chip">S11 &amp; VSWR Analysis</span>
+            <span class="tech-chip">RF Fabrication</span>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
         <article class="glass-panel project-card" data-category="network">
           <div>
-            <span class="project-badge">INFRASTRUCTURE &amp; VIRTUALIZATION</span>
-            <h3 class="card-title">High-Availability Server Clustering dengan Proxmox VE &amp; MikroTik</h3>
-            <p style="color: var(--silver-text); font-size: 0.93rem;">
-              Perancangan dan konfigurasi server terklaster berbasis Proxmox Virtual Environment yang dipadukan dengan container router MikroTik untuk simulasi routing dinamis, manajemen trafik jaringan, dan ketahanan layanan (failover).
+            <span class="project-badge">NETWORK &amp; SERVER</span>
+            <h3 class="card-title">Server Clustering Proxmox VE &amp; MikroTik</h3>
+            <p style="color: var(--silver-text); font-size: 0.92rem;">
+              Perancangan arsitektur 2-node cluster virtualisasi menggunakan Proxmox VE yang terintegrasi dengan routing dinamis MikroTik dan segmentasi VLAN untuk layanan jaringan high-availability.
             </p>
           </div>
           <div class="chip-list">
             <span class="tech-chip dark">Proxmox VE</span>
             <span class="tech-chip">MikroTik</span>
-            <span class="tech-chip">Server Clustering</span>
+            <span class="tech-chip">VLAN Routing</span>
           </div>
         </article>
 
+        <!-- Project 6 -->
         <article class="glass-panel project-card" data-category="telecom">
           <div>
-            <span class="project-badge">RF ENGINEERING &amp; OPTIMIZATION</span>
-            <h3 class="card-title">Analisis Kualitas Sinyal Drive-Test Jaringan Seluler 3G/WCDMA</h3>
-            <p style="color: var(--silver-text); font-size: 0.93rem;">
-              Evaluasi distribusi parameter kualitas sinyal radio CPICH RSCP dan Ec/No berdasarkan data pengukuran lapangan (drive-test) untuk mengidentifikasi area weak coverage dan menyusun rekomendasi optimasi fisik antena.
+            <span class="project-badge">TELECOM &amp; RF</span>
+            <h3 class="card-title">Analisis Kualitas Sinyal Drive-Test Jaringan Seluler</h3>
+            <p style="color: var(--silver-text); font-size: 0.92rem;">
+              Pengukuran serta pemetaan parameter jaringan radio seluler untuk mengevaluasi cakupan sinyal, identifikasi area <em>weak coverage</em>, serta analisis kualitas jaringan akses radio.
             </p>
           </div>
           <div class="chip-list">
             <span class="tech-chip dark">RF Drive-Test</span>
-            <span class="tech-chip">RSCP &amp; Ec/No</span>
-            <span class="tech-chip">Antenna Optimization</span>
-          </div>
-        </article>
-
-        <article class="glass-panel project-card" data-category="iot">
-          <div>
-            <span class="project-badge">SMART CAMPUS INNOVATION</span>
-            <h3 class="card-title">Smart Campus Waste Sorter Berbasis Computer Vision</h3>
-            <p style="color: var(--silver-text); font-size: 0.93rem;">
-              Purwarupa sistem pemilahan sampah kampus otomatis berbasis klasifikasi citra Computer Vision untuk mendukung pengelolaan lingkungan berkelanjutan di area akademik.
-            </p>
-          </div>
-          <div class="chip-list">
-            <span class="tech-chip dark">Computer Vision</span>
-            <span class="tech-chip">Smart Campus</span>
-            <span class="tech-chip">AI Classification</span>
+            <span class="tech-chip">2G/3G/4G Optimization</span>
+            <span class="tech-chip">Coverage Mapping</span>
           </div>
         </article>
       </div>
@@ -1425,69 +1497,69 @@
       <div class="section-head">
         <div>
           <span class="section-kicker">06 // VERIFIED CREDENTIALS</span>
-          <h2 class="section-title">Certificates</h2>
+          <h2 class="section-title">Certificates &amp; Training</h2>
         </div>
       </div>
 
       <div class="bento-2">
         <!-- Cert 1 -->
         <div class="glass-panel">
-          <span class="card-sub">KOMDIGI DIGITALENT VSGA • 13 AGUSTUS 2025</span>
+          <span class="card-sub">KEMKOMDIGI • BPSDMP YOGYAKARTA (VSGA) • 2025</span>
           <h3 class="card-title">Pelatihan Radio Frequency Engineer (24 JP)</h3>
           <p style="color: var(--silver-text); font-size: 0.9rem;">
-            No. Sertifikat: <strong style="color:#FFFFFF;">193107501110-10/VSGA/BLSDM.Komdigi/2025</strong> — BPSDMP Yogyakarta. Mencakup Analisis Drivetest 2G/3G/4G, Monitoring Alarm Base Station &amp; Cell Level, serta Rekomendasi Optimasi Fisik Antena.
+            Sertifikat pelatihan kompetensi nasional di bidang rekayasa frekuensi radio dan perencanaan jaringan komunikasi nirkabel (No. Sertifikat: 1938849850-427/VSGA/BLSDM.Komdigi/2025).
           </p>
           <div class="cert-actions">
-            <button type="button" class="btn-cert-preview" onclick="openCertModal('rfe')">📄 Pratinjau &amp; Silabus</button>
-            <a href="Sertifikat RFE.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-pdf">Buka PDF ↗</a>
+            <button type="button" class="btn-cert-preview" onclick="openCertModal('Pelatihan Radio Frequency Engineer (24 JP)', 'Kementerian Komunikasi dan Digital RI • BPSDMP Yogyakarta (24–26 April 2025)', 'Sertifikat RFE.pdf', 'Penguasaan konsep propagasi gelombang radio, perencanaan link budget, analisis spektrum frekuensi, serta optimasi kinerja jaringan radio telekomunikasi.')">Pratinjau Sertifikat</button>
+            <a href="Sertifikat RFE.pdf" target="_blank" class="btn-cert-pdf">Buka PDF ↗</a>
           </div>
         </div>
 
         <!-- Cert 2 -->
         <div class="glass-panel">
-          <span class="card-sub">CISCO NETWORKING ACADEMY • 23 APRIL 2026</span>
+          <span class="card-sub">CISCO NETWORKING ACADEMY • POLINES • 2024</span>
           <h3 class="card-title">CCNA: Introduction to Networks</h3>
           <p style="color: var(--silver-text); font-size: 0.9rem;">
-            Diselenggarakan oleh Politeknik Negeri Semarang. Cert ID: <strong style="color:#FFFFFF;">192dfd07-e606-445b-a317-e3cf49e027db</strong>. Penguasaan arsitektur jaringan IPv4/IPv6, protokol Ethernet, dan konfigurasi dasar router &amp; switch.
+            Menyelesaikan pelatihan arsitektur jaringan dasar, pengalamatan IPv4/IPv6, subnetting, lapisan OSI &amp; TCP/IP, serta konfigurasi awal switch dan router Cisco.
           </p>
           <div class="cert-actions">
-            <button type="button" class="btn-cert-preview" onclick="openCertModal('itn')">📄 Pratinjau PDF</button>
-            <a href="ITN_Dias-Evanovianti.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-pdf">Buka PDF ↗</a>
+            <button type="button" class="btn-cert-preview" onclick="openCertModal('CCNA: Introduction to Networks', 'Cisco Networking Academy • Politeknik Negeri Semarang (12 Juli 2024)', 'ITN_Dias-Evanovianti.pdf', 'Konfigurasi konektivitas dasar Ethernet, desain skema pengalamatan IPv4/IPv6, implementasi keamanan dasar perangkat jaringan, dan verifikasi koneksi end-to-end.')">Pratinjau Sertifikat</button>
+            <a href="ITN_Dias-Evanovianti.pdf" target="_blank" class="btn-cert-pdf">Buka PDF ↗</a>
           </div>
         </div>
 
         <!-- Cert 3 -->
         <div class="glass-panel">
-          <span class="card-sub">CISCO NETWORKING ACADEMY • 17 JUNI 2025</span>
+          <span class="card-sub">CISCO NETWORKING ACADEMY • POLINES • 2025</span>
           <h3 class="card-title">CCNA: Switching, Routing, and Wireless Essentials</h3>
           <p style="color: var(--silver-text); font-size: 0.9rem;">
-            Diselenggarakan oleh Politeknik Negeri Semarang. Penguasaan konfigurasi VLAN, Inter-VLAN Routing, STP, EtherChannel, keamanan jaringan LAN, serta konsep jaringan nirkabel (WLAN).
+            Kompetensi konfigurasi VLAN, Inter-VLAN Routing, EtherChannel, DHCPv4/v6, FHRP, keamanan Layer 2, serta implementasi jaringan nirkabel (WLAN) skala enterprise.
           </p>
           <div class="cert-actions">
-            <button type="button" class="btn-cert-preview" onclick="openCertModal('srwe')">📄 Pratinjau PDF</button>
-            <a href="_certificate_diaseva2951-gmail-com_70de6ca1-e600-4c84-90c3-92e758bdd009.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-pdf">Buka PDF ↗</a>
+            <button type="button" class="btn-cert-preview" onclick="openCertModal('CCNA: Switching, Routing, and Wireless Essentials', 'Cisco Networking Academy • Politeknik Negeri Semarang (19 Mei 2025)', '_certificate_diaseva2951-gmail-com_70de6ca1-e600-4c84-90c3-92e758bdd009.pdf', 'Implementasi VLAN trunking, mitigasi serangan Layer 2, konfigurasi static & default routing IPv4/IPv6, serta pengelolaan Wireless LAN Controller.')">Pratinjau Sertifikat</button>
+            <a href="_certificate_diaseva2951-gmail-com_70de6ca1-e600-4c84-90c3-92e758bdd009.pdf" target="_blank" class="btn-cert-pdf">Buka PDF ↗</a>
           </div>
         </div>
 
         <!-- Cert 4 -->
         <div class="glass-panel">
-          <span class="card-sub">CISCO NETWORKING ACADEMY • 18 DESEMBER 2024</span>
+          <span class="card-sub">CISCO NETWORKING ACADEMY • POLINES • 2024</span>
           <h3 class="card-title">Linux Unhatched</h3>
           <p style="color: var(--silver-text); font-size: 0.9rem;">
-            Diselenggarakan oleh Politeknik Negeri Semarang. Penguasaan perintah dasar Command Line Interface (CLI) Linux, manajemen direktori &amp; hak akses file, serta administrasi sistem operasi open-source.
+            Penguasaan dasar sistem operasi Linux berbasis Command Line Interface (CLI), navigasi direktori, manajemen hak akses file, serta administrasi dasar server Linux.
           </p>
           <div class="cert-actions">
-            <button type="button" class="btn-cert-preview" onclick="openCertModal('linux')">📄 Pratinjau PDF</button>
-            <a href="_certificate_diaseva2951-gmail-com_aad74ae3-8fa6-4366-932b-f372da5f44c7.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-pdf">Buka PDF ↗</a>
+            <button type="button" class="btn-cert-preview" onclick="openCertModal('Linux Unhatched', 'Cisco Networking Academy • Politeknik Negeri Semarang (18 Desember 2024)', '_certificate_diaseva2951-gmail-com_aad74ae3-8fa6-4366-932b-f372da5f44c7.pdf', 'Pengoperasian terminal Linux, manipulasi berkas dan direktori, manajemen izin akses pengguna, serta pemahaman arsitektur sistem open-source.')">Pratinjau Sertifikat</button>
+            <a href="_certificate_diaseva2951-gmail-com_aad74ae3-8fa6-4366-932b-f372da5f44c7.pdf" target="_blank" class="btn-cert-pdf">Buka PDF ↗</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 8. CONTACT (CAPSULE PILL STYLE) -->
+    <!-- 8. CONTACT -->
     <section id="contact" aria-label="Contact">
       <div class="glass-panel" style="padding: 36px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-family: var(--font-mono); font-size: 0.84rem; color: var(--champagne-glow);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--champagne-glow);">
           <span>Dias Evanovianti</span>
           <span>08 • Contact</span>
         </div>
@@ -1498,13 +1570,15 @@
           Tertarik berdiskusi mengenai jaringan komputer, proyek telekomunikasi &amp; IoT, atau peluang karier? Silakan hubungi saya melalui kanal profesional di bawah ini.
         </p>
 
-        <div style="background: rgba(10, 13, 18, 0.65); border: 1px solid rgba(255, 255, 255, 0.14); border-left: 4px solid #F5D0DC; border-radius: 12px; padding: 14px 18px; margin-bottom: 26px; font-size: 0.88rem; color: var(--silver-text);">
+        <!-- Kotak Catatan Privasi Publik -->
+        <div style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); border-left: 4px solid #F5D0DC; border-radius: 14px; padding: 14px 18px; margin-bottom: 26px; font-size: 0.88rem; color: var(--silver-text);">
           <strong style="color: #FFFFFF;">Catatan Privasi Publik:</strong> Demi menjaga keamanan data pribadi di halaman web publik, alamat rumah lengkap tidak ditampilkan.
         </div>
 
+        <!-- Deretan Tombol Kontak Kapsul -->
         <div class="capsule-list">
           <!-- Email -->
-          <div id="copyEmailCard" class="contact-capsule" title="Klik untuk menyalin email">
+          <div id="copyEmailCard" class="contact-capsule" title="Klik untuk menyalin alamat email">
             <span style="display: inline-flex; align-items: center;" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             </span>
@@ -1548,83 +1622,470 @@
   </main>
 
   <footer>
-    <p>© 2026 <strong style="color:#FFFFFF;">Dias Evanovianti</strong> — Personal Digital CV | Manajemen Jaringan Telekomunikasi</p>
+    <p>&copy; 2026 Dias Evanovianti &mdash; Teknik Telekomunikasi | Politeknik Negeri Semarang</p>
   </footer>
 
-  <!-- Modal Certificate & PDF Viewer -->
-  <div class="modal-backdrop" id="certModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <!-- Modal Viewer Sertifikat PDF -->
+  <div class="modal-backdrop" id="certModal" role="dialog" aria-modal="true" aria-labelledby="modalCertTitle">
     <div class="modal-box">
       <div class="modal-header">
         <div>
-          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--champagne-glow);" id="modalIssuer">ISSUER</span>
-          <h3 style="font-family: var(--font-display); font-size: 1.25rem;" id="modalTitle">Judul Sertifikat</h3>
+          <span class="card-sub" id="modalCertIssuer" style="margin-bottom: 2px;">Penerbit</span>
+          <h3 id="modalCertTitle" style="font-family: var(--font-display); font-size: 1.2rem;">Judul Sertifikat</h3>
         </div>
-        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup Modal">✕</button>
+        <button type="button" class="modal-close" id="closeCertModal" aria-label="Tutup">✕</button>
       </div>
-      <div id="modalBody" style="font-size: 0.9rem; color: var(--silver-text);"></div>
-      <iframe id="modalPdfFrame" class="pdf-embed-frame" title="Pratinjau Dokumen PDF Sertifikat"></iframe>
+      <p id="modalCertDesc" style="color: var(--silver-text); font-size: 0.92rem; margin-bottom: 12px;"></p>
+      <a id="modalCertDownload" href="#" target="_blank" class="btn-primary" style="font-size: 0.8rem; padding: 9px 18px;">Buka / Unduh File PDF Asli ↗</a>
+      <iframe id="modalPdfFrame" class="pdf-embed-frame" title="Pratinjau Dokumen Sertifikat PDF"></iframe>
     </div>
   </div>
 
   <!-- Built-in AI Assistant Widget -->
-  <button type="button" class="ai-launcher" id="aiLauncherBtn" aria-label="Buka Asisten AI Dias">
-    <span>✨ Tanya AI tentang Dias</span>
+  <button type="button" class="ai-launcher" id="aiLauncherBtn" aria-label="Buka Asisten AI CV">
+    <span>✨</span>
+    <span>Tanya AI tentang Dias</span>
   </button>
 
-  <div class="ai-chat-window" id="aiChatWindow" role="region" aria-label="Asisten Virtual CV Dias">
+  <div class="ai-chat-window" id="aiChatWindow" role="region" aria-label="Asisten AI Portofolio Dias Evanovianti">
     <div class="ai-chat-head">
       <div>
         <h4>Dias AI Assistant</h4>
-        <span>● Online • CV Knowledge Agent</span>
+        <span>AI Portfolio Guide • Online</span>
       </div>
-      <button type="button" id="closeAiBtn" style="background:transparent;border:none;color:#FFF;font-size:1.1rem;cursor:pointer;">✕</button>
+      <button type="button" id="aiCloseBtn" style="background:none; border:none; color:#FFF; font-size:1.1rem; cursor:pointer;">✕</button>
     </div>
 
     <div class="ai-messages" id="aiMessages">
       <div class="ai-msg bot">
-        Halo! Saya asisten virtual CV <strong>Dias Evanovianti</strong>. Silakan tanyakan seputar pendidikan, proyek IoT/Telekomunikasi, pengalaman magang FTTH, atau sertifikasi Dias!
+        Halo! Saya asisten AI untuk Digital CV <strong>Dias Evanovianti</strong>. Silakan tanyakan mengenai profil, proyek (FO Splicing, IoT Gas/Api, Antena Mikrostrip, YOLO), pengalaman PKL, pendidikan, atau sertifikasi Dias.
       </div>
     </div>
 
     <div class="ai-quick-prompts">
-      <button type="button" class="ai-chip" data-q="Apa proyek unggulan Dias?">Proyek Unggulan</button>
-      <button type="button" class="ai-chip" data-q="Ceritakan pengalaman magang Dias">Pengalaman Magang</button>
-      <button type="button" class="ai-chip" data-q="Sertifikat apa saja yang dimiliki?">Sertifikat</button>
-      <button type="button" class="ai-chip" data-q="Riwayat pendidikan Dias">Pendidikan</button>
+      <button type="button" class="ai-chip" data-q="Apa saja proyek Dias?">Proyek Dias</button>
+      <button type="button" class="ai-chip" data-q="Pengalaman PKL Dias di mana saja?">Pengalaman PKL</button>
+      <button type="button" class="ai-chip" data-q="Sertifikat apa saja yang dimiliki?">Sertifikasi</button>
+      <button type="button" class="ai-chip" data-q="Riwayat pendidikan Dias?">Pendidikan</button>
     </div>
 
     <form class="ai-input-row" id="aiForm">
-      <input type="text" id="aiInput" placeholder="Ketik pertanyaan..." autocomplete="off" />
+      <input type="text" id="aiInput" placeholder="Ketik pertanyaan Anda..." autocomplete="off" />
       <button type="submit">Kirim</button>
     </form>
   </div>
 
-  <div class="toast" id="toastNotif">Alamat email berhasil disalin ke clipboard!</div>
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
   <script>
-    // 1. Mobile Navigation Toggle
+    /* =====================================================================
+       1. LIQUID SILVER WATER CAUSTICS & 3D GLITTERING OBSIDIAN BUTTERFLIES
+       ===================================================================== */
+    (function initLiquidButterflies() {
+      const canvas = document.getElementById('liquidButterflyCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      let time = 0;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const butterflies = [];
+      const butterflyCount = width < 768 ? 8 : 13;
+
+      function createButterfly(randomY) {
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : height + 80,
+          z: 0.45 + Math.random() * 0.78,
+          vx: (Math.random() - 0.5) * 0.52,
+          vy: -(0.24 + Math.random() * 0.45),
+          wingPhase: Math.random() * Math.PI * 2,
+          wingSpeed: 0.055 + Math.random() * 0.038,
+          tilt: (Math.random() - 0.5) * 0.55,
+          swayOffset: Math.random() * Math.PI * 2,
+          glitterSeed: Math.random() * 100
+        };
+      }
+
+      for (let i = 0; i < butterflyCount; i++) {
+        butterflies.push(createButterfly(true));
+      }
+
+      const waterSparks = Array.from({ length: 46 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 0.9 + Math.random() * 2.2,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.02 + Math.random() * 0.035,
+        rose: Math.random() > 0.55
+      }));
+
+      function drawWaterRipples(t) {
+        ctx.clearRect(0, 0, width, height);
+
+        const rippleCenters = [
+          { x: width * 0.22 + Math.sin(t * 0.35) * 40, y: height * 0.28 + Math.cos(t * 0.3) * 30, maxR: 340 },
+          { x: width * 0.76 + Math.cos(t * 0.28) * 45, y: height * 0.62 + Math.sin(t * 0.32) * 35, maxR: 400 },
+          { x: width * 0.48 + Math.sin(t * 0.25) * 35, y: height * 0.82 + Math.cos(t * 0.22) * 25, maxR: 320 }
+        ];
+
+        rippleCenters.forEach((rc, idx) => {
+          for (let ring = 0; ring < 5; ring++) {
+            const progress = ((t * 0.22 + ring * 0.2 + idx * 0.13) % 1);
+            const radius = 35 + progress * rc.maxR;
+            const alpha = (1 - progress) * 0.16;
+
+            ctx.beginPath();
+            ctx.ellipse(rc.x, rc.y, radius * 1.35, radius * 0.78, Math.sin(t * 0.2 + idx) * 0.15, 0, Math.PI * 2);
+            ctx.strokeStyle = ring % 2 === 0
+              ? `rgba(248, 250, 252, ${alpha})`
+              : `rgba(245, 208, 220, ${alpha * 0.9})`;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+          }
+        });
+
+        for (let i = 0; i < 6; i++) {
+          const yBase = (height / 6) * i + Math.sin(t * 0.5 + i) * 18;
+          ctx.beginPath();
+          for (let x = 0; x <= width; x += 65) {
+            const y = yBase + Math.sin(x * 0.0055 + t * 0.75 + i) * 20;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = i % 2 === 0
+            ? 'rgba(248, 250, 252, 0.06)'
+            : 'rgba(186, 230, 253, 0.05)';
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+        }
+
+        waterSparks.forEach((sp) => {
+          sp.phase += sp.speed;
+          const twinkle = Math.max(0, Math.sin(sp.phase));
+          if (twinkle > 0.1) {
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.r * twinkle, 0, Math.PI * 2);
+            ctx.fillStyle = sp.rose
+              ? `rgba(245, 208, 220, ${twinkle * 0.75})`
+              : `rgba(255, 255, 255, ${twinkle * 0.85})`;
+            ctx.fill();
+          }
+        });
+      }
+
+      function drawObsidianButterfly(b, t) {
+        const flap = Math.cos(b.wingPhase);
+        const wingScaleX = 0.24 + Math.abs(flap) * 0.76;
+        const size = 27 * b.z;
+
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.tilt + Math.sin(t + b.swayOffset) * 0.12);
+
+        [-1, 1].forEach((side) => {
+          ctx.save();
+          ctx.scale(side * wingScaleX, 1);
+
+          const foreGrad = ctx.createLinearGradient(0, -size, size * 1.45, size * 0.25);
+          foreGrad.addColorStop(0, 'rgba(8, 10, 14, 0.88)');
+          foreGrad.addColorStop(0.55, 'rgba(38, 45, 58, 0.42)');
+          foreGrad.addColorStop(0.85, 'rgba(226, 232, 240, 0.28)');
+          foreGrad.addColorStop(1, 'rgba(10, 12, 16, 0.92)');
+
+          ctx.beginPath();
+          ctx.moveTo(0, -size * 0.15);
+          ctx.bezierCurveTo(size * 0.55, -size * 1.25, size * 1.55, -size * 1.0, size * 1.38, -size * 0.12);
+          ctx.bezierCurveTo(size * 1.25, size * 0.35, size * 0.45, size * 0.35, 0, size * 0.12);
+          ctx.closePath();
+          ctx.fillStyle = foreGrad;
+          ctx.fill();
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = 'rgba(12, 15, 20, 0.92)';
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(0, -size * 0.1);
+          ctx.quadraticCurveTo(size * 0.72, -size * 0.62, size * 1.22, -size * 0.42);
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(size * 0.65, -size * 0.25, size * 1.15, -size * 0.08);
+          ctx.strokeStyle = 'rgba(15, 18, 25, 0.65)';
+          ctx.lineWidth = 1.05;
+          ctx.stroke();
+
+          const hindGrad = ctx.createLinearGradient(0, 0, size * 1.05, size * 1.1);
+          hindGrad.addColorStop(0, 'rgba(10, 12, 16, 0.85)');
+          hindGrad.addColorStop(0.6, 'rgba(51, 61, 77, 0.38)');
+          hindGrad.addColorStop(1, 'rgba(245, 208, 220, 0.32)');
+
+          ctx.beginPath();
+          ctx.moveTo(0, size * 0.08);
+          ctx.bezierCurveTo(size * 0.65, size * 0.15, size * 1.15, size * 0.65, size * 0.82, size * 1.08);
+          ctx.bezierCurveTo(size * 0.45, size * 1.25, size * 0.12, size * 0.82, 0, size * 0.42);
+          ctx.closePath();
+          ctx.fillStyle = hindGrad;
+          ctx.fill();
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = 'rgba(12, 15, 20, 0.88)';
+          ctx.stroke();
+
+          const glitterPoints = [
+            { gx: size * 1.16, gy: -size * 0.56 },
+            { gx: size * 1.24, gy: -size * 0.24 },
+            { gx: size * 0.86, gy: -size * 0.72 },
+            { gx: size * 0.78, gy: size * 0.78 },
+            { gx: size * 0.52, gy: size * 0.94 }
+          ];
+
+          glitterPoints.forEach((gp, idx) => {
+            const sparkle = 0.35 + 0.65 * Math.abs(Math.sin(t * 3.2 + b.glitterSeed + idx));
+            ctx.beginPath();
+            ctx.arc(gp.gx, gp.gy, 1.45 * b.z, 0, Math.PI * 2);
+            ctx.fillStyle = idx % 2 === 0
+              ? `rgba(255, 255, 255, ${sparkle})`
+              : `rgba(245, 208, 220, ${sparkle})`;
+            ctx.fill();
+          });
+
+          ctx.restore();
+        });
+
+        ctx.beginPath();
+        ctx.ellipse(0, size * 0.14, 2.2 * b.z, size * 0.48, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#090B0F';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(-1, -size * 0.28);
+        ctx.quadraticCurveTo(-size * 0.25, -size * 0.65, -size * 0.34, -size * 0.72);
+        ctx.moveTo(1, -size * 0.28);
+        ctx.quadraticCurveTo(size * 0.25, -size * 0.65, size * 0.34, -size * 0.72);
+        ctx.strokeStyle = 'rgba(15, 19, 26, 0.9)';
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function animate() {
+        time += 0.016;
+        drawWaterRipples(time);
+
+        butterflies.forEach((b, idx) => {
+          b.wingPhase += b.wingSpeed;
+          b.x += b.vx + Math.sin(time * 0.9 + b.swayOffset) * 0.34;
+          b.y += b.vy;
+
+          if (b.y < -70 || b.x < -80 || b.x > width + 80) {
+            butterflies[idx] = createButterfly(false);
+          }
+
+          drawObsidianButterfly(b, time);
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
+
+    /* =====================================================================
+       2. 3D INTERCONNECTED TELECOM & IOT NETWORK MESH (PROFILE CARD)
+       ===================================================================== */
+    (function initNetworkCore3D() {
+      const canvas = document.getElementById('networkCoreCanvas');
+      const stage = document.getElementById('networkStage');
+      if (!canvas || !stage) return;
+      const ctx = canvas.getContext('2d');
+
+      let w = 0;
+      let h = 0;
+      function resizeCanvas() {
+        const rect = stage.getBoundingClientRect();
+        w = canvas.width = rect.width * (window.devicePixelRatio || 1);
+        h = canvas.height = rect.height * (window.devicePixelRatio || 1);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const nodeCount = 26;
+      const nodes = [];
+      for (let i = 0; i < nodeCount; i++) {
+        const phi = Math.acos(1 - (2 * (i + 0.5)) / nodeCount);
+        const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+        nodes.push({
+          x: Math.sin(phi) * Math.cos(theta),
+          y: Math.cos(phi),
+          z: Math.sin(phi) * Math.sin(theta),
+          isRose: i % 3 === 0
+        });
+      }
+
+      const links = [];
+      for (let i = 0; i < nodeCount; i++) {
+        for (let j = i + 1; j < nodeCount; j++) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
+          const dz = nodes[i].z - nodes[j].z;
+          const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+          if (dist < 0.85) {
+            links.push([i, j]);
+          }
+        }
+      }
+
+      const packets = links.slice(0, 16).map((link, idx) => ({
+        link,
+        t: (idx / 16),
+        speed: 0.008 + (idx % 4) * 0.003,
+        rose: idx % 2 === 0
+      }));
+
+      let rotY = 0;
+      let rotX = 0.25;
+      let targetRotX = 0.25;
+      let pointerBoostY = 0;
+
+      stage.addEventListener('mousemove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        pointerBoostY = nx * 0.045;
+        targetRotX = 0.25 + ny * 0.8;
+      });
+
+      stage.addEventListener('mouseleave', () => {
+        pointerBoostY = 0;
+        targetRotX = 0.25;
+      });
+
+      function project3D(x, y, z, radius) {
+        const cosY = Math.cos(rotY);
+        const sinY = Math.sin(rotY);
+        const x1 = x * cosY - z * sinY;
+        const z1 = z * cosY + x * sinY;
+
+        const cosX = Math.cos(rotX);
+        const sinX = Math.sin(rotX);
+        const y2 = y * cosX - z1 * sinX;
+        const z2 = z1 * cosX + y * sinX;
+
+        const fov = 3.2;
+        const scale = fov / (fov + z2);
+        return {
+          px: w * 0.5 + x1 * radius * scale,
+          py: h * 0.5 + y2 * radius * scale,
+          z: z2,
+          scale
+        };
+      }
+
+      function renderNetwork() {
+        ctx.clearRect(0, 0, w, h);
+        rotY += 0.009 + pointerBoostY;
+        rotX += (targetRotX - rotX) * 0.06;
+
+        const radius = Math.min(w, h) * 0.34;
+
+        ctx.save();
+        ctx.translate(w * 0.5, h * 0.5);
+        ctx.rotate(rotY * 0.35);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, radius * 1.32, radius * 0.42, 0.22, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.24)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(0, 0, radius * 1.26, radius * 0.38, -0.35, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(245, 208, 220, 0.22)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.restore();
+
+        const projected = nodes.map((n) => ({
+          ...project3D(n.x, n.y, n.z, radius),
+          isRose: n.isRose
+        }));
+
+        links.forEach(([i, j]) => {
+          const a = projected[i];
+          const b = projected[j];
+          const avgZ = (a.z + b.z) * 0.5;
+          const alpha = Math.max(0.08, Math.min(0.45, 0.28 - avgZ * 0.16));
+
+          ctx.beginPath();
+          ctx.moveTo(a.px, a.py);
+          ctx.lineTo(b.px, b.py);
+          ctx.strokeStyle = `rgba(226, 232, 240, ${alpha})`;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        });
+
+        packets.forEach((pkt) => {
+          pkt.t = (pkt.t + pkt.speed) % 1;
+          const a = projected[pkt.link[0]];
+          const b = projected[pkt.link[1]];
+          const px = a.px + (b.px - a.px) * pkt.t;
+          const py = a.py + (b.py - a.py) * pkt.t;
+
+          ctx.beginPath();
+          ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+          ctx.fillStyle = pkt.rose ? '#F5D0DC' : '#BAE6FD';
+          ctx.fill();
+        });
+
+        projected
+          .slice()
+          .sort((a, b) => b.z - a.z)
+          .forEach((p) => {
+            const dotR = Math.max(2.2, 4.1 * p.scale);
+            const alpha = Math.max(0.3, Math.min(1, 0.72 - p.z * 0.3));
+
+            ctx.beginPath();
+            ctx.arc(p.px, p.py, dotR * 2.1, 0, Math.PI * 2);
+            ctx.fillStyle = p.isRose
+              ? `rgba(245, 208, 220, ${alpha * 0.22})`
+              : `rgba(186, 230, 253, ${alpha * 0.22})`;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(p.px, p.py, dotR, 0, Math.PI * 2);
+            ctx.fillStyle = p.isRose
+              ? `rgba(245, 208, 220, ${alpha})`
+              : `rgba(248, 250, 252, ${alpha})`;
+            ctx.fill();
+          });
+
+        requestAnimationFrame(renderNetwork);
+      }
+
+      renderNetwork();
+    })();
+
+    /* =====================================================================
+       3. UI INTERACTIONS, PROJECT FILTER, PHOTO UPLOAD, PDF MODAL & AI CHAT
+       ===================================================================== */
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.remove('show'), 2600);
+    }
+
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const navLinks = document.getElementById('navLinks');
     mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
-
-    // 2. Scroll-Spy Active Link
-    const sections = document.querySelectorAll('section[id]');
-    window.addEventListener('scroll', () => {
-      const scrollY = window.pageYOffset;
-      sections.forEach(sec => {
-        const top = sec.offsetTop - 130;
-        const height = sec.offsetHeight;
-        const id = sec.getAttribute('id');
-        if (scrollY >= top && scrollY < top + height) {
-          navLinks.querySelectorAll('a').forEach(a => {
-            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-          });
-        }
-      });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
     });
 
-    // 3. Local Photo Preview Fallback
     const photoInput = document.getElementById('photoInput');
     const profilePhotoImg = document.getElementById('profilePhotoImg');
     const avatarFallback = document.getElementById('avatarFallback');
@@ -1636,80 +2097,39 @@
         profilePhotoImg.src = ev.target.result;
         profilePhotoImg.style.display = 'block';
         avatarFallback.style.display = 'none';
+        showToast('Foto profil diperbarui');
       };
       reader.readAsDataURL(file);
     });
 
-    // 4. Project Filter
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-    filterBtns.forEach(btn => {
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const filter = btn.dataset.filter;
-        projectCards.forEach(card => {
-          card.classList.toggle('hidden', !(filter === 'all' || card.dataset.category === filter));
+        document.querySelectorAll('.project-card').forEach((card) => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
         });
       });
     });
 
-    // 5. Copy Email
-    const copyEmailCard = document.getElementById('copyEmailCard');
-    const emailDisplay = document.getElementById('emailDisplay');
-    const toastNotif = document.getElementById('toastNotif');
-    copyEmailCard.addEventListener('click', () => {
-      navigator.clipboard.writeText(emailDisplay.textContent.trim()).then(() => {
-        toastNotif.classList.add('show');
-        setTimeout(() => toastNotif.classList.remove('show'), 2500);
-      });
-    });
-
-    // 6. Certificate Modal & PDF Viewer
-    const certData = {
-      rfe: {
-        issuer: 'KOMDIGI DIGITALENT VSGA • 13 AGUSTUS 2025',
-        title: 'Pelatihan Radio Frequency Engineer (24 JP)',
-        pdf: 'Sertifikat RFE.pdf',
-        body: '<p><strong style="color:#FFF;">No. Sertifikat:</strong> 193107501110-10/VSGA/BLSDM.Komdigi/2025</p><p style="margin-top:6px;"><strong style="color:#FFF;">Materi Utama (24 JP):</strong> Analisis Drivetest 2G/3G/4G, Pengambilan Data Measurement &amp; User Experience, Monitoring Alarm Base Station &amp; Cell Level, Statistical Measurement, Consistency Check, serta Rekomendasi Optimasi Fisik Antena 2G/3G/4G.</p>'
-      },
-      itn: {
-        issuer: 'CISCO NETWORKING ACADEMY • 23 APRIL 2026',
-        title: 'CCNA: Introduction to Networks',
-        pdf: 'ITN_Dias-Evanovianti.pdf',
-        body: '<p><strong style="color:#FFF;">Institusi:</strong> Politeknik Negeri Semarang | <strong style="color:#FFF;">Cert ID:</strong> 192dfd07-e606-445b-a317-e3cf49e027db</p><p style="margin-top:6px;">Kompetensi arsitektur jaringan modern, pengalamatan IPv4 &amp; IPv6, konfigurasi switch dan router dasar, serta keamanan jaringan.</p>'
-      },
-      srwe: {
-        issuer: 'CISCO NETWORKING ACADEMY • 17 JUNI 2025',
-        title: 'CCNA: Switching, Routing, and Wireless Essentials',
-        pdf: '_certificate_diaseva2951-gmail-com_70de6ca1-e600-4c84-90c3-92e758bdd009.pdf',
-        body: '<p><strong style="color:#FFF;">Institusi:</strong> Politeknik Negeri Semarang</p><p style="margin-top:6px;">Kompetensi konfigurasi VLAN, Inter-VLAN Routing, Spanning Tree Protocol (STP), EtherChannel, keamanan Layer 2, dan jaringan nirkabel (WLAN).</p>'
-      },
-      linux: {
-        issuer: 'CISCO NETWORKING ACADEMY • 18 DESEMBER 2024',
-        title: 'Linux Unhatched',
-        pdf: '_certificate_diaseva2951-gmail-com_aad74ae3-8fa6-4366-932b-f372da5f44c7.pdf',
-        body: '<p><strong style="color:#FFF;">Institusi:</strong> Politeknik Negeri Semarang</p><p style="margin-top:6px;">Penguasaan dasar sistem operasi Linux, navigasi direktori, manajemen file &amp; perizinan, serta perintah dasar Command Line Interface (CLI).</p>'
-      }
-    };
-
     const certModal = document.getElementById('certModal');
-    const modalIssuer = document.getElementById('modalIssuer');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalBody = document.getElementById('modalBody');
     const modalPdfFrame = document.getElementById('modalPdfFrame');
-
-    window.openCertModal = function(key) {
-      const item = certData[key];
-      if (!item) return;
-      modalIssuer.textContent = item.issuer;
-      modalTitle.textContent = item.title;
-      modalBody.innerHTML = item.body;
-      modalPdfFrame.src = item.pdf;
+    function openCertModal(title, issuer, pdfFile, desc) {
+      document.getElementById('modalCertTitle').textContent = title;
+      document.getElementById('modalCertIssuer').textContent = issuer;
+      document.getElementById('modalCertDesc').textContent = desc;
+      document.getElementById('modalCertDownload').href = pdfFile;
+      modalPdfFrame.src = pdfFile;
       certModal.classList.add('open');
-    };
+    }
+    window.openCertModal = openCertModal;
 
-    document.getElementById('closeModalBtn').addEventListener('click', () => {
+    document.getElementById('closeCertModal').addEventListener('click', () => {
       certModal.classList.remove('open');
       modalPdfFrame.src = '';
     });
@@ -1720,284 +2140,74 @@
       }
     });
 
-    // 7. Built-in Client-Side AI Assistant
+    document.getElementById('copyEmailCard').addEventListener('click', () => {
+      const email = document.getElementById('emailDisplay').textContent.trim();
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Email disalin: ' + email);
+    });
+
+    /* Local Built-in AI Portfolio Assistant */
     const aiLauncherBtn = document.getElementById('aiLauncherBtn');
     const aiChatWindow = document.getElementById('aiChatWindow');
-    const closeAiBtn = document.getElementById('closeAiBtn');
-    const aiMessages = document.getElementById('aiMessages');
+    const aiCloseBtn = document.getElementById('aiCloseBtn');
     const aiForm = document.getElementById('aiForm');
     const aiInput = document.getElementById('aiInput');
+    const aiMessages = document.getElementById('aiMessages');
 
     aiLauncherBtn.addEventListener('click', () => aiChatWindow.classList.toggle('open'));
-    closeAiBtn.addEventListener('click', () => aiChatWindow.classList.remove('open'));
+    aiCloseBtn.addEventListener('click', () => aiChatWindow.classList.remove('open'));
 
-    function getAiReply(question) {
-      const q = question.toLowerCase();
-      if (q.includes('proyek') || q.includes('project') || q.includes('yolo') || q.includes('iot')) {
-        return 'Proyek unggulan Dias antara lain: (1) Smart Classroom berbasis Computer Vision YOLO pada Raspberry Pi 4 & ESP32 untuk otomasi lampu, AC, dan proyektor; (2) High-Availability Server Clustering Proxmox VE & MikroTik; (3) Analisis Kualitas Sinyal Drive-Test 3G/WCDMA; serta (4) Smart Campus Waste Sorter.';
+    function getAiReply(q) {
+      const text = q.toLowerCase();
+      if (text.includes('proyek') || text.includes('project') || text.includes('karya') || text.includes('splicing') || text.includes('antena') || text.includes('gas') || text.includes('yolo')) {
+        return 'Dias memiliki 6 proyek & praktikum utama: (1) Smart Classroom berbasis Computer Vision YOLO & IoT, (2) Sistem Deteksi Kebocoran Gas dan Adanya Api, (3) Penyambungan (Splicing) Kabel Fiber Optik di Kampus, (4) Perancangan & Pembuatan Antena Mikrostrip Array 2×1, (5) Server Clustering Proxmox VE & MikroTik, dan (6) Analisis Drive-Test Jaringan Seluler.';
       }
-      if (q.includes('magang') || q.includes('pengalaman') || q.includes('telkom') || q.includes('ftth')) {
-        return 'Dias melaksanakan Praktik Kerja Lapangan (Internship) di PT Telkom Akses Pati pada divisi Service Operation (SO), mengelola validasi dan rekonsiliasi pengeluaran material jaringan FTTH melalui portal web SAP (Goods Movement).';
+      if (text.includes('magang') || text.includes('pengalaman') || text.includes('telkom') || text.includes('pkl') || text.includes('btc')) {
+        return 'Dias memiliki dua pengalaman praktik kerja lapangan: (1) PT Telkom Akses Pati pada divisi Service Operation (SO) pengelolaan & rekonsiliasi material jaringan FTTH berbasis portal SAP, serta (2) PKL SMK di BTC Pati - Pusat Service dan Sparepart Laptop (instalasi software, pembongkaran laptop, penggantian harddisk dan keyboard).';
       }
-      if (q.includes('sertifikat') || q.includes('ccna') || q.includes('rfe') || q.includes('komdigi')) {
-        return 'Dias memiliki 4 sertifikat resmi: (1) Pelatihan Radio Frequency Engineer 24 JP dari Komdigi VSGA (2025), (2) CCNA: Introduction to Networks (2026), (3) CCNA: Switching, Routing, and Wireless Essentials (2025), dan (4) Linux Unhatched (2024).';
+      if (text.includes('sertifikat') || text.includes('cert') || text.includes('ccna') || text.includes('rfe') || text.includes('komdigi')) {
+        return 'Dias memiliki 4 sertifikat resmi: Pelatihan Radio Frequency Engineer (Kemkomdigi VSGA 24 JP), Cisco CCNA: Introduction to Networks, CCNA: Switching, Routing, and Wireless Essentials, dan Linux Unhatched.';
       }
-      if (q.includes('pendidikan') || q.includes('kuliah') || q.includes('polines') || q.includes('smk')) {
-        return 'Dias adalah mahasiswa Program Studi Teknik Telekomunikasi di Politeknik Negeri Semarang (2023–sekarang) dan merupakan lulusan jurusan Teknik Komputer dan Jaringan (TKJ) dari SMK Negeri 1 Pati.';
+      if (text.includes('pendidikan') || text.includes('kuliah') || text.includes('smk') || text.includes('polines') || text.includes('sekolah')) {
+        return 'Dias adalah mahasiswa Program Studi Teknik Telekomunikasi di Politeknik Negeri Semarang (POLINES), dan merupakan lulusan Teknik Komputer dan Jaringan (TKJ) dari SMK Negeri 1 Pati.';
       }
-      if (q.includes('kontak') || q.includes('email') || q.includes('hubungi') || q.includes('github')) {
-        return 'Anda dapat menghubungi Dias melalui email diaseva2951@gmail.com, WhatsApp, LinkedIn, maupun melihat repositori kodenya di github.com/diaseva pada bagian Contact.';
+      if (text.includes('skill') || text.includes('keahlian') || text.includes('kemampuan')) {
+        return 'Keahlian Dias mencakup FTTH / Fiber Splicing, Cisco CCNA (ITN & SRWE), RF Drive-Test, MikroTik, Proxmox VE, Linux CLI, ESP32 & Raspberry Pi 4, YOLO Computer Vision, Microstrip Antenna Design, serta SAP Portal.';
       }
-      return 'Dias Evanovianti adalah mahasiswa Teknik Telekomunikasi Politeknik Negeri Semarang yang berfokus pada manajemen jaringan komputer, FTTH, RF Engineering, dan sistem IoT cerdas. Silakan tanyakan detail seputar Proyek, Magang, Pendidikan, atau Sertifikat!';
+      if (text.includes('kontak') || text.includes('email') || text.includes('hubungi') || text.includes('github') || text.includes('wa')) {
+        return 'Anda dapat menghubungi Dias melalui email diaseva2951@gmail.com, WhatsApp, LinkedIn, Instagram, atau melihat repository GitHub di github.com/diaseva pada bagian Contact.';
+      }
+      return 'Dias Evanovianti adalah mahasiswa Teknik Telekomunikasi Politeknik Negeri Semarang (lulusan TKJ SMK Negeri 1 Pati) dengan pengalaman PKL di PT Telkom Akses Pati dan BTC Pati. Silakan tanyakan detail Proyek, Pengalaman PKL, Pendidikan, atau Sertifikasi!';
     }
 
-    function appendMessage(text, sender) {
-      const div = document.createElement('div');
-      div.className = 'ai-msg ' + sender;
-      div.textContent = text;
-      aiMessages.appendChild(div);
+    function sendAiQuestion(question) {
+      if (!question.trim()) return;
+      const userBubble = document.createElement('div');
+      userBubble.className = 'ai-msg user';
+      userBubble.textContent = question;
+      aiMessages.appendChild(userBubble);
+
+      const botBubble = document.createElement('div');
+      botBubble.className = 'ai-msg bot';
+      botBubble.textContent = getAiReply(question);
+      aiMessages.appendChild(botBubble);
       aiMessages.scrollTop = aiMessages.scrollHeight;
     }
 
     aiForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const text = aiInput.value.trim();
-      if (!text) return;
-      appendMessage(text, 'user');
+      sendAiQuestion(aiInput.value);
       aiInput.value = '';
-      setTimeout(() => appendMessage(getAiReply(text), 'bot'), 280);
     });
 
-    document.querySelectorAll('.ai-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        const q = chip.dataset.q;
-        appendMessage(q, 'user');
-        setTimeout(() => appendMessage(getAiReply(q), 'bot'), 240);
-      });
+    document.querySelectorAll('.ai-chip').forEach((chip) => {
+      chip.addEventListener('click', () => sendAiQuestion(chip.dataset.q));
     });
-
-    // 8. Rich Liquid Silver Water Caustics & 3D Glittering Translucent Obsidian Butterflies
-    const canvas = document.getElementById('liquidButterflyCanvas');
-    const ctx = canvas.getContext('2d');
-    let W, H, time = 0, mouseX = 0, mouseY = 0;
-
-    function resizeCanvas() {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('mousemove', (e) => {
-      mouseX = (e.clientX / W - 0.5) * 28;
-      mouseY = (e.clientY / H - 0.5) * 28;
-    });
-    resizeCanvas();
-
-    // Liquid Chrome Specular Caustics & Water Ripples
-    const waterRipples = Array.from({ length: 8 }, (_, i) => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      radius: i * 48,
-      maxRadius: 320 + (i % 3) * 60,
-      speed: 0.55 + (i % 3) * 0.18,
-      tint: i % 2 === 0 ? '255, 255, 255' : '245, 208, 220'
-    }));
-
-    // Floating Diamond Bokeh Light Speculars on Water Surface
-    const waterGlints = Array.from({ length: 34 }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      size: 1.5 + Math.random() * 3.8,
-      phase: Math.random() * Math.PI * 2,
-      speed: 0.02 + Math.random() * 0.03,
-      pink: Math.random() > 0.55
-    }));
-
-    // 3D Translucent Obsidian Crystal Butterflies with Wing Veins & Diamond Sparkles
-    const butterflies = Array.from({ length: 13 }, (_, i) => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      z: 0.52 + (i / 13) * 0.95,
-      vx: (Math.random() - 0.5) * 0.75,
-      vy: -0.35 - Math.random() * 0.5,
-      wingPhase: Math.random() * Math.PI * 2,
-      wingSpeed: 0.08 + Math.random() * 0.04,
-      heading: (Math.random() - 0.5) * 0.55
-    }));
-
-    function drawGlitterButterfly3D(b) {
-      const scale = b.z * 30;
-      const flap = Math.cos(b.wingPhase);
-      const px = b.x + mouseX * b.z;
-      const py = b.y + mouseY * b.z;
-
-      ctx.save();
-      ctx.translate(px, py);
-      ctx.rotate(b.heading + Math.sin(time * 0.9 + b.wingPhase * 0.25) * 0.14);
-
-      // Liquid Water Shadow & Champagne Reflection underneath
-      ctx.save();
-      ctx.translate(16 * b.z, 24 * b.z);
-      ctx.scale(0.35 + Math.abs(flap) * 0.65, 0.78);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, scale * 0.95, scale * 0.55, 0, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
-      ctx.fill();
-      ctx.restore();
-
-      // Left & Right Wings with 3D Perspective Foreshortening
-      [-1, 1].forEach(side => {
-        ctx.save();
-        ctx.scale(side * (0.24 + Math.abs(flap) * 0.76), 1);
-
-        // Translucent Smoked Obsidian Crystal Gradient
-        const wingGrad = ctx.createLinearGradient(0, -scale, scale * 1.35, scale * 0.6);
-        wingGrad.addColorStop(0, 'rgba(8, 10, 14, 0.92)');
-        wingGrad.addColorStop(0.45, 'rgba(28, 34, 46, 0.52)');
-        wingGrad.addColorStop(0.75, 'rgba(245, 208, 220, 0.18)');
-        wingGrad.addColorStop(1, 'rgba(8, 10, 14, 0.95)');
-
-        // Forewing
-        ctx.beginPath();
-        ctx.moveTo(0, -scale * 0.12);
-        ctx.bezierCurveTo(scale * 0.58, -scale * 1.22, scale * 1.52, -scale * 0.88, scale * 1.3, -scale * 0.04);
-        ctx.bezierCurveTo(scale * 1.08, scale * 0.28, scale * 0.42, scale * 0.22, 0, scale * 0.12);
-        ctx.closePath();
-        ctx.fillStyle = wingGrad;
-        ctx.fill();
-        ctx.lineWidth = 1.6 * b.z;
-        ctx.strokeStyle = 'rgba(10, 12, 16, 0.96)';
-        ctx.stroke();
-
-        // Hindwing
-        ctx.beginPath();
-        ctx.moveTo(0, scale * 0.1);
-        ctx.bezierCurveTo(scale * 0.68, scale * 0.16, scale * 1.1, scale * 0.82, scale * 0.68, scale * 1.1);
-        ctx.bezierCurveTo(scale * 0.32, scale * 1.22, scale * 0.1, scale * 0.68, 0, scale * 0.36);
-        ctx.closePath();
-        ctx.fillStyle = wingGrad;
-        ctx.fill();
-        ctx.stroke();
-
-        // Delicate Crystal Wing Veins
-        ctx.beginPath();
-        ctx.moveTo(0, -scale * 0.05);
-        ctx.quadraticCurveTo(scale * 0.65, -scale * 0.55, scale * 1.15, -scale * 0.45);
-        ctx.moveTo(0, 0);
-        ctx.quadraticCurveTo(scale * 0.6, -scale * 0.15, scale * 1.12, -scale * 0.08);
-        ctx.moveTo(0, scale * 0.16);
-        ctx.quadraticCurveTo(scale * 0.45, scale * 0.55, scale * 0.62, scale * 0.95);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
-        ctx.lineWidth = 0.85 * b.z;
-        ctx.stroke();
-
-        // Diamond & Rose-Champagne Glitter Specks on Wings
-        const shimmer = 0.55 + Math.sin(time * 4 + b.wingPhase) * 0.45;
-        ctx.fillStyle = `rgba(255, 255, 255, ${shimmer})`;
-        ctx.beginPath();
-        ctx.arc(scale * 0.95, -scale * 0.52, 1.7 * b.z, 0, Math.PI * 2);
-        ctx.arc(scale * 1.08, -scale * 0.22, 1.2 * b.z, 0, Math.PI * 2);
-        ctx.arc(scale * 0.62, scale * 0.72, 1.4 * b.z, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = `rgba(245, 208, 220, ${shimmer})`;
-        ctx.beginPath();
-        ctx.arc(scale * 0.76, -scale * 0.36, 1.3 * b.z, 0, Math.PI * 2);
-        ctx.arc(scale * 0.46, scale * 0.85, 1.2 * b.z, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.restore();
-      });
-
-      // Obsidian Thorax & Iridescent Antennae
-      ctx.beginPath();
-      ctx.ellipse(0, scale * 0.08, 2.4 * b.z, scale * 0.5, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#090B0F';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(245, 208, 220, 0.55)';
-      ctx.lineWidth = 0.8;
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(0, -scale * 0.36);
-      ctx.quadraticCurveTo(-scale * 0.2, -scale * 0.75, -scale * 0.34, -scale * 0.82);
-      ctx.moveTo(0, -scale * 0.36);
-      ctx.quadraticCurveTo(scale * 0.2, -scale * 0.75, scale * 0.34, -scale * 0.82);
-      ctx.strokeStyle = 'rgba(226, 232, 240, 0.75)';
-      ctx.lineWidth = 1.1 * b.z;
-      ctx.stroke();
-
-      ctx.restore();
-    }
-
-    function animateLiquidScene() {
-      ctx.clearRect(0, 0, W, H);
-      time += 0.016;
-
-      // 1. Flowing Liquid Chrome Wave Bands (Metallic Water Texture)
-      for (let w = 0; w < 5; w++) {
-        ctx.beginPath();
-        const baseY = (H / 5) * w + Math.sin(time * 0.6 + w) * 28;
-        ctx.moveTo(0, baseY);
-        for (let x = 0; x <= W; x += 40) {
-          const y = baseY + Math.sin(x * 0.0045 + time * 0.9 + w * 1.4) * 26 + Math.cos(x * 0.002 - time * 0.5) * 14;
-          ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = w % 2 === 0 ? 'rgba(255, 255, 255, 0.07)' : 'rgba(245, 208, 220, 0.06)';
-        ctx.lineWidth = 28;
-        ctx.stroke();
-      }
-
-      // 2. Concentric Metallic Water Ripples
-      waterRipples.forEach(r => {
-        r.radius += r.speed;
-        if (r.radius > r.maxRadius) {
-          r.radius = 0;
-          r.x = Math.random() * W;
-          r.y = Math.random() * H;
-        }
-        const alpha = (1 - r.radius / r.maxRadius) * 0.24;
-        ctx.beginPath();
-        ctx.ellipse(r.x, r.y, r.radius, r.radius * 0.48, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(${r.tint}, ${alpha})`;
-        ctx.lineWidth = 1.8;
-        ctx.stroke();
-      });
-
-      // 3. Sparkling Water Bokeh Glints
-      waterGlints.forEach(g => {
-        g.phase += g.speed;
-        const glow = 0.2 + Math.abs(Math.sin(g.phase)) * 0.75;
-        const grad = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.size * 3.2);
-        grad.addColorStop(0, g.pink ? `rgba(245, 208, 220, ${glow})` : `rgba(255, 255, 255, ${glow})`);
-        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(g.x, g.y, g.size * 3.2, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // 4. 3D Flying Glittering Obsidian Butterflies (sorted by depth z)
-      butterflies.sort((a, b) => a.z - b.z).forEach(b => {
-        b.wingPhase += b.wingSpeed;
-        b.x += b.vx + Math.sin(time * 0.9 + b.z * 5) * 0.42;
-        b.y += b.vy;
-
-        if (b.y < -90) {
-          b.y = H + 90;
-          b.x = Math.random() * W;
-        }
-        if (b.x < -90) b.x = W + 90;
-        if (b.x > W + 90) b.x = -90;
-
-        drawGlitterButterfly3D(b);
-      });
-
-      requestAnimationFrame(animateLiquidScene);
-    }
-
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      animateLiquidScene();
-    }
   </script>
 </body>
 </html>
