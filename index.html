@@ -591,7 +591,29 @@
 
     .pdf-modal-body {
       flex: 1;
-      background: #1E2430;
+      background: #141822;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .pdf-modal-body canvas {
+      max-width: 100%;
+      height: auto !important;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    .pdf-loading-text {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin: auto;
     }
 
     .pdf-modal-body iframe {
@@ -1259,7 +1281,6 @@
           <p class="item-desc">Sertifikat pelatihan kompetensi rekayasa frekuensi radio (RF Engineering) dan analisis jaringan komunikasi nirkabel.</p>
           <div class="cert-actions">
             <button type="button" class="btn-cert-preview" data-pdf="Sertifikat RFE.pdf" data-title="Sertifikat Pelatihan Radio Frequency Engineer (24 JP)">📄 Pratinjau PDF</button>
-            <a href="Sertifikat RFE.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-link">Buka PDF ↗</a>
           </div>
         </article>
 
@@ -1269,7 +1290,6 @@
           <p class="item-desc">Sertifikat kompetensi konfigurasi VLAN, inter-VLAN routing, keamanan jaringan lokal, serta implementasi WLAN enterprise.</p>
           <div class="cert-actions">
             <button type="button" class="btn-cert-preview" data-pdf="_certificate_diaseva2951-gmail-com_70de6ca1-e600-4c84-90c3-92e758bdd009.pdf" data-title="CCNA: Switching, Routing, &amp; Wireless Essentials — Cisco">📄 Pratinjau PDF</button>
-            <a href="_certificate_diaseva2951-gmail-com_70de6ca1-e600-4c84-90c3-92e758bdd009.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-link">Buka PDF ↗</a>
           </div>
         </article>
 
@@ -1279,7 +1299,6 @@
           <p class="item-desc">Sertifikat penyelesaian dasar sistem operasi Linux, navigasi direktori, manajemen hak akses, serta pengoperasian Command Line Interface (CLI).</p>
           <div class="cert-actions">
             <button type="button" class="btn-cert-preview" data-pdf="_certificate_diaseva2951-gmail-com_aad74ae3-8fa6-4366-932b-f372da5f44c7.pdf" data-title="Linux Unhatched — Cisco Networking Academy">📄 Pratinjau PDF</button>
-            <a href="_certificate_diaseva2951-gmail-com_aad74ae3-8fa6-4366-932b-f372da5f44c7.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-link">Buka PDF ↗</a>
           </div>
         </article>
 
@@ -1289,7 +1308,6 @@
           <p class="item-desc">Sertifikat penyelesaian kursus fundamental arsitektur jaringan, pengalamatan IPv4/IPv6, protokol Ethernet, dan konfigurasi dasar router/switch.</p>
           <div class="cert-actions">
             <button type="button" class="btn-cert-preview" data-pdf="ITN_Dias-Evanovianti.pdf" data-title="CCNA: Introduction to Networks — Cisco NetAcad">📄 Pratinjau PDF</button>
-            <a href="ITN_Dias-Evanovianti.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-link">Buka PDF ↗</a>
           </div>
         </article>
       </div>
@@ -1410,12 +1428,43 @@
     });
 
     // 0. PDF Certificate Modal Viewer
+  // 0. PDF Certificate View-Only Renderer (Tanpa Download & Tanpa Edit)
     (function initPdfModal() {
       const modal = document.getElementById('pdfModal');
-      const frame = document.getElementById('pdfModalFrame');
+      const container = document.getElementById('pdfCanvasContainer');
       const titleEl = document.getElementById('pdfModalTitle');
-      const newTabLink = document.getElementById('pdfModalNewTab');
       const closeBtn = document.getElementById('pdfModalClose');
+
+      if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+
+      async function renderReadOnlyPdf(url) {
+        container.innerHTML = '<div class="pdf-loading-text">Memuat sertifikat...</div>';
+        try {
+          const loadingTask = pdfjsLib.getDocument(url);
+          const pdf = await loadingTask.promise;
+          container.innerHTML = '';
+
+          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+            const page = await pdf.getPage(pageNum);
+            const scale = window.innerWidth < 768 ? 1.2 : 1.5;
+            const viewport = page.getViewport({ scale });
+
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            container.appendChild(canvas);
+          }
+        } catch (err) {
+          container.innerHTML =
+            '<div class="pdf-loading-text">Gagal memuat pratinjau sertifikat. Pastikan file PDF tersedia di repository.</div>';
+        }
+      }
 
       document.querySelectorAll('.btn-cert-preview').forEach((btn) => {
         btn.addEventListener('click', (e) => {
@@ -1425,25 +1474,29 @@
           const encodedUrl = encodeURI(pdfFile);
 
           titleEl.textContent = certTitle;
-          newTabLink.href = encodedUrl;
-          frame.src = encodedUrl;
           modal.classList.add('open');
-          isModalOpen = true;
+          renderReadOnlyPdf(encodedUrl);
         });
       });
 
       function closeModal() {
         modal.classList.remove('open');
-        frame.src = '';
-        isModalOpen = false;
+        container.innerHTML = '';
       }
 
       closeBtn?.addEventListener('click', closeModal);
       modal?.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
       });
+
+      // Mencegah klik kanan & pintasan simpan/cetak saat modal terbuka
+      modal?.addEventListener('contextmenu', (e) => e.preventDefault());
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        if (!modal.classList.contains('open')) return;
+        if (e.key === 'Escape') closeModal();
+        if ((e.ctrlKey || e.metaKey) && ['s', 'p', 'u'].includes(e.key.toLowerCase())) {
+          e.preventDefault();
+        }
       });
     })();
 
